@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import yaml
 
-ROOT = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter")
+ROOT = Path(__file__).resolve().parent
 ENV = dict(
     line.strip().split("=", 1)
     for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines()
@@ -77,7 +77,7 @@ def fetch_lean_file(num):
 
 
 def scout_problems():
-    yaml_path = Path(r"C:\Users\Kerem\.gemini\antigravity\brain\d05eb33c-51dc-4395-9d03-26b886d4c0a4\scratch\problems.yaml")
+    yaml_path = ROOT / "scout_data" / "problems.yaml"
     data = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
     closed = {"proved", "proved (Lean)", "disproved", "disproved (Lean)", "solved", "solved (Lean)", "independent", "not provable", "not disprovable"}
     open_p = [p for p in data if p["status"]["state"] not in closed]

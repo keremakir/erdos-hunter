@@ -1,13 +1,13 @@
 # Elite Solver Subagent Beta — Verification Report (Erdős #128 & #628)
 
-All scripts and exact outputs reside in `C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\subagent_beta\`.
+All scripts and exact outputs reside in `subagent_beta/`.
 
 ---
 
 ## 1. Erdős Problem #128 (`128.lean`, \$250 Prize)
 
 ### 1.1 Exact Lean 4 Formalization vs. Prose Statement (Critical Odd-$n$ Gap)
-In `C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\lean_statements\128.lean` (lines 37–41):
+In `lean_statements/128.lean` (lines 37–41):
 ```lean
 theorem erdos_128 :
     ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
@@ -89,7 +89,7 @@ For any template graph $H$ on $k$ vertices with weights $w \in \Delta_k$, since 
 
 ## 2. Erdős Problem #628 (`628.lean`, Erdős–Lovász Tihany Conjecture, $k=6, a=3, b=4$)
 
-In `C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\lean_statements\628.lean` (lines 46–53), for $\chi(G)=6$ and $\omega(G) \le 5$, a $(3,4)$-partition $(S, V \setminus S)$ with $\chi(G[S]) \ge 3$ and $\chi(G[V \setminus S]) \ge 4$ exists **if and only if** there exists an induced odd cycle $C \subseteq G$ such that $\chi(G \setminus C) \ge 4$ (non-3-colorable).
+In `lean_statements/628.lean` (lines 46–53), for $\chi(G)=6$ and $\omega(G) \le 5$, a $(3,4)$-partition $(S, V \setminus S)$ with $\chi(G[S]) \ge 3$ and $\chi(G[V \setminus S]) \ge 4$ exists **if and only if** there exists an induced odd cycle $C \subseteq G$ such that $\chi(G \setminus C) \ge 4$ (non-3-colorable).
 
 **Solver Verification (`run_unit_sanity.py`):** Exact DSATUR $k$-coloring solver `is_k_colorable` passed 50/50 brute-force random graph cross-checks ($n=6..8, k=3..5$).
 

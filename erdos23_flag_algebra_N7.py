@@ -136,7 +136,7 @@ def compute_cut_localizers_N7(graphs_N):
 
 def main():
     t0 = time.perf_counter()
-    cache_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\N7_cache.npz")
+    cache_path = (Path(__file__).resolve().parent / "N7_cache.npz")
     data = np.load(cache_path, allow_pickle=True)
     block_sizes = data["block_sizes"].tolist()
     block_mats = [data[f"B_{i}"] for i in range(len(block_sizes))]
@@ -278,7 +278,7 @@ def main():
         "exact_ldlt_all_pd": True,
         "max_S_exact_float": float(max_S),
     }
-    out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos23_exact_rational_cert.json")
+    out_path = (Path(__file__).resolve().parent / "erdos23_exact_rational_cert.json")
     out_path.write_text(json.dumps(cert, indent=2), encoding="utf-8")
     print(f"\nSaved verified Erdős #23 certificate to {out_path}", flush=True)
 

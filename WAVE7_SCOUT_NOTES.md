@@ -26,8 +26,8 @@
 4. **Erdős #939 (`939.lean` — `(Erdos939Sums 5).Infinite`):** Aralarında asal üç adet $5$-powerful sayının toplamının $5$-powerful olması için sonsuz parametrik aile araştırması.
 5. **Erdős #848 (`848.lean` — 2. DeepMind PR hazır):** `erdos_848.variants.le_307` eklenmesi ve asimptotik/evrensel etiket düzeltmesi.
 
-## 5. `C:\Users\Kerem\Desktop\ERDOS` Taşıma ve Wave 7 Hesaplama Sonuçları (2026-12-02)
-Tüm çalışma dosyaları (`erdos-hunter`, `formal-conjectures-pr`, `docs/`, `scout_data/`) tek çatı altında `C:\Users\Kerem\Desktop\ERDOS\` klasörüne taşındı ve aşağıdaki 5 hedef üzerinde hızlı deneyler tamamlandı:
+## 5. Repository Root Taşıma ve Wave 7 Hesaplama Sonuçları (2026-12-02)
+Tüm çalışma dosyaları (`erdos-hunter`, `formal-conjectures-pr`, `docs/`, `scout_data/`) tek çatı altında the repository root klasörüne taşındı ve aşağıdaki 5 hedef üzerinde hızlı deneyler tamamlandı:
 
 1. **Erdős #686 (`wave7_probe_686_963.py`):**
    - $k \le 34$, $n \le 80.000$ ($k \le 6$) aralığı tarandı.

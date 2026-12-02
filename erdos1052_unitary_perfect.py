@@ -278,7 +278,7 @@ def main():
     if new_ones:
         print(f"!!! NEW UNITARY PERFECT NUMBERS DISCOVERED: {new_ones} !!!", flush=True)
 
-    out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos1052_results.json")
+    out_path = (Path(__file__).resolve().parent / "erdos1052_results.json")
     out_path.write_text(json.dumps({"scan": scan_summary, "all_known_5_found": known_5.issubset(found_set), "new_found": [str(x) for x in new_ones]}, indent=2), encoding="utf-8")
     print(f"Saved results to {out_path}", flush=True)
 

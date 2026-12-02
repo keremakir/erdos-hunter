@@ -44,7 +44,7 @@ def emit_which_bit_80():
 
 
 def main():
-    root = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter")
+    root = Path(__file__).resolve().parent
     data = json.loads((root / "erdos552_exact_values.json").read_text(encoding="utf-8"))
     ER = {7: build_ER(7), 8: build_ER(8)}
 

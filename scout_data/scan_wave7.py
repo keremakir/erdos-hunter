@@ -5,7 +5,7 @@ import re
 import json
 import subprocess
 
-fc_repo = r'C:\Users\Kerem\.gemini\antigravity\scratch\formal-conjectures-pr'
+fc_repo = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'formal-conjectures-pr')
 toolchain_local = open(os.path.join(fc_repo, 'lean-toolchain'), encoding='utf-8').read().strip()
 toolchain_upstream = subprocess.check_output(
     ['git', '-C', fc_repo, 'show', 'FETCH_HEAD:lean-toolchain'], text=True
@@ -14,7 +14,7 @@ print(f"Toolchain local: {toolchain_local} | upstream: {toolchain_upstream}")
 
 url = 'https://raw.githubusercontent.com/teorth/erdosproblems/main/data/problems.yaml'
 raw_yaml = urllib.request.urlopen(url, timeout=20).read().decode('utf-8')
-scratch_dir = r'C:\Users\Kerem\.gemini\antigravity\brain\d05eb33c-51dc-4395-9d03-26b886d4c0a4\scratch'
+scratch_dir = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(scratch_dir, exist_ok=True)
 open(os.path.join(scratch_dir, 'problems.yaml'), 'w', encoding='utf-8').write(raw_yaml)
 

@@ -17,7 +17,7 @@ Let $J(2k, k)$ be the middle Johnson graph on $\binom{2k}{k}$ vertices, where tw
 ---
 
 ### 1.2 Composite $k+1$ (Including All Odd $k \ge 3$ and $k = 11, 13, 14, 15, \dots$)
-- **Ma–Tang Theorem (`On_Problem_835.pdf`, Theorem 2.2):** If $k > 2$ and $k+1$ is composite, then $\chi(J(2k,k)) \ge k+2$.
+- **Ma–Tang Theorem ([On_Problem_835.pdf](https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf), Theorem 2.2):** If $k > 2$ and $k+1$ is composite, then $\chi(J(2k,k)) \ge k+2$.
 - **Stronger Code-Size Proof via the Recursive Johnson Bound (`johnsonBound` in `835.lean`):**
   Expanding `jb(2k, 4, k)` without floors gives $\frac{1}{k+1}\binom{k+t}{t}$ at step $t \in \{1,\dots,k\}$.
   - When $k+1 = p$ is prime, $p \mid \binom{p-1+t}{t}$ for every $1 \le t \le p-1$, so **zero floor loss occurs** and $\text{jb}(2k, 4, k) = C_k$.
@@ -77,7 +77,7 @@ we proved via **exact `fractions.Fraction` arithmetic** (`analyze_835_designs.py
 ### 2.1 Equivalent Minimum-Degree Formulation & Current Literature State
 $R(C_4, S_n) > N$ holds **if and only if** there exists a $C_4$-free graph $G$ on $N$ vertices with $\Delta(\overline{G}) \le n-1$, i.e., $\delta(G) \ge N - n$. Writing $d = N - n$, counting neighbor pairs $\sum_v \binom{d(v)}{2} \le \binom{N}{2}$ gives $d(d-1) \le N - 1 = n + d - 1 \implies (d-1)^2 \le n$, yielding Parsons' upper bound $R(C_4, S_n) \le n + \lceil\sqrt{n}\rceil + 1$ (and $n + \lceil\sqrt{n}\rceil$ at $n = m^2 + 1$).
 
-From **OEIS A006672** and **Luis Boza** (`arXiv:2409.12770v2`, June 2026, `boza_2409_12770.pdf`):
+From **OEIS A006672** and **Luis Boza** (`arXiv:2409.12770v2`, June 2026, [arXiv:2409.12770](https://arxiv.org/abs/2409.12770)):
 - Exact values are known for $1 \le n \le 38$, $n=40, 41, 43, 45, 47..50, 55, 57..68, 70, 73..82$, and every known exact value satisfies $f(n) = n + \lceil\sqrt{n}\rceil + \{0, 1\}$.
 - Remark 12 of Boza notes $f(n) \ge n + \lceil\sqrt{n}\rceil$ holds for all $2 \le n \le 82$ (with gaps remaining at $n \in \{39, 42, 44, 46, 51..54, 56, 69, 71, 72\}$, and **nothing** known beyond $n = 82 = 9^2 + 1$ except at future prime-power neighborhoods $q^2 \pm t$ for $0 \le t \le q$).
 
@@ -87,7 +87,7 @@ From **OEIS A006672** and **Luis Boza** (`arXiv:2409.12770v2`, June 2026, `boza_
 We constructed the Erdős–Rényi orthogonal polarity graphs $ER(q)$ over $\mathbb{F}_q$ for $q \in \{2, 3, 4, 5, 7, 8, 9, 11\}$ (`analyze_552_polarity.py`), verifying $C_4$-freeness directly, with $N = q^2 + q + 1$, $q+1$ absolute vertices of degree $q$, and $q^2$ non-absolute vertices of degree $q+1$.
 
 1. **Exact Settlement of $R(C_4, S_{39}) = 46$ (`verify_552_parsons_and_summary.py`):**
-   - In Boza's table (`boza_2409_12770.pdf`, p. 4), $f(38) = 45$ and $f(39) \le 46$ (from Zhang–Chen–Cheng `[16]`), while OEIS A006672 ends at $a(38) = 45$.
+   - In Boza's table ([arXiv:2409.12770](https://arxiv.org/abs/2409.12770), p. 4), $f(38) = 45$ and $f(39) \le 46$ (from Zhang–Chen–Cheng `[16]`), while OEIS A006672 ends at $a(38) = 45$.
    - Using HiGHS MILP on $ER(7)$ ($N = 57$), we found and independently verified an explicit **45-vertex induced subgraph** $G' \subset ER(7)$ (deleting 12 vertices, 3 absolute and 9 non-absolute) that is **$C_4$-free** with $\delta(G') = 6$ and $\Delta(G') = 8$.
    - Since $45 - 6 = 39$, this rigorously proves $R(C_4, S_{39}) \ge 46$. Combined with the known upper bound $f(39) \le 46$, this confirms $R(C_4, S_{39}) = 46$.
 2. **Exact MILP Optima on $ER(7), ER(8), ER(9)$ (`inspect_hog_structure.py`, `test_552_er9_er11.py`):**

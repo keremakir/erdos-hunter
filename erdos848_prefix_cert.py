@@ -114,7 +114,7 @@ def verify_all_endpoints(K_max=40):
         flush=True,
     )
     if not failed_K:
-        out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos848_endpoint_certs.json")
+        out_path = (Path(__file__).resolve().parent / "erdos848_endpoint_certs.json")
         out_path.write_text(json.dumps({"M_covered": M, "K_max": K_max, "valid_list": all_valid, "certs": certs}, indent=2), encoding="utf-8")
         print(f"[100% CERTIFIED] Saved dual K-coloring certificates for ALL N <= {M} to {out_path}!", flush=True)
 

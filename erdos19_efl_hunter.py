@@ -303,7 +303,7 @@ def main():
         }
 
     print(f"\nFinished in {time.perf_counter()-t0:.2f}s.", flush=True)
-    out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos19_hunter_results.json")
+    out_path = (Path(__file__).resolve().parent / "erdos19_hunter_results.json")
     out_path.write_text(json.dumps(stats, indent=2), encoding="utf-8")
     print(f"Saved results to {out_path}", flush=True)
 

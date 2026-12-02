@@ -9,4 +9,5 @@ __pycache__/
 .gravitycourt/
 .court/
 formal-conjectures-pr/
+*.pdf
 tmp_*.json

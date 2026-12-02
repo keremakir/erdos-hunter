@@ -219,7 +219,7 @@ def main():
 
     dt = time.perf_counter() - t0
     print(f"\nFinished {sum(r['restarts'] for r in results):,} exact diameter-2-critical minimalizations in {dt:.2f}s.", flush=True)
-    out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos742_results.json")
+    out_path = (Path(__file__).resolve().parent / "erdos742_results.json")
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Saved to {out_path}", flush=True)
 

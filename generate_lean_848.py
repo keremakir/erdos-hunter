@@ -28,7 +28,7 @@ from pathlib import Path
 
 
 def main():
-    root = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter")
+    root = Path(__file__).resolve().parent
     cert_data = json.loads((root / "erdos848_endpoint_certs.json").read_text(encoding="utf-8"))
 
     K_target = 12  # N_12 = 7 + 25*12 = 307 (covers ALL 0 <= N <= 307!)

@@ -23,7 +23,7 @@ from pathlib import Path
 # ============================================================================
 def audit_552():
     print("=== [AUDIT 1] ERDŐS #552 — R(C_4, S_n) Independent Verification ===")
-    path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos552_exact_values.json")
+    path = (Path(__file__).resolve().parent / "erdos552_exact_values.json")
     data = json.loads(path.read_text(encoding="utf-8"))
 
     # Independent GF(7) and GF(8) construction
@@ -204,7 +204,7 @@ def audit_128():
         print(f"  [PASS] {name:22s} | all p_v(w) in [0,1], E[|S|]=n/2, poly_err={max_poly_err:.1e}, best_E[e(S)]/n^2={best_c:.6f}")
 
     # Check saved exact rational certificate metadata
-    cert = json.loads(Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos128_exact_rational_cert.json").read_text(encoding="utf-8"))
+    cert = json.loads((Path(__file__).resolve().parent / "erdos128_exact_rational_cert.json").read_text(encoding="utf-8"))
     assert cert["exact_ldlt_all_pd"] is True and cert["max_S_exact_strictly_negative"] is True
     print(f"  [PASS] Exact rational cert ({cert['bound_fraction']} = {cert['bound_decimal']}) metadata verified: max_S={cert['max_S_exact_float']:.3e} < 0.\n")
 
@@ -283,7 +283,7 @@ def audit_23():
         assert abs(best - expected_min) < 1e-12, f"{name}: got {best}, expected {expected_min}"
         print(f"  [PASS] {name:10s} | 2-nbr cut min(e(A)+e(B))/n^2 = {best:.6f} (exact match!)")
 
-    cert = json.loads(Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos23_exact_rational_cert.json").read_text(encoding="utf-8"))
+    cert = json.loads((Path(__file__).resolve().parent / "erdos23_exact_rational_cert.json").read_text(encoding="utf-8"))
     assert cert["exact_ldlt_all_pd"] is True and cert["max_S_exact_float"] < 0
     print(f"  [PASS] Exact rational cert ({cert['bound_fraction']} = {cert['bound_decimal']}) verified: max_S={cert['max_S_exact_float']:.3e} < 0.\n")
 

@@ -193,7 +193,7 @@ def main():
 
     dt = time.perf_counter() - t0
     print(f"\nFinished {sum(r['steps'] for r in results):,} SA steps across 8 parallel workers in {dt:.2f}s.", flush=True)
-    out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos64_v2_results.json")
+    out_path = (Path(__file__).resolve().parent / "erdos64_v2_results.json")
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Saved to {out_path}", flush=True)
 

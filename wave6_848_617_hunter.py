@@ -253,6 +253,6 @@ if __name__ == "__main__":
         "erdos848_N2500": {"counterexamples": cex_848, "non_mod25_ties": ties_848},
         "erdos617_r5_K26": {"min_bad_6sets_out_of_1151150": best_617, "per_color": per_col_617, "counterexample_found": (best_617 == 0)},
     }
-    Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\wave6_848_617_results.json").write_text(
+    (Path(__file__).resolve().parent / "wave6_848_617_results.json").write_text(
         json.dumps(out, indent=2), encoding="utf-8"
     )

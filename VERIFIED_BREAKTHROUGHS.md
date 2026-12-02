@@ -1,5 +1,5 @@
 # Erdős-Hunter Doğrulanmış 1. Dalga Bulguları (Kalıcı Arşiv)
-Tarih: 2026-11-25 | İkinci Beyin Yedeği: `C:\Users\Kerem\Documents\IkinciBeyin\projects\erdos-hunter\Proje.md`
+Tarih: 2026-11-25
 
 1. **Erdős #835:** Tüm bileşik $k+1$ durumları (Kummer $p$-adik elde teoremi), $k=10$ (Mendelsohn-Hung $S(4,5,15)$) ve $k=12$ (Östergård-Pottonen $S(4,5,17)$) kapatıldı. $3 \le k \le 15$ tamamen kapandı; yeni açık sınır $k=16$. Detay: `subagent_alpha/report.md`.
 2. **Erdős #552 (\$100):** `ER(7)`/`ER(8)`/`ER(9)` üzerinde HiGHS MILP tanık avcısı (`erdos552_milp_hunter.py`, `erdos552_exact_values.json`) ile $n=38\dots 72$ aralığı tarandı; $R(C_4, S_{39})=46$ ile birlikte 11 kesin değer ($n \in \{45, 47, 55, 57..64\}$) bağımsız $C_4$-free + $\delta \ge N-n$ tanıklarıyla doğrulandı ve Expander Mixing Lemma spektral engeli kanıtlandı (`subagent_alpha/report.md`).

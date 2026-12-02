@@ -95,7 +95,7 @@ def to_exact_fraction_from_float(val, denom=1000000):
 
 def main():
     t0 = time.perf_counter()
-    cache_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\N7_cache.npz")
+    cache_path = (Path(__file__).resolve().parent / "N7_cache.npz")
     data = np.load(cache_path, allow_pickle=True)
     block_sizes = data["block_sizes"].tolist()
     block_mats = [data[f"B_{i}"] for i in range(len(block_sizes))]
@@ -293,7 +293,7 @@ def main():
             "y_ed": str(y_ed_f),
             "active_inequalities": {ineq_names[i]: float(y_ineq_f[i]) for i in range(K) if y_ineq_f[i] > 0},
         }
-        out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos128_exact_rational_cert.json")
+        out_path = (Path(__file__).resolve().parent / "erdos128_exact_rational_cert.json")
         out_path.write_text(json.dumps(cert_summary, indent=2), encoding="utf-8")
         print(f"Saved certificate summary to {out_path}", flush=True)
     else:

@@ -265,7 +265,7 @@ def main():
     for n, val, q in exact_hits:
         print(f"  R(C_4, S_{n:2d}) = {val}  (witness in ER({q}), verified C_4-free + exact counting upper bound)", flush=True)
 
-    out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos552_exact_values.json")
+    out_path = (Path(__file__).resolve().parent / "erdos552_exact_values.json")
     out_path.write_text(json.dumps(bounds_table, indent=2), encoding="utf-8")
     print(f"\nSaved full table + verified witnesses to {out_path}", flush=True)
 

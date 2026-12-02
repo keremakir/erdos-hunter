@@ -202,7 +202,7 @@ def run_v2():
                 degs = sorted([m.bit_count() for m in graphs_N[idx]])
                 print(f"  Graph #{idx:2d} | weight={x_best[idx]:.4f} | edges={sum(degs)//2} | deg_seq={degs}")
 
-    out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\flag_algebra_128_results.json")
+    out_path = (Path(__file__).resolve().parent / "flag_algebra_128_results.json")
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"\nSaved verified SDP results to {out_path}")
 

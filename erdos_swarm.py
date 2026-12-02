@@ -19,7 +19,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter")
+ROOT = Path(__file__).resolve().parent
 ENV = dict(
     line.strip().split("=", 1)
     for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines()

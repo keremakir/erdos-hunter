@@ -175,7 +175,7 @@ def main():
         )
         results["odd_universes"].append(r)
 
-    out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\erdos7_odd_covering_results.json")
+    out_path = (Path(__file__).resolve().parent / "erdos7_odd_covering_results.json")
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"\nSaved results to {out_path}", flush=True)
 

@@ -408,7 +408,7 @@ def run_N7():
     sanity_check_psi_on_blowups()
 
     t0 = time.perf_counter()
-    cache_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\N7_cache.npz")
+    cache_path = (Path(__file__).resolve().parent / "N7_cache.npz")
     by_n = enumerate_tf_graphs_incremental(7)
     N = 7
     _, graphs_N = by_n[N]
@@ -547,7 +547,7 @@ def run_N7():
                 degs = sorted([m.bit_count() for m in graphs_N[idx]])
                 print(f"  Graph #{idx:3d} | weight={x_best[idx]:.4f} | edges={sum(degs)//2} | deg_seq={degs}", flush=True)
 
-    out_path = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\flag_algebra_128_N7_results.json")
+    out_path = (Path(__file__).resolve().parent / "flag_algebra_128_N7_results.json")
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"\nSaved N=7 results to {out_path}", flush=True)
 

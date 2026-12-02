@@ -1,7 +1,8 @@
+from pathlib import Path
 import yaml, re
 from collections import Counter, defaultdict
 
-path = r"C:\Users\Kerem\.gemini\antigravity\brain\d05eb33c-51dc-4395-9d03-26b886d4c0a4\scratch\problems.yaml"
+path = Path(__file__).resolve().parent / "problems.yaml"
 with open(path, "r", encoding="utf-8") as f:
     data = yaml.safe_load(f)
 

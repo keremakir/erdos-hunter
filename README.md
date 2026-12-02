@@ -26,7 +26,7 @@ Automated mathematical research pipeline combining **Razborov Flag Algebras (SDP
 
 ### 1. Formal Lean 4.36.0 Kernel Verification (Zero `sorry`)
 
-Both [lean_proofs/Erdos835Proofs.lean](lean_proofs/Erdos835Proofs.lean) and [lean_proofs/Erdos552Proofs.lean](lean_proofs/Erdos552Proofs.lean) compile directly with the vanilla **Lean 4.36.0** kernel (`exit code 0`, zero `sorryAx` verified via `#print axioms`):
+All three proof files — [lean_proofs/Erdos835Proofs.lean](lean_proofs/Erdos835Proofs.lean), [lean_proofs/Erdos552Proofs.lean](lean_proofs/Erdos552Proofs.lean), and [lean_proofs/Erdos848Proofs.lean](lean_proofs/Erdos848Proofs.lean) — compile directly with the vanilla **Lean 4.36.0** kernel (`exit code 0`, zero `sorryAx`, zero `native_decide`, verified via `#print axioms`):
 
 ```bash
 ~/.elan/bin/lean lean_proofs/Erdos835Proofs.lean
@@ -34,16 +34,16 @@ Both [lean_proofs/Erdos835Proofs.lean](lean_proofs/Erdos835Proofs.lean) and [lea
 ~/.elan/bin/lean lean_proofs/Erdos848Proofs.lean
 ```
 
-### 2. Python Zero-Import Independent Audit
+### 2. Python Zero-Import Independent Audit & Full Rational Certificate Regeneration
 
-Run the **zero-import independent audit script** (imports zero functions from any solver script) to independently verify all #552 witnesses, #128/#23 certificates & formulas, and #835 arithmetic:
+Run the **zero-import independent audit script** (imports zero functions from any solver script) to independently verify all #552 witnesses, #128/#23 formulas and summary metadata, and #835 arithmetic:
 
 ```bash
 pip install -r requirements.txt
 python independent_audit.py
 ```
 
-To regenerate the exact rational certificates from scratch:
+> **Note on `#128` and `#23` JSON files:** `erdos128_exact_rational_cert.json` and `erdos23_exact_rational_cert.json` store compact verification summaries (active multipliers, denominator, exact `LDL^T` PD status, and worst-case exact slack). To independently construct and run the full zero-float `fractions.Fraction` `LDL^T` rational dual proof over all 18 PSD blocks and 107 triangle-free graphs from scratch, execute:
 
 ```bash
 python flag_algebra_128_N7.py
@@ -53,7 +53,9 @@ python erdos23_flag_algebra_N7.py
 
 ---
 
-## Repository Hygiene
+## Repository Hygiene & License
 
-- API keys (`.env`) and large binary caches (`*.npz`) are excluded via `.gitignore`.
-- All mathematical proofs and certificates are reproducible on a single consumer CPU with zero external API calls.
+- Licensed under the [Apache License 2.0](LICENSE).
+- API keys (`.env`), third-party paper PDFs (`*.pdf`), and large binary caches (`*.npz`) are excluded via `.gitignore`.
+- All mathematical proofs and certificates use portable relative paths and are reproducible on a single consumer CPU with zero external API calls.
+- *AI Usage Disclosure:* Exploration scripts, literature triage, and Lean 4 drafting were assisted by AI tools; every formal theorem and computational bound is independently machine-checked by the Lean 4 kernel or exact rational arithmetic.

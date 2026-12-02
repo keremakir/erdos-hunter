@@ -300,7 +300,7 @@ def run_search(n, degree_seq, time_budget_sec, target_c4_c8_zero=True, check_c16
 
 
 def main():
-    out_dir = Path(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\pilot_results")
+    out_dir = (Path(__file__).resolve().parent / "pilot_results")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("=== FAZ 1: ÖN-KALİBRASYON KAPISI (n=24 Kübik — Markström Sınıfı: C4=0 ve C8=0) ===")

@@ -1,10 +1,12 @@
+from pathlib import Path
 import urllib.request, json, math
 from collections import Counter
 from analyze_552_polarity import build_ER
 
 # 1. Inspect Boza PDF table cleanly using fitz or pdfplumber or pypdf
 import pypdf
-r = pypdf.PdfReader(r"C:\Users\Kerem\.gemini\antigravity\scratch\erdos-hunter\subagent_alpha\boza_2409_12770.pdf")
+pdf_path = Path(__file__).resolve().parent / "boza_2409_12770.pdf"  # Download from https://arxiv.org/pdf/2409.12770
+r = pypdf.PdfReader(str(pdf_path))
 print("=== BOZA PAGES 3-4 RAW TEXT ===")
 for p in [2, 3]:
     print(f"--- Page {p+1} ---")
