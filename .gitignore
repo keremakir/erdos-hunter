@@ -7,4 +7,6 @@ __pycache__/
 *.pyc
 *.npz
 .gravitycourt/
+.court/
+formal-conjectures-pr/
 tmp_*.json

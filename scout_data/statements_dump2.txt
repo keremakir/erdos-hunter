@@ -1,0 +1,923 @@
+
+================ #878 ================
+/-!
+# Erdős Problem 878
+
+*References:*
+- [erdosproblems.com/878](https://www.erdosproblems.com/878)
+- [Er84e] Erdős, P., _On two unconventional number theoretic functions and on some
+  related problems_. (1984), 113--121.
+- [Ki26] Kitamura, K., _Erdős Problem #878 in Lean_,
+  [GitHub repository](https://github.com/KitaKen1/erdos-878-lean/tree/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76) (2026).
+-/
+
+@[expose] public section
+
+open Filter Asymptotics
+open scoped Topology Real
+
+namespace Erdos878
+
+/-- The function $f(n)=\sum_{p\mid n}p^{\lfloor\log_p n\rfloor}$. -/
+noncomputable def f (n : ℕ) : ℕ :=
+  ∑ p ∈ n.primeFactors, p ^ Nat.log p n
+
+open scoped Classical in
+/-- The function $F(n)$ from Erdős Problem 878, with nontrivial terms $a_i \ge 2$. -/
+noncomputable def F (n : ℕ) : ℕ :=
+  ((Finset.Icc 2 n).powerset.filter fun A ↦
+    A ⊆ Finset.Icc 2 n ∧
+      (A : Set ℕ).Pairwise (fun a b ↦ Nat.Coprime a b) ∧
+      ∀ a ∈ A, ∀ p, p.Prime → p ∣ a → p ∣ n).sup fun A ↦ ∑ a ∈ A, a
+
+/-- The maximum of an arithmetic function on $\{0,\ldots,x\}$. -/
+noncomputable def maxUpTo (g : ℕ → ℕ) (x : ℕ) : ℕ :=
+  (Finset.range (x + 1)).sup g
+
+/-- The function $H(x)=\sum_{1\le n<x}f(n)/n$. -/
+noncomputable def H (x : ℕ) : ℝ :=
+  ∑ n ∈ Finset.Ico 1 x, (f n : ℝ) / n
+
+set_option linter.style.formal_proof_palomar false in
+/-- Is it true that, for almost all $n$, $f(n)=o(n\log\log n)$ and
+$F(n)\gg n\log\log n$?
+
+The answer is yes; a Lean proof is given in [Ki26]. -/
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878/FixedLoss.lean#L120"]
+theorem erdos_878.parts.i :
+    ∃ A : Set ℕ, A.HasDensity 1 ∧
+      (fun n : A ↦ (f n : ℝ)) =o[atTop]
+        (fun n : A ↦ (n : ℝ) * Real.log (Real.log (n : ℝ))) ∧
+      (fun n : A ↦ (n : ℝ) * Real.log (Real.log (n : ℝ))) =O[atTop]
+        (fun n : A ↦ (F n : ℝ)) := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- Is it true that $\max_{n\le x}f(n)\sim x\log x/\log\log x$?
+
+The answer is yes; a Lean proof is given in [Ki26]. -/
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878/TrackBEndpointParameters.lean#L630"]
+theorem erdos_878.parts.ii :
+    Tendsto (fun x : ℕ ↦
+        (maxUpTo f x : ℝ) / ((x : ℝ) * Real.log x / Real.log (Real.log x)))
+        atTop (𝓝 1) := by
+  sorry
+
+/-- Is it true that, for all $x$, $\max_{n\le x}f(n)=\max_{n\le x}F(n)$?
+Barreto noted that this is false at $x=210$. -/
+@[category research solved, question, AMS 11]
+theorem erdos_878.parts.iii_all :
+    ¬ ∀ x : ℕ, maxUpTo f x = maxUpTo F x := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- Is it true that, for all large $x$, $\max_{n\le x}f(n)=\max_{n\le x}F(n)$?
+
+This is false, as formalized in Lean 4 by Ilia Pauzner using Gemini 4 Argon. -/
+@[category research solved, question, AMS 11, formal_proof using formal_conjectures at "https://github.com/ilpauzner/formal-conjectures/blob/b7742e7d900ca30503c0dd4c940625a6d9cf0a0c/FormalConjectures/ErdosProblems/878.lean#L435"]
+theorem erdos_878.parts.iii_eventually :
+    ¬ ∀ᶠ x : ℕ in atTop, maxUpTo f x = maxUpTo F x := by
+  sorry
+
+/-- The threshold for the largest prime in the cofactor decomposition. -/
+noncomputable def cofactorThreshold (x : ℕ) : ℝ :=
+  Real.exp (Real.log (x : ℝ) ^ (2 / 3 : ℝ))
+
+/-- The maximum number of distinct prime factors allowed in the cofactor. -/
+noncomputable def omegaCutoff (x : ℕ) : ℕ :=
+  ⌊Real.log (x : ℝ) ^ (1 / 20 : ℝ)⌋₊
+
+================ #436 ================
+/-!
+# Erdős Problem 436
+
+*References:*
+- [erdosproblems.com/436](https://www.erdosproblems.com/436)
+- [ErGr80] Erdős, P. and Graham, R., *Old and new problems and results in combinatorial number
+  theory*. Monographies de L'Enseignement Mathematique (1980).
+- [LeLe62] Lehmer, D. H. and Lehmer, Emma, *On runs of residues*. Proc. Amer. Math. Soc. (1962),
+  102-106.
+- [LLMS62] Lehmer, D. H. and Lehmer, E. and Mills, W. H. and Selfridge, J. L., *Machine proof of a
+  theorem on cubic residues*. Math. Comp. (1962), 407-415.
+- [BiMi63] Bierstedt, R. G. and Mills, W. H., *On the bound for a pair of consecutive quartic
+  residues of a prime*. Proc. Amer. Math. Soc. (1963), 628-632.
+- [LLM63] Lehmer, D. H. and Lehmer, Emma and Mills, W. H., *Pairs of consecutive power residues*.
+  Canadian J. Math. (1963), 172-177.
+- [BLL64] Brillhart, John and Lehmer, D. H. and Lehmer, Emma, *Bounds for pairs of consecutive
+  seventh and higher power residues*. Math. Comp. (1964), 397-407.
+- [Gr64g] Graham, R. L., *On quadruples of consecutive $k$th power residues*. Proc. Amer. Math.
+  Soc. (1964), 196-197.
+- [Du65] Dunton, M., *Bounds for pairs of cubic residues*. Proc. Amer. Math. Soc. (1965),
+  330-332.
+- [Hi91] Hildebrand, Adolf, *On consecutive $k$th power residues. II*. Michigan Math. J. (1991),
+  241-253.
+-/
+
+@[expose] public section
+
+open Filter
+
+namespace Erdos436
+
+/-- `IsPowerResidue k p a` means that $a$ is a $k$th power residue modulo $p$, that is,
+$p \nmid a$ and $a \equiv x^k \pmod{p}$ for some $x$. -/
+def IsPowerResidue (k p a : ℕ) : Prop :=
+  (a : ZMod p) ≠ 0 ∧ ∃ x : ZMod p, x ^ k = a
+
+/-- `r k m p` is the least $r \geq 1$ such that $r, r + 1, \ldots, r + m - 1$ are all $k$th
+power residues modulo $p$, or `⊤` if there is no such $r$. -/
+noncomputable def r (k m p : ℕ) : ℕ∞ :=
+  ⨅ (n : ℕ) (_ : 1 ≤ n ∧ ∀ i < m, IsPowerResidue k p (n + i)), (n : ℕ∞)
+
+/-- $\Lambda(k, m) = \limsup_{p \to \infty} r(k, m, p)$, where $p$ runs over the primes. -/
+noncomputable def runLimsup (k m : ℕ) : ℕ∞ :=
+  limsup (r k m) (atTop ⊓ 𝓟 {p | p.Prime})
+
+@[inherit_doc] local notation "Λ" => runLimsup
+
+/--
+If $p$ is a prime and $k, m \geq 2$, let $r(k, m, p)$ be the minimal $r$ such that
+$r, r + 1, \ldots, r + m - 1$ are all $k$th power residues modulo $p$, and let
+$\Lambda(k, m) = \limsup_{p \to \infty} r(k, m, p)$. Is $\Lambda(k, 2)$ finite for all $k$?
+
+A question of Lehmer and Lehmer [LeLe62]. Hildebrand [Hi91] proved that $\Lambda(k, 2)$ is finite
+for all $k \geq 2$.
+-/
+@[category research solved, question, AMS 11]
+theorem erdos_436.parts.i : ∀ k ≥ 2, Λ k 2 < ⊤ := by
+  sorry
+
+/--
+Is $\Lambda(k, 3)$ finite for all odd $k$?
+
+Lehmer, Lehmer, Mills and Selfridge [LLMS62] proved $\Lambda(3, 3) = 23532$. The question is open
+for odd $k \geq 5$.
+-/
+@[category research open, question, AMS 11]
+theorem erdos_436.parts.ii : ∀ k ≥ 3, Odd k → Λ k 3 < ⊤ := by
+  sorry
+
+/-- Lehmer and Lehmer [LeLe62] proved $\Lambda(2, 2) = 9$. -/
+@[category research solved, AMS 11]
+theorem erdos_436.variants.two_two : Λ 2 2 = 9 := by
+  sorry
+
+/-- Dunton [Du65] proved $\Lambda(3, 2) = 77$. -/
+@[category research solved, AMS 11]
+theorem erdos_436.variants.three_two : Λ 3 2 = 77 := by
+  sorry
+
+/-- Bierstedt and Mills [BiMi63] proved $\Lambda(4, 2) = 1224$. -/
+@[category research solved, AMS 11]
+theorem erdos_436.variants.four_two : Λ 4 2 = 1224 := by
+  sorry
+
+/-- Lehmer, Lehmer and Mills [LLM63] proved $\Lambda(5, 2) = 7888$. -/
+@[category research solved, AMS 11]
+theorem erdos_436.variants.five_two : Λ 5 2 = 7888 := by
+  sorry
+
+/-- Lehmer, Lehmer and Mills [LLM63] proved $\Lambda(6, 2) = 202124$. -/
+
+================ #934 ================
+/-!
+# Erdős Problem 934
+
+*References:*
+- [erdosproblems.com/934](https://www.erdosproblems.com/934)
+- [Er88] Erdős, P., *Problems and results in combinatorial analysis and graph theory*.
+  Discrete Math. 72 (1988), 81-92.
+- [BBPP83] Bermond, J.-C., Bond, J., Paoli, M. and Peyrat, C., *Graphs and interconnection
+  networks: diameter and vulnerability*. Surveys in Combinatorics (Southampton, 1983), London Math.
+  Soc. Lecture Note Ser. 82, Cambridge Univ. Press (1983), 1-30.
+- [CGTT90] Chung, F. R. K., Gyárfás, A., Tuza, Z. and Trotter, W. T., *The maximum number of
+  edges in $2K_2$-free graphs of bounded degree*. Discrete Math. 81 (1990), 129-135.
+- [CCJK22] Cambie, S., Cames van Batenburg, W., de Joannis de Verclos, R. and Kang, R. J.,
+  *Maximising line subgraphs of diameter at most $t$*. SIAM J. Discrete Math. 36 (2022),
+  939-950. [arXiv:2103.11898](https://arxiv.org/abs/2103.11898)
+- [KMP26] Kumar, H., Mohar, B. and Pragada, S., *An improved bound for the strong clique index
+  of graphs*. [arXiv:2607.02698](https://arxiv.org/abs/2607.02698) (2026).
+- [CvBK26] Cames van Batenburg, W. and Korsky, S., *Asymptotically attaining the Moore bound*.
+  [arXiv:2608.03965](https://arxiv.org/abs/2608.03965) (2026).
+-/
+
+@[expose] public section
+
+open Filter
+
+namespace Erdos934
+
+/-- The graph `G` has two edges at distance at least `t`: there are edges `uv` and `wx` of `G`
+such that every vertex of `{u, v}` is at graph distance at least `t` from every vertex of
+`{w, x}`, i.e. the shortest path between the two edges has length at least `t`. We use the
+extended distance `SimpleGraph.edist`, so vertices in different components are at distance `⊤`.
+For `1 ≤ t` the two edges are automatically distinct (indeed vertex-disjoint): `t = 1` means
+vertex-disjoint edges and `t = 2` means an induced `2K₂`. Only `1 ≤ t` is intended. -/
+def HasFarEdges {V : Type*} (G : SimpleGraph V) (t : ℕ) : Prop :=
+  ∃ u v w x : V, G.Adj u v ∧ G.Adj w x ∧
+    ∀ a ∈ ({u, v} : Set V), ∀ b ∈ ({w, x} : Set V), (t : ℕ∞) ≤ G.edist a b
+
+/-- `h t d` is $h_t(d)$: the least `m` such that every graph with at least `m` edges and maximum
+degree at most `d` contains two edges at distance at least `t`. As in [CCJK22] and [KMP26],
+"at least `m` edges" is used, so `h t d - 1` is the largest number of edges of a graph with
+maximum degree at most `d` in which any two edges are at distance less than `t`, i.e. whose line
+graph has diameter at most `t`. Graphs on `Fin n` for arbitrary `n` cover all finite graphs. The
+set is nonempty (for example `3 * d ^ t / 2 + 1` belongs to it by [CCJK22, Theorem 6]), so
+`sInf` is a genuine minimum. -/
+noncomputable def h (t d : ℕ) : ℕ :=
+  sInf {m : ℕ | ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+    (∀ v, (G.neighborSet v).ncard ≤ d) → m ≤ G.edgeSet.ncard → HasFarEdges G t}
+
+/-- If every graph with at least `m` edges and maximum degree at most `d` has two edges at
+distance at least `t`, then `h t d ≤ m`. -/
+@[category API, AMS 5]
+theorem h_le {t d m : ℕ}
+    (hm : ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+      (∀ v, (G.neighborSet v).ncard ≤ d) → m ≤ G.edgeSet.ncard → HasFarEdges G t) :
+    h t d ≤ m := by
+  unfold h
+  exact Nat.sInf_le hm
+
+def erdos_934.answer : ℕ → ℕ → ℕ := sorry
+
+/--
+Let $h_t(d)$ be minimal such that every graph $G$ with $h_t(d)$ edges and maximal degree
+$\leq d$ contains two edges whose shortest path between them has length $\geq t$.
+
+Estimate $h_t(d)$.
+
+A problem of Erdős and Nešetřil [Er88]. Erdős wrote 'This problem seems to be interesting only
+if there is a nice expression for $h_t(d)$.' We read "estimate" as asking for an exact
+expression, as in that remark: `h t d = erdos_934.answer t d` for all `1 ≤ t` and all `d`.
+-/
+@[category research open, question value, AMS 5]
+theorem erdos_934 : ∀ t d : ℕ, 1 ≤ t → h t d = erdos_934.answer t d := by
+  sorry
+
+/--
+It is easy to see that $h_t(d)\leq 2d^t$ always and $h_1(d)=d+1$.
+
+The site (and [CCJK22, p. 1]) states $h_1(d)=d+1$ without restriction; it fails for $d=2$ (the
+triangle has three pairwise intersecting edges, so $h_1(2)=4$), hence we assume $d\neq 2$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_934.variants.h_one : ∀ d : ℕ, d ≠ 2 → h 1 d = d + 1 := by
+  sorry
+
+/--
+Erdős and Nešetřil and Bermond, Bond, Paoli, and Peyrat [BBPP83] independently conjectured that
+$h_2(d) \leq \tfrac{5}{4}d^2+1$, with equality for even $d$. This was proved by Chung, Gyárfás,
+Tuza, and Trotter [CGTT90].
+-/
+@[category research solved, AMS 5]
+
+================ #917 ================
+/-!
+# Erdős Problem 917
+
+*References:*
+- [erdosproblems.com/917](https://www.erdosproblems.com/917)
+- [Er69b] Erdős, P., *Problems and results in chromatic graph theory*. Proof Techniques in Graph
+  Theory (Proc. Second Ann Arbor Graph Theory Conf., Ann Arbor, Mich., 1968) (1969), 27-35.
+  [PDF](https://www.renyi.hu/~p_erdos/1969-13.pdf)
+- [Er93] Erdős, P., *Some of my favorite solved and unsolved problems in graph theory*.
+  Quaestiones Math. 16 (1993), 333-350.
+- [Di52] Dirac, G. A., *A property of $4$-chromatic graphs and some remarks on critical graphs*.
+  J. London Math. Soc. 27 (1952), 85-92.
+- [To70] Toft, B., *On the maximal number of edges of critical $k$-chromatic graphs*. Studia Sci.
+  Math. Hungar. 5 (1970), 461-470.
+- [St87] Stiebitz, M., *Subgraphs of colour-critical graphs*. Combinatorica 7 (1987), 303-312.
+- [LMY23] Luo, C., Ma, J. and Yang, T., *On the maximum number of edges in $k$-critical graphs*.
+  Combin. Probab. Comput. 32 (2023), 900-911.
+  [arXiv:2301.01656](https://arxiv.org/abs/2301.01656)
+
+The question is due to Erdős [Er69b, p. 28]; see also [Er93, p. 341]. See also
+[erdosproblems.com/944](https://www.erdosproblems.com/944) and
+[erdosproblems.com/1032](https://www.erdosproblems.com/1032).
+-/
+
+@[expose] public section
+
+open Filter Asymptotics
+
+namespace Erdos917
+
+/-- A graph `G` is `k`-critical if it has chromatic number `k` and every proper subgraph has
+chromatic number less than `k`. For a finite graph a proper subgraph misses a vertex or an edge, so
+this holds iff `G.IsCritical k` (deleting any vertex lowers the chromatic number) and deleting any
+edge lowers the chromatic number.
+
+The definition of Dirac quoted in [Er69b] uses only the edge condition. That would allow isolated
+vertices, and then $f_k(n)$ below would be a running maximum. We use the standard notion, which is
+also the one in [LMY23]. -/
+def IsKCritical {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=
+  G.IsCritical k ∧ ∀ e ∈ G.edgeSet, G.IsCriticalEdge e
+
+/-- $f_k(n)$ is the largest number of edges of a `k`-critical graph on `n` vertices. A graph on `n`
+vertices has at most $\binom{n}{2}$ edges, so the `sSup` is a maximum whenever such a graph exists.
+If there is none (for example if $n < k$), the value is `0`. -/
+noncomputable def f (k n : ℕ) : ℕ :=
+  sSup {m : ℕ | ∃ G : SimpleGraph (Fin n), IsKCritical G k ∧ G.edgeSet.ncard = m}
+
+/-- A `k`-critical graph on `n` vertices has at most `f k n` edges. -/
+@[category API, AMS 5]
+theorem edgeSet_ncard_le_f {k n : ℕ} {G : SimpleGraph (Fin n)} (hG : IsKCritical G k) :
+    G.edgeSet.ncard ≤ f k n := by
+  unfold f
+  refine le_csSup ⟨Nat.card (Sym2 (Fin n)), ?_⟩ ⟨G, hG, rfl⟩
+  rintro m ⟨H, -, rfl⟩
+  exact Set.ncard_le_card _
+
+/-- The conjectured value $\frac{1}{2}\left(1-\frac{1}{\lfloor k/3\rfloor}\right)n^2$ of $f_k(n)$
+for $k \geq 6$. It is also used for $k = 3$ in `erdos_917.variants.erdos_three_dvd`, where it is
+$0$. -/
+noncomputable def conjecturedValue (k n : ℕ) : ℝ :=
+  1 / 2 * (1 - 1 / ((k / 3 : ℕ) : ℝ)) * (n : ℝ) ^ 2
+
+/-- For $k = 6$ the conjectured value is $n^2/4$. -/
+@[category test, AMS 5]
+theorem conjecturedValue_six (n : ℕ) : conjecturedValue 6 n = (n : ℝ) ^ 2 / 4 := by
+  have h : ((6 / 3 : ℕ) : ℝ) = 2 := by norm_num
+  rw [conjecturedValue, h]
+  ring
+
+/-- The constant $\delta_k$ of the constructions below: $\delta_k = 0$ if $k \equiv 0 \pmod 3$,
+$\delta_k = 1/7$ if $k \equiv 1 \pmod 3$ and $\delta_k = 24/69$ if $k \equiv 2 \pmod 3$. -/
+noncomputable def delta (k : ℕ) : ℝ :=
+  if k % 3 = 0 then 0 else if k % 3 = 1 then 1 / 7 else 24 / 69
+
+/--
+Let $k\geq 4$ and $f_k(n)$ be the largest number of edges in a graph on $n$ vertices which has
+chromatic number $k$ and is critical (i.e. deleting any edge reduces the chromatic number).
+
+Is it true that
+$$f_k(n) \gg_k n^2?$$
+
+This is the first part. It was proved by Toft [To70]. We read $\gg_k$ as: for each $k$ there is
+$c > 0$ with $f_k(n) \geq cn^2$ for all large $n$.
+-/
+@[category research solved, question, AMS 5]
+theorem erdos_917.parts.i :
+    ∀ k : ℕ, 4 ≤ k → ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, c * (n : ℝ) ^ 2 ≤ (f k n : ℝ) := by
+  sorry
+
+/--
+
+================ #627 ================
+/-!
+# Erdős Problem 627
+
+*References:*
+- [erdosproblems.com/627](https://www.erdosproblems.com/627)
+- [AFM25] Araujo, I. and Filipe, R. and Miyazaki, R., *A note on the maximum ratio between
+  chromatic number and clique number*. arXiv:2512.16062 (2025).
+- [Er61d] Erdős, P., *Graph theory and probability. II*. Canadian J. Math. (1961), 346-352.
+- [Er67c] Erdős, P., *Some remarks on chromatic graphs*. Colloq. Math. (1967), 253-256.
+- [Er69b] Erdős, P., *Problems and results in chromatic graph theory*. Proof Techniques in Graph
+  Theory (Proc. Second Ann Arbor Graph Theory Conf., Ann Arbor, Mich., 1968) (1969), 27-35.
+- [My55] Mycielski, J., *Sur le coloriage des graphs*. Colloquium Mathematicum 3 (1955), 161–162.
+  [doi:10.4064/cm-3-2-161-162](https://doi.org/10.4064/cm-3-2-161-162)
+- [Zy52] Zykov, A. A., *On some properties of linear complexes*. Amer. Math. Soc. Translation
+  (1952), 33.
+-/
+
+@[expose] public section
+
+open Filter SimpleGraph
+open scoped Topology Asymptotics
+
+namespace Erdos627
+
+/--
+`maxChromaticCliqueRatio n` is $f(n)$, the maximum of $\chi(G)/\omega(G)$ over all graphs $G$ on
+$n$ vertices.
+
+A graph on `Fin n` is finite, so its chromatic number (an element of `ℕ∞`) is finite and
+`ENat.toNat` returns it. The maximum is taken over the finitely many graphs on `Fin n`, so the
+supremum is attained. For $n = 0$ the only graph is empty, with $\chi = \omega = 0$, and the
+convention $0 / 0 = 0$ gives $f(0) = 0$; this does not affect any asymptotic statement below.
+-/
+noncomputable def maxChromaticCliqueRatio (n : ℕ) : ℝ :=
+  ⨆ G : SimpleGraph (Fin n), (G.chromaticNumber.toNat : ℝ) / (G.cliqueNum : ℝ)
+
+/--
+Let $\omega(G)$ denote the clique number of $G$ and $\chi(G)$ the chromatic number. If $f(n)$ is
+the maximum value of $\chi(G)/\omega(G)$, as $G$ ranges over all graphs on $n$ vertices, then
+does
+$$\lim_{n\to\infty}\frac{f(n)}{n/(\log_2n)^2}$$
+exist?
+
+Since $f(n) \asymp n/(\log_2 n)^2$ (see `Erdos627.erdos_627.variants.theta`), the limit, if it
+exists, is a finite real number.
+-/
+@[category research open, question, AMS 5]
+theorem erdos_627 :
+    ∃ L : ℝ, Tendsto (fun n : ℕ ↦ maxChromaticCliqueRatio n / ((n : ℝ) / Real.logb 2 n ^ 2))
+      atTop (𝓝 L) := by
+  sorry
+
+/--
+Erdős [Er67c] proved that
+$$f(n) \asymp \frac{n}{(\log_2 n)^2}.$$
+-/
+@[category research solved, AMS 5]
+theorem erdos_627.variants.theta :
+    (fun n : ℕ ↦ maxChromaticCliqueRatio n) =Θ[atTop]
+      (fun n : ℕ ↦ (n : ℝ) / Real.logb 2 n ^ 2) := by
+  sorry
+
+/--
+Erdős [Er67c] proved the lower bound
+$$f(n) \geq \left(\frac{1}{4} + o(1)\right) \frac{n}{(\log_2 n)^2}.$$
+-/
+@[category research solved, AMS 5]
+theorem erdos_627.variants.lower :
+    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
+      (1 / 4 - ε) * ((n : ℝ) / Real.logb 2 n ^ 2) ≤ maxChromaticCliqueRatio n := by
+  sorry
+
+/--
+The method of Erdős [Er67c] gives the upper bound
+$$f(n) \leq (4 + o(1)) \frac{n}{(\log_2 n)^2}.$$
+Erdős states the constant as $1$, but Araujo, Filipe, and Miyazaki [AFM25] note that his method
+gives $4$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_627.variants.upper :
+    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
+      maxChromaticCliqueRatio n ≤ (4 + ε) * ((n : ℝ) / Real.logb 2 n ^ 2) := by
+  sorry
+
+/--
+Consequently, if the limit in `Erdos627.erdos_627` exists, it lies in $[1/4, 4]$ [Er67c]
+(with the correction of the upper constant from $1$ to $4$ noted in [AFM25]).
+-/
+@[category research solved, AMS 5]
+theorem erdos_627.variants.limit_bounds :
+
+================ #939 ================
+/-!
+# Erdős Problem 939
+
+*References:*
+- [erdosproblems.com/939](https://www.erdosproblems.com/939)
+- [Ni95] Nitaj, A., _On a conjecture of Erdős on 3-powerful numbers_. Bull. London Math. Soc.
+  (1995), 317-318.
+- [Co98] Cohn, J. H. E., _A conjecture of Erdős on 3-powerful numbers_. Math. Comp. (1998),
+  439-440.
+- [Wa24] Walsh, P., _A question of Erdős on 3-powerful numbers and an elliptic curve analogue
+  of the Ankeny-Artin-Chowla conjecture_. arXiv:2404.03970 (2024).
+- [LaPa67] Lander, L. J. and Parkin, T. R., _A counterexample to Euler's sum of powers
+  conjecture_. Math. Comp. (1967), 101-103.
+-/
+
+@[expose] public section
+
+open Nat
+
+namespace Erdos939
+
+/--
+A set `S` belongs to `Erdos939Sums r` if it meets the following criteria:
+- The elements are positive. `0` has no prime factors, so it is vacuously `r`-powerful, and
+  the source means positive integers.
+- The size of the set is `$|S| = r - 2$`.
+- The elements of the set are coprime (their greatest common divisor is 1).
+- Every element in `S` is an `$r$-powerful` number.
+- The sum of the elements in `S`, i.e., `$\sum_{s \in S} s$`, is also an `$r$-powerful` number.
+
+The summands are taken to be distinct (`S` is a `Finset`). The source does not say whether
+repeated summands are allowed; all known examples and constructions use distinct summands.
+-/
+def Erdos939Sums (r : ℕ) :=
+    {S : Finset ℕ | S.card = r - 2 ∧ S.Coprime ∧ r.Full (∑ s ∈ S, s) ∧
+      ∀ s ∈ S, 0 < s ∧ r.Full s}
+
+/--
+If $r≥4$ then can the sum of $r-2$ coprime $r$-powerful numbers ever be itself $r$-powerful?
+-/
+@[category research open, question, AMS 11]
+theorem erdos_939 : ∀ r ≥ 4, (Erdos939Sums r).Nonempty := by
+  sorry
+
+/--
+If $r≥4$, are there at most finitely many sums of $r-2$ coprime $r$-powerful numbers
+that are themselves $r$-powerful?
+
+The answer is no: for every $r \ge 6$ there are infinitely many such sums, see
+`erdos_939.variants.infinite_of_six_le`. (For $r = 4$ and $r = 5$ the question is open; for
+$r = 4$ no example is known at all, see `erdos_939`.)
+A construction in the site's comments, from GPT-5.5 Pro prompted by Price, gives infinitely
+many for every $r \ge 6$. This statement quantifies over every $r \ge 4$, so it stays open at
+$r = 4$ and $r = 5$. The category is unchanged because the construction is recorded in the
+comments and not in the literature.
+-/
+@[category research solved, question, AMS 11]
+theorem erdos_939.variants.finite : ¬ ∀ r ≥ 4, (Erdos939Sums r).Finite := by
+  sorry
+
+/--
+For every $r \ge 6$ there are infinitely many sums of $r - 2$ coprime $r$-powerful numbers that
+are themselves $r$-powerful.
+
+A construction, found by GPT-5.5 Pro prompted by Liam Price and recorded in the comments on
+[erdosproblems.com/939](https://www.erdosproblems.com/forum/thread/939), expands
+$(X+Y)^r = (X-Y)^r + \sum_{j \text{ odd}} 2\binom{r}{j} X^{r-j} Y^j$, splits the $j = 3$ term into
+$\lfloor r/2 \rfloor - 2$ distinct pieces to obtain exactly $r - 2$ summands, and takes
+$X = q^r$, $Y = B^r$ with $B$ divisible by all primes in the coefficients and $q > B$ a prime not
+dividing $B$; varying $q$ gives infinitely many solutions.
+-/
+@[category research solved, AMS 11]
+theorem erdos_939.variants.infinite_of_six_le : ∀ r ≥ 6, (Erdos939Sums r).Infinite := by
+  sorry
+
+/--
+Are there infinitely many triples of coprime $3$-powerful numbers $a, b, c$ such that $a + b = c$?
+
+The answer is yes. Nitaj [Ni95] proved it, with $2^3\cdot 3^5\cdot 73^3 + 271^3 = 919^3$ as an
+example. In Nitaj's construction at least two of $a, b, c$ are perfect cubes. Cohn [Co98]
+constructed infinitely many triples of which none is a perfect cube, and Walsh [Wa24] gave a
+further construction.
+-/
+@[category research solved, question, AMS 11]
+theorem erdos_939.variants.triples :
+    {(a,b,c) | ({a, b, c} : Finset ℕ).Coprime ∧
+      0 < a ∧ 0 < b ∧
+      (3).Full a ∧ (3).Full b ∧ (3).Full c ∧
+      a + b = c}.Infinite := by
+  sorry
+
+================ #704 ================
+/-!
+# Erdős Problem 704
+
+*References:*
+- [erdosproblems.com/704](https://www.erdosproblems.com/704)
+- [Da26] Davies, J., *Measurable obstructions for unmeasurable colourings*. Preprint (2026).
+  [arXiv:2610.12301](https://arxiv.org/abs/2610.12301)
+- [Er81] Erdős, P., *On the combinatorial problems which I would most like to see solved*.
+  Combinatorica (1981), 25-42.
+- [FrWi81] Frankl, P. and Wilson, R. M., *Intersection theorems with geometric consequences*.
+  Combinatorica (1981), 357-368.
+- [LaRo72] Larman, D. G. and Rogers, C. A., *The realization of distances within sets in
+  Euclidean space*. Mathematika (1972), 1-24.
+- [Pr20] Prosanov, R., *A new proof of the Larman-Rogers upper bound for the chromatic number of
+  the Euclidean space*. Discrete Appl. Math. (2020), 115-120.
+- [Ra00] Raigorodskii, A. M., *On the chromatic number of a space*. Uspekhi Mat. Nauk (2000),
+  147-148.
+-/
+
+@[expose] public section
+
+open Filter
+open scoped Topology
+
+namespace Erdos704
+
+/--
+The unit distance graph $G_n$ on $\mathbb{R}^n$: two points are adjacent if and only if the
+distance between them is $1$.
+-/
+def unitDistanceGraph (n : ℕ) : SimpleGraph (EuclideanSpace ℝ (Fin n)) where
+  Adj x y := dist x y = 1
+  symm.symm x y := by simp [dist_comm]
+
+/--
+Does $\chi(G_n)$ grow exponentially in $n$?
+
+Yes: Frankl and Wilson [FrWi81] proved an exponential lower bound and Larman and Rogers
+[LaRo72] proved an exponential upper bound. Here exponential growth means that there are
+constants $1 < c \leq C$ such that $c^n \leq \chi(G_n) \leq C^n$ for all large $n$.
+-/
+@[category research solved, question, AMS 5 52]
+theorem erdos_704.parts.i :
+    (∃ c > (1 : ℝ), ∀ᶠ n : ℕ in atTop,
+      ∀ k : ℕ, (unitDistanceGraph n).Colorable k → c ^ n ≤ (k : ℝ)) ∧
+    ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
+      ∃ k : ℕ, (unitDistanceGraph n).Colorable k ∧ (k : ℝ) ≤ C ^ n := by
+  sorry
+
+/--
+Let $G_n$ be the unit distance graph in $\mathbb{R}^n$, with two vertices joined by an edge if
+and only if the distance between them is $1$. Does
+$$\lim_{n\to\infty}\chi(G_n)^{1/n}$$
+exist?
+
+This generalises the Hadwiger–Nelson problem (Erdős Problem 508), the case $n = 2$. The
+chromatic number is finite (see `Erdos704.erdos_704.variants.cube_colouring`).
+-/
+@[category research open, question, AMS 5 52]
+theorem erdos_704.parts.ii :
+    ∃ L : ℝ, Tendsto
+      (fun n : ℕ ↦ ((unitDistanceGraph n).chromaticNumber.toNat : ℝ) ^ (1 / (n : ℝ)))
+      atTop (𝓝 L) := by
+  sorry
+
+/--
+The trivial colouring (by tiling with cubes) gives
+$$\chi(G_n) \leq (2 + \sqrt{n})^n.$$
+In particular $\chi(G_n)$ is finite for every $n$.
+-/
+@[category textbook, AMS 5 52]
+theorem erdos_704.variants.cube_colouring :
+    ∀ n : ℕ, ∃ k : ℕ, (unitDistanceGraph n).Colorable k ∧
+      (k : ℝ) ≤ (2 + Real.sqrt n) ^ n := by
+  sorry
+
+/--
+Frankl and Wilson [FrWi81] proved
+$$\chi(G_n) \geq (1 + o(1)) 1.2^n.$$
+-/
+@[category research solved, AMS 5 52]
+theorem erdos_704.variants.frankl_wilson :
+    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
+      ∀ k : ℕ, (unitDistanceGraph n).Colorable k → (1 - ε) * 1.2 ^ n ≤ (k : ℝ) := by
+  sorry
+
+/--
+Raigorodskii [Ra00] proved
+$$\chi(G_n) \geq (1.239\cdots + o(1))^n.$$
+We state the weaker bound with the truncated constant $1.239$: for every $0 < c < 1.239$ we
+
+================ #629 ================
+/-!
+# Erdős Problem 629
+
+*References:*
+- [erdosproblems.com/629](https://www.erdosproblems.com/629)
+- [ERT80] Erdős, Paul and Rubin, Arthur L. and Taylor, Herbert, *Choosability in graphs*.
+  Proceedings of the West Coast Conference on Combinatorics, Graph Theory and Computing (1979),
+  Congress. Numer. XXVI (1980), 125-157. [PDF](https://www.renyi.hu/~p_erdos/1980-07.pdf)
+- [HMT96] Hanson, Denis and MacGillivray, Gary and Toft, Bjarne, *Choosability of bipartite
+  graphs*. Ars Combin. (1996), 183-192.
+- [RaSr00] Radhakrishnan, Jaikumar and Srinivasan, Aravind, *Improved bounds and algorithms for
+  hypergraph $2$-coloring*. Random Structures Algorithms (2000), 4-32.
+-/
+
+@[expose] public section
+
+open Filter SimpleGraph
+
+namespace Erdos629
+
+/-- $n(k)$: the least number of vertices of a bipartite graph $G$ with $\chi_L(G) > k$.
+Bipartite means `Colorable 2`, as in [ERT80], which asks for the least number of nodes of a
+$2$-colorable graph that is not $k$-choosable. -/
+noncomputable def n (k : ℕ) : ℕ :=
+  sInf {m : ℕ | ∃ G : SimpleGraph (Fin m), G.Colorable 2 ∧ k < G.listChromaticNumber}
+
+/-- Any bipartite graph $G$ on $m$ vertices with $\chi_L(G) > k$ gives $n(k) \leq m$. -/
+@[category API, AMS 5]
+theorem n_le {k m : ℕ} (G : SimpleGraph (Fin m)) (hG : G.Colorable 2)
+    (hk : k < G.listChromaticNumber) : n k ≤ m :=
+  Nat.sInf_le ⟨G, hG, hk⟩
+
+def erdos_629.answer : ℕ → ℕ := sorry
+
+/--
+The list chromatic number $\chi_L(G)$ is defined to be the minimal $k$ such that for any
+assignment of a list of $k$ colours to each vertex of $G$ (perhaps different lists for different
+vertices) a colouring of each vertex by a colour on its list can be chosen such that adjacent
+vertices receive distinct colours.
+
+Determine the minimal number of vertices $n(k)$ of a bipartite graph $G$ such that
+$\chi_L(G)>k$.
+-/
+@[category research open, question value, AMS 5]
+theorem erdos_629 : n = erdos_629.answer := by
+  sorry
+
+/--
+A problem of Erdős, Rubin, and Taylor [ERT80], who proved that
+$$2^{k-1}<n(k) <k^22^{k+2}.$$
+
+The chain of inequalities in [ERT80, p. 129] needs $k \geq 2$, since $m(1) = 1 = 2^0$; for
+$k = 1$ the claim holds because $n(1) = 2$. The case $k = 0$ is degenerate ($n(0) = 1$).
+-/
+@[category research solved, AMS 5]
+theorem erdos_629.variants.ert_bounds (k : ℕ) (hk : 1 ≤ k) :
+    2 ^ (k - 1) < n k ∧ n k < k ^ 2 * 2 ^ (k + 2) := by
+  sorry
+
+/--
+They also prove that if $m(k)$ is the size of the smallest family of $k$-sets without property B
+(i.e. the smallest number of $k$-sets in a graph with chromatic number $3$) then
+$m(k)\leq n(k)\leq m(k+1)$.
+
+[ERT80, p. 129] prints the upper bound as $2m(k)$; we state that form. Here $m(k)$ is
+`Hypergraph.minChromaticEdges k 3`, as in Erdős Problem 901. We assume $k \geq 2$: for $k = 1$
+this is `⊤`, since singleton edges admit no proper colouring, whereas $m(1) = 1$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_629.variants.property_b (k : ℕ) (hk : 2 ≤ k) :
+    (Hypergraph.minChromaticEdges k 3).toNat ≤ n k ∧
+      n k ≤ 2 * (Hypergraph.minChromaticEdges k 3).toNat := by
+  sorry
+
+/--
+The lower bounds on $m(k)$ by Radhakrishnan and Srinivasan [RaSr00] imply that
+$$2^k \left(\frac{k}{\log k}\right)^{1/2}\ll n(k).$$
+-/
+@[category research solved, AMS 5]
+theorem erdos_629.variants.radhakrishnan_srinivasan :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      c * 2 ^ k * Real.sqrt (k / Real.log k) ≤ (n k : ℝ) := by
+  sorry
+
+/--
+Erdős, Rubin, and Taylor [ERT80] proved $n(2)=6$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_629.variants.n_two : n 2 = 6 := by
+  sorry
+
+================ #902 ================
+/-!
+# Erdős Problem 902
+
+*References:*
+- [erdosproblems.com/902](https://www.erdosproblems.com/902)
+- [Er63c] Erdős, P., *On a problem in graph theory*. Math. Gaz. 47 (1963), 220-223.
+  [PDF](https://www.renyi.hu/~p_erdos/1963-08.pdf)
+- [Er82e] Erdős, Paul, *Some of my favourite problems which recently have been solved*.
+  (1982), 59-79.
+- [SzSz65] Szekeres, E. and Szekeres, G., *On a problem of Schütte and Erdős*. Math. Gaz. 49
+  (1965), 290-293.
+-/
+
+@[expose] public section
+
+open Filter Asymptotics
+
+namespace Erdos902
+
+/-- `HasPropertyS G n` is Schütte's property $S_n$ [Er63c]: every set `E` of `n` vertices is
+dominated by a vertex outside it, that is, some vertex `x ∉ E` has an edge to every vertex of
+`E`. -/
+def HasPropertyS {V : Type*} (G : Digraph V) (n : ℕ) : Prop :=
+  ∀ E : Finset V, E.card = n → ∃ x ∉ E, ∀ e ∈ E, G.Adj x e
+
+/-- $f(n)$: the least number of vertices of a tournament with property $S_n$.
+
+A tournament with fewer than $n$ vertices has no set of $n$ vertices, so it has property $S_n$
+vacuously; the condition `n ≤ m` excludes this case. -/
+noncomputable def f (n : ℕ) : ℕ :=
+  sInf {m : ℕ | n ≤ m ∧ ∃ G : Digraph (Fin m), G.IsTournament ∧ HasPropertyS G n}
+
+/-- The cyclic tournament on three vertices, `a → a + 1`, has property $S_1$, so
+$f(1) \leq 3$. -/
+@[category test, AMS 5]
+theorem f_one_le : f 1 ≤ 3 := by
+  refine Nat.sInf_le ⟨by norm_num, ⟨fun a b => b = a + 1⟩, ⟨by decide, by decide⟩, ?_⟩
+  intro E hE
+  obtain ⟨a, rfl⟩ := Finset.card_eq_one.1 hE
+  have key : ∀ a : Fin 3, a + 2 ≠ a ∧ a = a + 2 + 1 := by decide
+  refine ⟨a + 2, by simp [(key a).1], fun e he => ?_⟩
+  rw [Finset.mem_singleton.1 he]
+  exact (key a).2
+
+/-- Erdős's tournament on seven vertices [Er63c], with `a → a + 1, a + 2, a + 4` modulo $7$,
+has property $S_2$, so $f(2) \leq 7$. -/
+@[category test, AMS 5]
+theorem f_two_le : f 2 ≤ 7 := by
+  refine Nat.sInf_le ⟨by norm_num, ⟨fun a b => b - a ∈ ({1, 2, 4} : Finset (Fin 7))⟩,
+    ⟨by decide, by decide⟩, ?_⟩
+  intro E hE
+  obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.1 hE
+  have key : ∀ a b : Fin 7, a ≠ b → ∃ x, x ≠ a ∧ x ≠ b ∧
+      a - x ∈ ({1, 2, 4} : Finset (Fin 7)) ∧ b - x ∈ ({1, 2, 4} : Finset (Fin 7)) := by
+    decide
+  obtain ⟨x, hxa, hxb, ha, hb⟩ := key a b hab
+  refine ⟨x, by simp [hxa, hxb], fun e he => ?_⟩
+  rcases Finset.mem_insert.1 he with rfl | he
+  · exact ha
+  · rw [Finset.mem_singleton.1 he]
+    exact hb
+
+def erdos_902.answer : ℕ → ℝ := sorry
+
+/--
+Let $f(n)$ be minimal such that there is a tournament (a complete directed graph) on $f(n)$
+vertices such that every set of $n$ vertices is dominated by at least one other vertex.
+Estimate $f(n)$.
+-/
+@[category research open, question value, AMS 5]
+theorem erdos_902 : (fun n ↦ (f n : ℝ)) =Θ[atTop] erdos_902.answer := by
+  sorry
+
+/--
+It is easy to check that $f(1)=3$ and $f(2)=7$.
+
+This is the statement for $f(1)$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_902.variants.f_one : f 1 = 3 := by
+  refine le_antisymm f_one_le (le_csInf ⟨3, ?_⟩ ?_)
+  · refine ⟨by norm_num, ⟨fun a b => b = a + 1⟩, ⟨by decide, by decide⟩, ?_⟩
+    intro E hE
+    obtain ⟨a, rfl⟩ := Finset.card_eq_one.1 hE
+    have key : ∀ a : Fin 3, a + 2 ≠ a ∧ a = a + 2 + 1 := by decide
+    refine ⟨a + 2, by simp [(key a).1], fun e he => ?_⟩
+    rw [Finset.mem_singleton.1 he]
+    exact (key a).2
+  · rintro m ⟨hm, G, hG, hS⟩
+    by_contra! hm3
+
+================ #242 ================
+/-!
+# Erdős Problem 242
+
+*References:*
+- [erdosproblems.com/242](https://www.erdosproblems.com/242)
+- [Si56] Sierpiński, W., Sur les décompositions de nombres rationnels en fractions primaires.
+  Mathesis (1956), 16--32.
+-/
+
+@[expose] public section
+
+open scoped Topology
+
+namespace Erdos242
+
+/--
+For every $n>2$ there exist distinct integers $1 ≤ x < y < z$
+such that $\frac 4 n = \frac 1 x + \frac 1 y + \frac 1 z$.
+-/
+@[category research open, AMS 11]
+theorem erdos_242 (n : ℕ) (hn : 2 < n) :
+    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
+  sorry
+
+/--
+Schinzel conjectured (see [Si56]) the generalisation that, for any fixed $a$, if $n$ is sufficiently
+large in terms of $a$ then there exist distinct integers $1\leq x < y < z$ such that
+$\frac{a}{n} = \frac{1}{x}+\frac{1}{y}+\frac{1}{z}.$
+-/
+@[category research open, AMS 11]
+theorem erdos_242.variants.schinzel_generalization
+    (a : ℕ) (ha : 0 < a) :
+    ∀ᶠ (n : ℕ) in Filter.atTop, ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (a / n : ℚ) = 1 / x + 1 / y + 1 / z := by
+  sorry
+
+end Erdos242
+
+================ #398 ================
+/-!
+# Erdős Problem 398
+
+*References:*
+ - [erdosproblems.com/398](https://www.erdosproblems.com/398)
+ - [Wikipedia: Brocard's problem](https://en.wikipedia.org/wiki/Brocard%27s_problem)
+-/
+
+@[expose] public section
+
+open Nat
+
+namespace Erdos398
+
+/--
+**Brocard's Problem**
+Does $n! + 1 = m^2$ have integer solutions other than $n = 4, 5, 7$?
+-/
+@[category research open, question, AMS 11]
+theorem erdos_398 : {n | ∃ m, n ! + 1 = m ^ 2} = {4, 5, 7} := by
+  sorry
+
+end Erdos398
+
+================ #488 ================
+/-!
+# Erdős Problem 488
+
+*Reference:* [erdosproblems.com/488](https://www.erdosproblems.com/488)
+-/
+
+@[expose] public section
+
+
+namespace Erdos488
+
+/--
+Let $A$ be a finite set and
+$$B=\{ n \geq 1 : a\mid n\textrm{ for some }a\in A\}.$$
+Is it true that, for every $m>n\geq \max(A)$,
+$$\frac{\lvert B\cap [1,m]\rvert }{m}< 2\frac{\lvert B\cap [1,n]\rvert}{n}?$$
+-/
+@[category research open, question, AMS 5 11]
+theorem erdos_488 : ∀ (A : Finset ℕ), A.Nonempty →
+    -- These are needed for the reasons outlined here: https://github.com/google-deepmind/formal-conjectures/pull/256
+    0 ∉ A → 1 ∉ A →
+    letI B := {n ≥ 1 | ∃ a ∈ A, a ∣ n}
+    ∀ᵉ (n : ℕ) (m > n), A.max ≤ n →
+      ((Finset.Icc 1 m).filter (· ∈ B)).card / (m : ℚ) <
+        2 * ((Finset.Icc 1 n).filter (· ∈ B)).card / n := by
+  sorry
+
+end Erdos488

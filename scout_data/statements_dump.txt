@@ -1,0 +1,969 @@
+
+================ #151 ================
+/-!
+# Erdős Problem 151
+
+*References:*
+- [erdosproblems.com/151](https://www.erdosproblems.com/151)
+- [Er88] Erdős, P., *Problems and results in combinatorial analysis and graph theory*.
+  Discrete Math. (1988), 81-92.
+- [EGT92] Erdős, P. and Gallai, T. and Tuza, Zs., *Covering the cliques of a graph with
+  vertices*. Discrete Math. (1992), 279-289.
+-/
+
+@[expose] public section
+
+namespace Erdos151
+
+open SimpleGraph
+
+/-- $H(n)$: the largest `k` such that every triangle-free graph on `n` vertices contains an
+independent set on `k` vertices. -/
+noncomputable def H (n : ℕ) : ℕ :=
+  sSup {k | ∀ G : SimpleGraph (Fin n), G.CliqueFree 3 → ∃ s, G.IsNIndepSet k s}
+
+/--
+For a graph $G$, let $\tau(G)$ denote the minimal number of vertices that include at least one
+from each maximal clique of $G$ on at least two vertices. Let $H(n)$ be maximal such that every
+triangle-free graph on $n$ vertices contains an independent set on $H(n)$ vertices.
+
+If $G$ is a graph on $n$ vertices, is $\tau(G)\leq n-H(n)$?
+
+Erdős remarked that this is perhaps completely wrongheaded [Er88].
+-/
+@[category research open, question, AMS 5]
+theorem erdos_151 :
+    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), cliqueTransversalNumber G ≤ n - H n := by
+  sorry
+
+/--
+Erdős and Gallai made no progress on the question even when $G$ is $K_4$-free [Er88].
+-/
+@[category research open, question, AMS 5]
+theorem erdos_151.variants.cliqueFree_four :
+    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.CliqueFree 4 →
+      cliqueTransversalNumber G ≤ n - H n := by
+  sorry
+
+/--
+If $G$ is triangle-free, then $\tau(G)\leq n-H(n)$: the complement of an independent set meets
+every edge.
+-/
+@[category research solved, AMS 5]
+theorem erdos_151.variants.cliqueFree_three (n : ℕ) (G : SimpleGraph (Fin n))
+    (hG : G.CliqueFree 3) : cliqueTransversalNumber G ≤ n - H n := by
+  sorry
+
+/--
+It is easy to see that $\tau(G)\leq n-\sqrt{n}$. We state this with $\lfloor\sqrt{n}\rfloor$:
+with the real square root the bound fails for a single edge ($n = 2$, $\tau = 1$).
+-/
+@[category research solved, AMS 5]
+theorem erdos_151.variants.sqrt_bound (n : ℕ) (G : SimpleGraph (Fin n)) :
+    cliqueTransversalNumber G ≤ n - Nat.sqrt n := by
+  sorry
+
+end Erdos151
+
+================ #287 ================
+/-!
+# Erdős Problem 287
+
+*Reference:* [erdosproblems.com/287](https://www.erdosproblems.com/287)
+-/
+
+@[expose] public section
+
+namespace Erdos287
+
+/-- The maximum gap between consecutive terms of a finite sequence `s : Fin k → ℕ`,
+i.e., $\max_{0 \le i < k-1} (s(i+1) - s(i))$. -/
+def max_gap (k : ℕ) (s : Fin k → ℕ ) : ℕ  :=
+   Finset.sup Finset.univ (fun i : Fin (k - 1) =>
+      s  ⟨i.val + 1, by omega⟩ - s ⟨i.val, by omega⟩)
+
+/--
+Let $k\geq2$. Is it true that, for any distinct integers
+$1 < n_1 < \cdots < n_k$ such that $\sum_{i=1}^k \frac{1}{n_i} = 1$,
+we must have $\max(n_{i+1} - n_i) \geq 3$?
+-/
+@[category research open, question, AMS 11]
+theorem erdos_287 :
+    ∀ (k : ℕ) (hk : 2 ≤ k) (s : Fin k → ℕ),
+    StrictMono s → 1 < s ⟨0, by omega⟩ →
+    ∑ i : Fin k, 1/ (s i : ℝ) = 1 →
+    3 ≤ max_gap k s:= by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+The lower bound of $\geq 2$ is equivalent to saying that $1$ is not the sum of reciprocals of
+consecutive integers, proved by Erdős [Er32].
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/Zed-Rez/erdos-287-lean/blob/8bf27b1915ffbd155f071acbc57ba223451dc8ef/P287/gap_full.lean#L276-L281"]
+theorem erdos_287.variants.gap_at_least_two :
+    ∀ (k : ℕ) (_ : 2 ≤ k) (s : Fin k → ℕ),
+    StrictMono s → 1 < s ⟨0, by omega⟩ →
+    ∑ i : Fin k, 1 / (s i : ℝ) = 1 →
+    2 ≤ max_gap k s := by
+  sorry
+
+/--
+The example $1 = \frac{1}{2}+\frac{1}{3}+\frac{1}{6}$ shows that $3$ would be best possible here:
+the sequence $(2, 3, 6)$ is a valid Egyptian fraction representation of $1$ with
+`max_gap = 3`.
+-/
+@[category test, AMS 11]
+theorem erdos_287.test.best_possible :
+    let s : Fin 3 → ℕ := ![2, 3, 6]
+    StrictMono s ∧
+    1 < s 0 ∧
+    ∑ i : Fin 3, 1 / (s i : ℝ) = 1 ∧
+    max_gap 3 s = 3 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · decide
+  · decide
+  · norm_num [Fin.sum_univ_three, max_gap, show (![2, 3, 6] : Fin 3 → ℕ) 0 = 2 from rfl,
+      show (![2, 3, 6] : Fin 3 → ℕ) 1 = 3 from rfl,
+      show (![2, 3, 6] : Fin 3 → ℕ) 2 = 6 from rfl]
+  · rfl
+
+/--
+For all large $N$, there exists a prime $p \in [N, 2N]$ such that $\frac{p+1}{2}$ is also prime.
+
+This is an open conjecture. If true, it would imply `erdos_287` for all but at most finitely
+many exceptions (see `erdos_287.variants.prime_conjecture_implies`).
+-/
+@[category research open, question, AMS 11]
+theorem erdos_287.variants.prime_conjecture :
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      ∃ p : ℕ, Nat.Prime p ∧ N ≤ p ∧ p ≤ 2 * N ∧ Nat.Prime ((p + 1) / 2) := by
+  sorry
+
+/--
+The conjecture `erdos_287` would follow for all but at most finitely many exceptions if it were
+known that, for all large $N$, there exists a prime $p \in [N, 2N]$ such that $\frac{p+1}{2}$
+is also prime.
+
+More precisely: if the prime conjecture holds, then there exists $k_0$ such that for all
+$k \geq k_0$, any Egyptian fraction representation of $1$ with $k$ terms and all terms $> 1$
+must have $\max(n_{i+1} - n_i) \geq 3$.
+-/
+
+================ #307 ================
+/-!
+# Erdős Problem 307
+
+*Reference:* [erdosproblems.com/307](https://www.erdosproblems.com/307)
+-/
+
+@[expose] public section
+
+namespace Erdos307
+
+open scoped Finset
+
+/--
+Are there two finite set of primes $P$ and $Q$ such that
+
+$$
+1 = \left( \sum_{p \in P} \frac{1}{p} \right) \left( \sum_{q \in Q} \frac{1}{q} \right)
+$$
+?
+
+Asked by Barbeau [Ba76].
+
+[Ba76] Barbeau, E. J., _Computer challenge corner: Problem 477: A brute force program._
+-/
+@[category research open, question, AMS 11]
+theorem erdos_307 : ∃ P Q : Finset ℕ, (∀ p ∈ P, p.Prime) ∧ (∀ q ∈ Q, q.Prime) ∧
+    1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) := by
+  sorry
+
+/--
+Instead of asking for sets of primes, ask only that all elements in the sets be relatively coprime.
+
+Cambie has found several examples when this weakened version is true. For example,
+$$
+1=\left(1+\frac{1}{5}\right)\left(\frac{1}{2}+\frac{1}{3}\right)
+$$
+and
+$$
+1=\left(1+\frac{1}{41}\right)\left(\frac{1}{2}+\frac{1}{3}+\frac{1}{7}\right).
+$$
+-/
+@[category textbook, AMS 5 11]
+theorem erdos_307.variants.coprime : ∃ P Q : Finset ℕ, 0 ∉ P ∩ Q ∧ 1 < #P ∧ 1 < #Q ∧
+    Set.Pairwise P Nat.Coprime ∧ Set.Pairwise Q Nat.Coprime ∧
+    1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) := by
+  simp only [Finset.mem_inter, not_and]
+  use {1, 5}, {2, 3}
+  norm_num +decide
+
+/--
+Does the weakened coprime version have an example with $1\not\in P\cup Q$? None was known.
+Solved in 2026: there is an example with $|Q| = 5$ and $|P| = 968$. It was found and formalised by
+AI agents (Claude) in a project run by D. Phillips; see the linked Palomar entry.
+-/
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000045"]
+theorem erdos_307.variants.coprime_one_notMem : ∃ P Q : Finset ℕ, 0 ∉ P ∩ Q ∧ 1 ∉ P ∪ Q ∧
+    1 < #P ∧ 1 < #Q ∧ Set.Pairwise P Nat.Coprime ∧ Set.Pairwise Q Nat.Coprime ∧
+    1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+A machine-checked **barrier** for Erdős 307 (Bonfioli, 2026): any solution with `Q` nonempty uses at
+least 59 primes in total, and `(∏_{p ∈ P} p)² ≥ 4·10¹¹²` — i.e. `∏_{p ∈ P} p ≥ 2·10⁵⁶` (and, by
+symmetry, the same for `∏ Q`); so no solution lies below a prime-product of `2.09·10⁵⁶`. The full
+`sorry`-free proof is in the linked repository (`Closed.lean`): the left conjunct is `card_ge_59`,
+the right is `erdos307_barrier_closed`. Both depend on `propext, Classical.choice, Quot.sound` and
+nothing further: the evaluation of the first 59 primes is kernel-checked by `decide`, so no
+`native_decide` enters this statement.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+"https://github.com/ElVec1o/erdos307/blob/76d242b024102f32d8411c714be4ad140a8b7c4b/lean/Erdos307/Closed.lean#L121"]
+theorem erdos_307.barrier {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime) (hQne : Q.Nonempty)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) :
+    59 ≤ #(P ∪ Q) ∧ (4 * 10 ^ 112 : ℚ) ≤ (∏ p ∈ P, (p : ℚ)) ^ 2 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+A stronger machine-checked **barrier** (Bonfioli, 2026), closing the 59-prime level: any solution of
+Erdős 307 in fact uses at least `60` primes in total. The full `sorry`-free proof is `erdos307_sixty`
+in the linked repository (`Sixty.lean` at tag `v1.1.1`); its only non-logical input is a `native_decide`
+depth-first search establishing that no admissible 59-prime support survives the Pythagorean
+
+================ #506 ================
+/-!
+# Erdős Problem 506
+
+*References:*
+- [erdosproblems.com/506](https://www.erdosproblems.com/506)
+- [El67] Elliott, P. D. T. A., *On the number of circles determined by $n$ points*, Acta Math.
+  Acad. Sci. Hungar. (1967), 181–188.
+- [BaBa94] Bálintová, A. and Bálint, V., *On the number of circles determined by $n$ points in the
+  Euclidean plane*, Acta Math. Hungar. (1994), 283–289.
+- [PuSm] Purdy and Smith. No reference found.
+-/
+
+@[expose] public section
+
+namespace Erdos506
+
+open EuclideanGeometry
+
+/--
+The number of circles determined by a set of points `P` in the plane: the number of distinct
+circles (spheres) passing through at least three of the points of `P`. (Three distinct points lie
+on a common circle precisely when they are not collinear, so this counts exactly the circumcircles
+of the non-collinear triples of `P`.)
+-/
+noncomputable def numCircles (P : Set ℝ²) : ℕ :=
+  Set.ncard { s : Sphere ℝ² | 3 ≤ {p ∈ P | p ∈ s}.ncard }
+
+def erdos_506.answer (n : ℕ) : ℕ := sorry
+
+/--
+What is the minimum number of circles determined by any $n$ points in $\mathbb{R}^2$, not all on a
+circle?
+
+There is clearly some non-degeneracy condition intended here - probably either that not all the
+points are on a line, or the stronger condition that no three points are on a line.
+
+The answer is known for $n > 393$ (see `erdos_506.variants.large_n`) but the problem appears to
+remain open for small $n$ (see `erdos_506.variants.small_n`).
+-/
+-- Formalisation notes:
+-- * Following Elliott, the non-degeneracy condition used here is the weaker of the two: the points
+--   are not all on a line and not all on a circle.
+-- * The hypothesis `4 ≤ n` is not a restriction of the problem, but excludes the degenerate range
+--   where no admissible configuration exists: fewer than three points are collinear, and any three
+--   non-collinear points lie on a common circle, so the set below is empty for `n < 4`.
+@[category research open, question value, AMS 51 52]
+theorem erdos_506 (n : ℕ) (hn : 4 ≤ n) :
+    IsLeast { k : ℕ | ∃ P : Finset ℝ²,
+        P.card = n ∧ ¬ Collinear ℝ (P : Set ℝ²) ∧ ¬ Cospherical (P : Set ℝ²) ∧
+        numCircles (P : Set ℝ²) = k }
+      (erdos_506.answer n) := by
+  sorry
+
+def erdos_506.variants.large_n.answer (n : ℕ) : ℕ := (n - 1).choose 2 + 1 - (n - 1) / 2
+
+/--
+For $n > 393$ the answer is $\binom{n-1}{2} + 1 - \left\lfloor \frac{n-1}{2} \right\rfloor$
+(Elliott [El67], with the correction of Purdy and Smith [PuSm], also reported in [BaBa94]): this is
+both a lower bound for every such configuration and is attained, e.g. by a circle with $n - 1$
+points together with a single point off the circle.
+-/
+@[category research solved, question value, AMS 51 52]
+theorem erdos_506.variants.large_n (n : ℕ) (hn : 393 < n) :
+    IsLeast { k : ℕ | ∃ P : Finset ℝ²,
+        P.card = n ∧ ¬ Collinear ℝ (P : Set ℝ²) ∧ ¬ Cospherical (P : Set ℝ²) ∧
+        numCircles (P : Set ℝ²) = k }
+      (erdos_506.variants.large_n.answer n) := by
+  sorry
+
+def erdos_506.variants.small_n.answer (n : ℕ) : ℕ := sorry
+
+/--
+The problem appears to remain open for small $n$: Elliott's answer is established only for
+$n > 393$, so the minimum number of circles determined by $n$ points, not all on a line and not all
+on a circle, is unknown for $n \le 393$.
+-/
+@[category research open, question value, AMS 51 52]
+theorem erdos_506.variants.small_n (n : ℕ) (hn : 4 ≤ n) (hn' : n ≤ 393) :
+    IsLeast { k : ℕ | ∃ P : Finset ℝ²,
+        P.card = n ∧ ¬ Collinear ℝ (P : Set ℝ²) ∧ ¬ Cospherical (P : Set ℝ²) ∧
+        numCircles (P : Set ℝ²) = k }
+      (erdos_506.variants.small_n.answer n) := by
+  sorry
+
+/--
+
+================ #551 ================
+/-!
+# Erdős Problem 551
+
+*References:*
+- [erdosproblems.com/551](https://www.erdosproblems.com/551)
+- [BoEr73] Bondy, J. A. and Erdős, P., Ramsey numbers for cycles in graphs. J. Combin. Theory
+  Ser. B (1973), 46-54.
+- [Ni05] Nikiforov, V., The cycle-complete graph Ramsey numbers. Combin. Probab. Comput. (2005),
+  349-370.
+- [KLS21] Keevash, P., Long, E. and Skokan, J., Cycle-complete Ramsey numbers.
+  Int. Math. Res. Not. IMRN (2021), 277-302.
+-/
+
+@[expose] public section
+
+open Filter
+
+namespace Erdos551
+
+/--
+Prove that
+$$R(C_k,K_n)=(k-1)(n-1)+1$$
+for $k\geq n\geq 3$ (except when $n=k=3$).
+
+Asked by Erdős, Faudree, Rousseau, and Schelp.
+This problem is #18 in Ramsey Theory in the graphs problem collection.
+-/
+@[category research open, AMS 5]
+theorem erdos_551 :
+    ∀ (k n : ℕ), 3 ≤ n → n ≤ k → ¬(n = 3 ∧ k = 3) →
+      SimpleGraph.graphRamsey (SimpleGraph.cycleGraph k)
+        (SimpleGraph.completeGraph (Fin n)) = (k - 1) * (n - 1) + 1 := by
+  sorry
+
+/--
+For sufficiently large $n$ and every $k\geq n$, $R(C_k,K_n)=(k-1)(n-1)+1$.
+
+Keevash, Long, and Skokan [KLS21] have proved this identity when
+$k\geq C\frac{\log n}{\log\log n}$ for some constant $C$, thus establishing the conjecture
+for sufficiently large $n$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_551.variants.sufficiently_large :
+    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, n ≤ k →
+      SimpleGraph.graphRamsey (SimpleGraph.cycleGraph k)
+        (SimpleGraph.completeGraph (Fin n)) = (k - 1) * (n - 1) + 1 := by
+  sorry
+
+end Erdos551
+
+================ #556 ================
+/-!
+# Erdős Problem 556
+
+A problem of Bondy and Erdős: for the cycle $C_n$ with $n \ge 4$, the $3$-colour Ramsey number
+satisfies
+$$R(C_n; 3) \le 4n - 3.$$
+The triangle is excluded: $C_3 = K_3$ and $R(K_3; 3) = 17 > 9$ [Rad]. The bound is best possible for odd $n$, where equality is conjectured (and known for large odd
+$n$). Łuczak proved the asymptotic bound $R(C_n; 3) \le (4 + o(1))n$, and $(3 + o(1))n$ for even
+$n$; Kohayakawa, Simonovits and Skokan settled large odd $n$, and Benevides and Skokan large even
+$n$, but the inequality for all $n$ remains open.
+
+*References:*
+- [erdosproblems.com/556](https://www.erdosproblems.com/556)
+- [Er81] P. Erdős, *On the combinatorial problems which I would most like to see solved*,
+  Combinatorica 1 (1981), 25-42.
+- [Lu99] T. Łuczak, *$R(C_n, C_n, C_n) \le (4 + o(1))n$*, J. Combin. Theory Ser. B 75 (1999),
+  174-187.
+- [KSS05] Y. Kohayakawa, M. Simonovits, J. Skokan, *The 3-colored Ramsey number of odd cycles*,
+  Proceedings of GRACO2005 (2005), 397-402.
+- [BeSk09] F. S. Benevides, J. Skokan, *The 3-colored Ramsey number of even cycles*, J. Combin.
+  Theory Ser. B 99 (2009), 690-708.
+- [Rad] S. P. Radziszowski, *Small Ramsey Numbers*, Electron. J. Combin. Dynamic Survey DS1,
+  revision 18, [p. 61](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=61).
+-/
+
+@[expose] public section
+
+open Filter
+
+namespace Erdos556
+
+open SimpleGraph
+
+/--
+Erdős Problem 556 (Bondy–Erdős): for all $n \ge 4$,
+$$R(C_n; 3) \le 4n - 3.$$
+The case $n = 3$ is excluded since $R(K_3; 3) = 17$.
+-/
+@[category research open, AMS 5]
+theorem erdos_556 (n : ℕ) (hn : 4 ≤ n) :
+    multicolourRamsey (cycleGraph n) 3 ≤ 4 * n - 3 := by
+  sorry
+
+/--
+Łuczak's asymptotic bound [Lu99]: for every $\varepsilon > 0$, for all sufficiently large $n$,
+$$R(C_n; 3) \le (4 + \varepsilon)n.$$
+-/
+@[category research solved, AMS 5]
+theorem erdos_556.variants.luczak_asymptotic :
+    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
+      (multicolourRamsey (cycleGraph n) 3 : ℝ) ≤ (4 + ε) * n := by
+  sorry
+
+/--
+Łuczak's asymptotic bound for even $n$ [Lu99]: for every $\varepsilon > 0$, for all sufficiently
+large even $n$,
+$$R(C_n; 3) \le (3 + \varepsilon)n.$$
+-/
+@[category research solved, AMS 5]
+theorem erdos_556.variants.luczak_asymptotic_even :
+    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, Even n →
+      (multicolourRamsey (cycleGraph n) 3 : ℝ) ≤ (3 + ε) * n := by
+  sorry
+
+/--
+For odd $n$ the bound $4n - 3$ is best possible: the $3$-colour Ramsey number is at least
+$4n - 3$, so equality holds whenever the conjectured upper bound does.
+-/
+@[category research solved, AMS 5]
+theorem erdos_556.variants.odd_lower_bound (n : ℕ) (hn : 3 ≤ n) (hodd : Odd n) :
+    4 * n - 3 ≤ multicolourRamsey (cycleGraph n) 3 := by
+  sorry
+
+/--
+Kohayakawa, Simonovits and Skokan [KSS05] settled the conjecture for large odd $n$: for all
+sufficiently large odd $n$,
+$$R(C_n; 3) = 4n - 3.$$
+-/
+@[category research solved, AMS 5]
+theorem erdos_556.variants.kss_large_odd :
+    ∀ᶠ n : ℕ in atTop, Odd n → multicolourRamsey (cycleGraph n) 3 = 4 * n - 3 := by
+  sorry
+
+/--
+Benevides and Skokan [BeSk09] settled the even case for large $n$: for all sufficiently large
+
+================ #583 ================
+/-!
+# Erdős Problem 583
+
+*References:*
+- [erdosproblems.com/583](https://www.erdosproblems.com/583)
+- [AnBa23] Anto, Nevil and Basavaraju, Manu, *Gallai's path decomposition for 2-degenerate graphs*.
+  Discrete Math. Theor. Comput. Sci. (2023), Paper No. 16, 11.
+- [BBB21] A. Blanché, M. Bonamy, and N. Bonichon, *Gallai's path decomposition in planar graphs*.
+  arXiv:2110.08870 (2021).
+- [BoPe19] Bonamy, Marthe and Perrett, Thomas J., *Gallai's path decomposition conjecture for graphs
+  of small maximum degree*. Discrete Math. (2019), 1293--1299.
+- [CFZ26] Chu, Yanan and Fan, Genghua and Zhou, Chuixiang, *Gallai's conjecture and the path number
+  of odd semi-cliques*. Discrete Math. (2026), Paper No. 114725, 6.
+- [Ch78] Chung, F. R. K., *On partitions of graphs into trees*. Discrete Math. (1978), 23-30.
+- [DeKo00] Dean, Nathaniel and Kouider, Mekkia, *Gallai's conjecture for disconnected graphs*.
+  Discrete Math. (2000), 43--54.
+- [Er71] Erdős, P., *Some unsolved problems in graph theory and combinatorial analysis*.
+  Combinatorial Mathematics and its Applications (Proc. Conf., Oxford, 1969) (1971), 97-109.
+- [Fa02] Fan, Genghua, *Subgraph coverings and edge switchings*. J. Combin. Theory Ser. B (2002),
+  54-83.
+- [Lo68] Lovász, L., *On covering of graphs*. Theory of Graphs (Proc. Colloq., Tihany, 1966) (1968),
+  231-236.
+- [Py96] Pyber, L., *Covering the edges of a connected graph by paths*. J. Combin. Theory Ser. B
+  (1996), 152-159.
+-/
+
+@[expose] public section
+
+open SimpleGraph
+
+namespace Erdos583
+
+/--
+A subgraph `H` of `G` is a path subgraph if it is the subgraph traced out by a path in `G`,
+i.e. a walk with no repeated vertices.
+-/
+def IsPathSubgraph {V : Type*} {G : SimpleGraph V} (H : G.Subgraph) : Prop :=
+  ∃ (u v : V) (p : G.Walk u v), p.IsPath ∧ H = p.toSubgraph
+
+/--
+Every connected graph on $n$ vertices can be partitioned into at most $\lceil n/2\rceil$
+edge-disjoint paths.
+
+A problem of Erdős and Gallai.
+-/
+@[category research open, AMS 5]
+theorem erdos_583 {V : Type*} [Fintype V] (G : SimpleGraph V) (hG : G.Connected) :
+    ∃ D : Finset G.Subgraph,
+      (∀ H ∈ D, IsPathSubgraph H) ∧
+      IsDecomposition G D ∧
+      D.card ≤ ⌈(Fintype.card V : ℚ) / 2⌉₊ := by
+  sorry
+
+end Erdos583
+
+================ #647 ================
+/-!
+# Erdős Problem 647
+
+*Reference:* [erdosproblems.com/647](https://www.erdosproblems.com/647)
+-/
+
+@[expose] public section
+
+namespace Erdos647
+
+open Filter ArithmeticFunction.sigma
+
+/-- Let $\tau(n)$ count the number of divisors of $n$. Is there some $n > 24$ such that
+$$
+  \max_{m < n}(m + \tau(m)) \leq n + 2?
+$$ -/
+@[category research open, question, AMS 11]
+theorem erdos_647 : ∃ n > 24, ⨆ m : Fin n, m + σ 0 m ≤ n + 2 := by
+  sorry
+
+/-- This is true for $n = 24$. -/
+@[category research solved, AMS 11]
+theorem erdos_647.variants.twenty_four : ⨆ m : Fin 24, (m : ℕ) + σ 0 m ≤ 26 := by
+  exact ciSup_le <| by decide
+
+/-- Erdős says 'it is extremely doubtful' that there are infinitely many such $n$, and in
+fact suggests that
+$$
+  lim_{n\to\infty} \max_{m < n}(\tau(m) + m − n) = \infty.
+$$ -/
+@[category research open, question, AMS 11]
+theorem erdos_647.variants.lim :
+    atTop.Tendsto (fun n ↦ ⨆ m : Fin n, σ 0 m + m - n) atTop := by
+  sorry
+
+/-- Erdős says it 'seems certain' that for every $k$ there are infinitely many $n$
+for which
+$$
+  \max_{n−k < m < n}(m + \tau(m)) ≤ n + 2.
+$$ -/
+@[category research open, question, AMS 11]
+theorem erdos_647.variants.infinite :
+    ∀ k, { n | ⨆ m : Set.Ioo (n - k) n, ↑m + σ 0 m ≤ n + 2 }.Infinite := by
+  sorry
+
+end Erdos647
+
+================ #672 ================
+/-!
+# Erdős Problem 672
+
+*Reference:* [erdosproblems.com/672](https://www.erdosproblems.com/672)
+-/
+
+@[expose] public section
+
+namespace Erdos672
+
+/-- Erdős problem 672 conjectures that the below holds for any $k ≥ 4$ and $l > 1$. -/
+def Erdos672With (k l : ℕ) : Prop :=
+  ∀ (s : Finset ℕ), s.card = k → ∀ᵉ (n > 0) (d > 0), n.gcd d = 1 →
+    Set.IsAPOfLengthWith s k n d → ∀ q, ∏ i ∈ s, i ≠ q ^ l
+
+/--
+Can the product of an arithmetic progression of positive integers $n, n + d, ..., n + (k - 1)d$
+of length $k ≥ 4$, with $(n, d) = 1$, be a perfect power?
+
+Erdős believed not, i.e. that `Erdos672With k l` holds for all $k ≥ 4$ and $l > 1$.
+-/
+@[category research open, question, AMS 11]
+theorem erdos_672 :
+    ∃ᵉ (k ≥ 4) (l > 1), ¬ Erdos672With k l := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- According to https://www.erdosproblems.com/672, Euler proved this. -/
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/herakles-dev/erdos672-four-squares-lean/blob/68adec55180c6103ac5511a5c91c84b25a5044f9/Erdos672/Statement.lean#L41"]
+lemma erdos_672.variants.euler :
+    Erdos672With 4 2 := by
+  sorry
+
+/-- According to https://www.erdosproblems.com/672, Obláth proved this.
+
+[Ob51] Oblath, Richard, Eine Bemerkung über Produkte aufeinander folgender Zahlen.
+J. Indian Math. Soc. (N.S.) (1951), 135-139. -/
+@[category research solved, AMS 11]
+lemma erdos_672.variants.oblath :
+    Erdos672With 5 2 ∧ Erdos672With 3 3 ∧ Erdos672With 3 4 ∧ Erdos672With 3 5 := by
+  sorry
+
+end Erdos672
+
+================ #677 ================
+/-!
+# Erdős Problem 677
+*Reference:* [erdosproblems.com/677](https://www.erdosproblems.com/677)
+-/
+
+@[expose] public section
+
+namespace Erdos677
+
+open Finset
+
+/--
+Erdős expected very few solutions for $M(n, k) = M(m, l)$, where $m \geq n + k$ and $l > 1$.
+The only solutions he knew were the following.
+-/
+@[category test, AMS 11]
+lemma lcmInterval_eq_example1 : lcmInterval 4 3 = lcmInterval 13 2 ∧
+                                lcmInterval 3 4 = lcmInterval 19 2 := by decide
+
+/--
+Denote by $M(n, k)$ the least common multiple of the finite set $\{n+1, \dotsc, n+k\}$.
+Is it true that for all $m \geq n + k$, we get $M(m, k) \neq M(n, k)$?
+-/
+@[category research open, AMS 11]
+theorem erdos_677 :
+    ∀ (m n k : ℕ), k > 0 → m ≥ n + k → lcmInterval m k ≠ lcmInterval n k := by
+  sorry
+
+-- TODO: Add the other statements from the reference.
+
+================ #699 ================
+/-!
+# Erdős Problem 699
+
+*Reference:* [erdosproblems.com/699](https://www.erdosproblems.com/699)
+-/
+
+@[expose] public section
+
+namespace Erdos699
+
+set_option linter.style.formal_proof_palomar false in
+/-- Sylvester and Schur: for $1 \le i \le n/2$ there is a prime $p > i$ dividing `n.choose i`. -/
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/AllenGrahamHart/FormalConjectures-Bench/blob/482dacc4d9335240f26218cdc62032da3100392b/formalizations/erdos699/Erdos699Formalization.lean#L7679"]
+theorem sylvester_schur (n i : ℕ) (hi : 1 ≤ i) (hi_half : i ≤ n / 2) :
+    ∃ p : ℕ, p.Prime ∧ i < p ∧ p ∣ Nat.choose n i := by
+  sorry
+
+/--
+**Erdős Problem 699.** Is it true that for every $1 \le i < j \le n / 2$ there exists a prime
+$p \ge i$ with $p \mid \gcd\big(\binom{n}{i}, \binom{n}{j}\big)$?
+-/
+@[category research open, question, AMS 11]
+theorem erdos_699 :
+    ∀ n i j : ℕ,
+      1 ≤ i →
+      i < j →
+      j ≤ n / 2 →
+      ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) := by
+  sorry
+
+/-- Erdős and Szekeres conjectured that, apart from a finite exceptional set of triples `(n, i, j)`,
+one can always take `p > i` in the prime divisor statement. -/
+@[category research open, question, AMS 11]
+theorem erdos_szekeres_strengthening :
+    ∃ E : Finset (ℕ × ℕ × ℕ), ∀ n i j : ℕ,
+      1 ≤ i →
+      i < j →
+      j ≤ n / 2 →
+      (n, i, j) ∉ E →
+      ∃ p : ℕ, p.Prime ∧ i < p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) := by
+  sorry
+
+end Erdos699
+
+================ #723 ================
+/-!
+# Erdős Problem 723: The prime power conjecture.
+
+*Reference:* [erdosproblems.com/723](https://www.erdosproblems.com/723)
+-/
+
+@[expose] public section
+
+open Configuration
+
+namespace Erdos723
+
+/--
+If there is a finite projective plane of order $n$ then must $n$ be a prime power?
+-/
+@[category research open, question, AMS 5]
+theorem erdos_723 :
+    ∀ {P L : Type} (_: Membership P L) (_ : Fintype P) (_ : Fintype L),
+      ∀ pp : ProjectivePlane P L, IsPrimePow pp.order := by
+  sorry
+
+/--
+These always exist if $n$ is a prime power.
+-/
+@[category research solved, AMS 5]
+theorem erdos_723.variants.prime_power_is_projplane_order :
+    ∀ n, IsPrimePow n → ∃ (P L : Type) (_ : Membership P L) (_ : Fintype P) (_ : Fintype L)
+      (pp : ProjectivePlane P L), pp.order = n := by
+  sorry
+
+/--
+This conjecture has been proved for $n \leq 11$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_723.variants.leq_11 {P L : Type} [Membership P L] [Fintype P] [Fintype L] :
+    ∀ pp : ProjectivePlane P L, pp.order ≤ 11 → IsPrimePow pp.order := by
+  sorry
+
+/--
+It is open whether there exists a projective plane of order 12.
+-/
+@[category research open, question, AMS 5]
+theorem erdos_723.variants.eq_12 :
+    ∃ (P L : Type) (_ : Membership P L) (_ : Fintype P) (_ : Fintype L) (pp : ProjectivePlane P L),
+      pp.order = 12 := by
+  sorry
+
+/--
+Bruck and Ryser have proved that if $n \equiv 1 (\mod 4)$ or $n \equiv 2 (\mod 4)$ then $n$ must be
+the sum of two squares.
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000027&version=1"]
+theorem erdos_723.variants.bruck_ryser {P L : Type} [Membership P L] [Fintype P] [Fintype L]
+    (n : ℕ) (pp : ProjectivePlane P L) (hpp : pp.order = n) :
+    (n ≡ 1 [MOD 4] ∨ n ≡ 2 [MOD 4]) → ∃ a b, n = a ^ 2 + b ^ 2 := by
+  sorry
+
+end Erdos723
+
+================ #743 ================
+/-!
+# Erdős Problem 743
+
+*References:*
+- [erdosproblems.com/743](https://www.erdosproblems.com/743)
+- [ABCHPT21] Allen, Peter and Böttcher, Julia and Clemens, Dennis and Hladký, Jan and Piguet,
+  Diana and Taraz, Anusch, *The tree packing conjecture for trees of almost linear maximum
+  degree*. arXiv:2106.11720 (2021).
+- [Bo83] Bollobás, Béla, *Some remarks on packing trees*. Discrete Math. (1983), 203-204.
+- [Er81] Erdős, P., *On the combinatorial problems which I would most like to see solved*.
+  Combinatorica (1981), 25-42.
+- [Fi83] Fishburn, P. C., *Balanced integer arrays: a matrix packing theorem*. J. Combin. Theory
+  Ser. A (1983), 98-101.
+- [Fi83b] Fishburn, P. C., *Packing graphs with odd and even trees*. J. Graph Theory (1983),
+  369-383.
+- [GyLe78] Gyárfás, A. and Lehel, J., *Packing trees of different order into $K_n$*.
+  Combinatorics (Proc. Fifth Hungarian Colloq., Keszthely, 1976), Colloq. Math. Soc. János Bolyai
+  18 (1978), 463-469.
+- [JKKO19] Joos, Felix and Kim, Jaehoon and Kühn, Daniela and Osthus, Deryk, *Optimal packings
+  of bounded degree trees*. J. Eur. Math. Soc. (JEMS) (2019), 3573-3647.
+- [JaMo24] Janzer, Barnabás and Montgomery, Richard, *Packing the largest trees in the tree
+  packing conjecture*. arXiv:2403.10515 (2024).
+-/
+
+@[expose] public section
+
+open Filter SimpleGraph
+
+namespace Erdos743
+
+/-- `IsPacking n S T` says that the graphs `T k`, for `k ∈ S`, pack into the complete graph
+$K_n$ on `Fin n`.
+
+That is, for each $k \in S$ there is an injective map $f_k : \{0, \ldots, k - 1\} \to
+\{0, \ldots, n - 1\}$, such that the graphs `(T k).map (f k)` have pairwise disjoint edge sets.
+Every graph on `Fin n` is a subgraph of $K_n$, so this says that $K_n$ contains pairwise
+edge-disjoint copies of the graphs `T k`. -/
+def IsPacking (n : ℕ) (S : Set ℕ) (T : (k : ℕ) → SimpleGraph (Fin k)) : Prop :=
+  ∃ f : (k : S) → Fin k → Fin n, (∀ k : S, Function.Injective (f k)) ∧
+    ∀ k l : S, (k : ℕ) < (l : ℕ) →
+      Disjoint ((T k).map (f k)).edgeSet ((T l).map (f l)).edgeSet
+
+/-- A packing of the graphs indexed by `S` gives a packing of those indexed by a subset `S'`. -/
+@[category API, AMS 5]
+theorem IsPacking.mono {n : ℕ} {S S' : Set ℕ} {T : (k : ℕ) → SimpleGraph (Fin k)}
+    (h : IsPacking n S T) (hS : S' ⊆ S) : IsPacking n S' T := by
+  obtain ⟨f, hinj, hdisj⟩ := h
+  exact ⟨fun k => f ⟨k, hS k.2⟩, fun k => hinj ⟨k, hS k.2⟩,
+    fun k l hkl => hdisj ⟨k, hS k.2⟩ ⟨l, hS l.2⟩ hkl⟩
+
+/-- The numbers of edges $k - 1$ of trees on $k$ vertices, for $2 \leq k \leq n$, add up to the
+number $\binom{n}{2}$ of edges of $K_n$. -/
+@[category test, AMS 5]
+theorem sum_Icc_two_sub_one (n : ℕ) : ∑ k ∈ Finset.Icc 2 n, (k - 1) = n.choose 2 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rcases Nat.lt_or_ge n 1 with h | h
+    · interval_cases n
+      simp
+    · rw [Finset.sum_Icc_succ_top (by omega), ih,
+        show (n + 1).choose 2 = n.choose 1 + n.choose 2 from Nat.choose_succ_succ n 1,
+        Nat.choose_one_right]
+      omega
+
+/--
+Let $T_2,\ldots,T_n$ be a collection of trees such that $T_k$ has $k$ vertices. Can we always
+write $K_n$ as the edge disjoint union of the $T_k$?
+
+A conjecture of Gyárfás, known as the tree packing conjecture. We state it as a packing. For
+every $n$ and all trees $T_k$ on the vertex set `Fin k`, $2 \leq k \leq n$, there are injective
+maps
+$f_k : \{0, \ldots, k - 1\} \to \{0, \ldots, n - 1\}$ such that the graphs $f_k(T_k)$ are
+pairwise edge-disjoint (see `IsPacking`). Every tree with $k$ vertices is isomorphic to a tree
+on `Fin k`, so this covers every collection of trees.
+
+A tree with $k$ vertices has $k - 1$ edges, and $\sum_{k=2}^{n} (k - 1) = \binom{n}{2}$ is the
+number of edges of $K_n$. Hence the copies $f_k(T_k)$ of a packing cover every edge of $K_n$.
+So a packing is the same as a decomposition of $K_n$ into copies of $T_2, \ldots, T_n$.
+-/
+@[category research open, question, AMS 5]
+theorem erdos_743 :
+    ∀ n : ℕ, ∀ T : (k : ℕ) → SimpleGraph (Fin k),
+      (∀ k ∈ Set.Icc 2 n, (T k).IsTree) → IsPacking n (Set.Icc 2 n) T := by
+  sorry
+
+================ #1020 ================
+/-!
+# Erdős Problem 1020
+
+*References:*
+- [erdosproblems.com/1020](https://www.erdosproblems.com/1020)
+- [BDE76] Bollobás, B. and Daykin, D. E. and Erdős, P., *Sets of independent edges of a hypergraph*.
+  Quart. J. Math. Oxford Ser. (2) (1976), 25--32.
+- [Er65d] Erdős, P., *A problem on independent {$r$}-tuples*. Ann. Univ. Sci. Budapest. Eötvös Sect.
+  Math. (1965), 93--95.
+- [ErGa59] Erdős, P. and Gallai, T., *On maximal paths and circuits of graphs*. Acta Math. Acad.
+  Sci. Hungar. (1959), 337-356 (unbound insert).
+- [FLM12] Frankl, Peter and Łuczak, Tomasz and Mieczkowska, Katarzyna, *On matchings in
+  hypergraphs*. Electron. J. Combin. (2012), Paper 42, 5.
+- [FRR12] Frankl, Peter and Rödl, Vojtech and Ruciński, Andrzej, *On the maximum number of edges in
+  a triple system not containing a disjoint family of a given size*. Combin. Probab. Comput. (2012),
+  141--148.
+- [Fr17] Frankl, Peter, *Proof of the {E}rdős matching conjecture in a new range*. Israel J. Math.
+  (2017), 421--430.
+- [Fr87] Frankl, Peter, *The shifting technique in extremal set theory*. (1987), 81--110.
+- [HLS12] Huang, Hao and Loh, Po-Shen and Sudakov, Benny, *The size of a hypergraph and its matching
+  number*. Combin. Probab. Comput. (2012), 442--450.
+- [Kl68] Kleitman, Daniel J., *Maximal number of subsets of a finite set no {$k$} of which are
+  pairwise disjoint*. J. Combinatorial Theory (1968), 157--163.
+- [KoKu23] Kolupaev, Dmitriy and Kupavskii, Andrey, *Erdős matching conjecture for almost perfect
+  matchings*. Discrete Math. (2023), Paper No. 113304, 9.
+- [LuMi14] Łuczak, Tomasz and Mieczkowska, Katarzyna, *On {E}rdős' extremal problem on matchings in
+  hypergraphs*. J. Combin. Theory Ser. A (2014), 178--194.
+-/
+
+@[expose] public section
+
+namespace Erdos1020
+
+/-- The maximum number of edges in an `r`-uniform hypergraph on `n` vertices containing no
+matching of size `k` (i.e. no `k` pairwise vertex-disjoint edges). -/
+noncomputable def f (n r k : ℕ) : ℕ :=
+  Hypergraph.extremalNumber n r fun H ↦ ¬ H.HasHypergraphMatching k
+
+/--
+Let $f(n;r,k)$ be the maximal number of edges in an $r$-uniform hypergraph which contains no set of $k$ many independent edges.
+
+For all $r\geq 3$, $$f(n;r,k)=\max\left(\binom{rk-1}{r}, \binom{n}{r}-\binom{n-k+1}{r}\right).$$
+
+Note: the source states the formula with no range on `n` or `k`, but some restriction
+is needed: e.g. for `r = 3`, `k = 2`, `n = 4` no two disjoint triples fit in `4`
+vertices, so the left-hand side is `4.choose 3 = 4` while the right-hand side is
+`5.choose 3 = 10`. We require `k ≥ 1` and `n ≥ r*k - 1`: this is the smallest `n`
+accommodating the construction counted by the first term (all `r`-subsets of a fixed
+`(r*k - 1)`-set), and at `n = r*k - 1` the equality holds trivially, since the complete
+`r`-uniform hypergraph has no `k`-matching. The source's commentary likewise calls the
+case `n < k*r` trivial.
+-/
+@[category research open, AMS 5]
+theorem erdos_1020 (r : ℕ) (hr : 3 ≤ r) (n k : ℕ) (hk : 0 < k)
+    (hrk : r * k - 1 ≤ n) :
+    f n r k = max ((r * k - 1).choose r)
+      (n.choose r - (n - k + 1).choose r) := by
+  sorry
+
+end Erdos1020
+
+================ #1160 ================
+/-!
+# Erdős Problem 1160
+
+*References:*
+- [erdosproblems.com/1160](https://www.erdosproblems.com/1160)
+- [Va99] Various, *Some of Paul's favorite problems*. Booklet produced for the conference
+  "Paul Erdős and his mathematics", Budapest, July 1999 (1999).
+- [BNV07] Blackburn, S. R., Neumann, P. M. and Venkataraman, G., *Enumeration of finite groups*.
+  Cambridge Tracts in Mathematics 173, Cambridge University Press (2007), xii+281.
+- [Pa03] Pantelidakis, I., *On the Number of Non-isomorphic Groups of the Same Order*. DPhil
+  thesis, University of Oxford (2003).
+-/
+
+@[expose] public section
+
+open Filter
+
+namespace Erdos1160
+
+/-- $g(n)$, the number of groups of order $n$ up to isomorphism: the number of isomorphism
+classes of finite groups $G$ with $\lvert G\rvert = n$.
+
+The groups are the objects of `FiniteGrp.{0}`, the category of finite groups in the lowest
+universe. Every finite group is isomorphic to one of them. Two objects are in the same class if
+`Nonempty (G ≅ H)` (`CategoryTheory.isIsomorphicSetoid`). We take the image of
+`{G | Nat.card G = n}` in the quotient by this relation and count it with `Set.ncard`.
+
+For $n\geq 1$ the number of classes is finite, because a group of order $n$ is determined up to
+isomorphism by a multiplication table on `Fin n`. So `Set.ncard` is the true count and not the
+junk value $0$ of an infinite set. For $n=0$ the set is empty (a group has an identity), so
+$g(0)=0$. -/
+noncomputable def g (n : ℕ) : ℕ :=
+  (Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) ''
+    {G : FiniteGrp.{0} | Nat.card G = n}).ncard
+
+/-- There are no groups of order $0$. -/
+@[category test, AMS 20]
+theorem g_zero : g 0 = 0 := by
+  have h : {G : FiniteGrp.{0} | Nat.card G = 0} = ∅ :=
+    Set.eq_empty_of_forall_notMem fun G hG ↦ Nat.card_pos.ne' hG
+  simp [g, h]
+
+/-- Let $g(n)$ denote the number of groups of order $n$. If $n\leq 2^m$ then
+$g(n)\leq g(2^m)$.
+
+This is [Va99, 5.71] and an open problem (Question 22.16) in [BNV07], where its origin could not
+be traced. It has been attributed to Erdős, Higman and others. Pantelidakis [Pa03] proved it for
+odd $n$ and $m\geq 3619$.
+
+It is a conjecture, not a question. We take $n\geq 1$; for $n=0$ it holds trivially, since
+$g(0)=0$. -/
+@[category research open, AMS 20]
+theorem erdos_1160 : ∀ n m : ℕ, 0 < n → n ≤ 2 ^ m → g n ≤ g (2 ^ m) := by
+  sorry
+
+/-- Question 22.18 of [BNV07] suggests the even stronger conjecture
+$$\sum_{n<2^m}g(n) \leq g(2^m)$$
+for all sufficiently large $m$ (perhaps even as soon as $m\geq 7$).
+
+The sum is over $1\leq n<2^m$. -/
+@[category research open, AMS 20]
+theorem erdos_1160.variants.sum :
+    ∀ᶠ m : ℕ in atTop, ∑ n ∈ Finset.Ico 1 (2 ^ m), g n ≤ g (2 ^ m) := by
+  sorry
+
+end Erdos1160

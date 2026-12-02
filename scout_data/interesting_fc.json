@@ -1,0 +1,7007 @@
+[
+  {
+    "num": 835,
+    "state": "verifiable",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "hypergraphs"
+    ],
+    "score": 12,
+    "reasons": [
+      "state:verifiable",
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 8
+  },
+  {
+    "num": 151,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 12,
+    "reasons": [
+      "state:falsifiable",
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 287,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 12,
+    "reasons": [
+      "state:falsifiable",
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 366,
+    "state": "verifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 12,
+    "reasons": [
+      "state:verifiable",
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 364,
+    "state": "verifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 12,
+    "reasons": [
+      "state:verifiable",
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1160,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "group theory"
+    ],
+    "score": 12,
+    "reasons": [
+      "state:falsifiable",
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 107,
+    "state": "falsifiable",
+    "prize": "$500",
+    "tags": [
+      "geometry",
+      "convex"
+    ],
+    "score": 11,
+    "reasons": [
+      "state:falsifiable",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic",
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 114,
+    "state": "falsifiable",
+    "prize": "$250",
+    "tags": [
+      "polynomials",
+      "analysis"
+    ],
+    "score": 11,
+    "reasons": [
+      "state:falsifiable",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic",
+      "prize:$250"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 64,
+    "state": "falsifiable",
+    "prize": "$1000",
+    "tags": [
+      "graph theory",
+      "cycles"
+    ],
+    "score": 11,
+    "reasons": [
+      "state:falsifiable",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic",
+      "prize:$1000"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 743,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 10,
+    "reasons": [
+      "state:falsifiable",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 7
+  },
+  {
+    "num": 723,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 10,
+    "reasons": [
+      "state:falsifiable",
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 23,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 10,
+    "reasons": [
+      "state:falsifiable",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 506,
+    "state": "decidable",
+    "prize": "no",
+    "tags": [
+      "geometry"
+    ],
+    "score": 10,
+    "reasons": [
+      "state:decidable",
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 551,
+    "state": "decidable",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 10,
+    "reasons": [
+      "state:decidable",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 647,
+    "state": "verifiable",
+    "prize": "\u00a325",
+    "tags": [
+      "number theory"
+    ],
+    "score": 10,
+    "reasons": [
+      "state:verifiable",
+      "open_blocks:3",
+      "quantifier_witness_or_bounded",
+      "prize:\u00a325"
+    ],
+    "open_count": 3,
+    "solved_count": 1
+  },
+  {
+    "num": 398,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "factorials"
+    ],
+    "score": 10,
+    "reasons": [
+      "state:falsifiable",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 19,
+    "state": "decidable",
+    "prize": "$500",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 9,
+    "reasons": [
+      "state:decidable",
+      "non_asymptotic",
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 137,
+    "state": "verifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 9,
+    "reasons": [
+      "state:verifiable",
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 7,
+    "state": "verifiable",
+    "prize": "$25",
+    "tags": [
+      "number theory",
+      "covering systems"
+    ],
+    "score": 9,
+    "reasons": [
+      "state:verifiable",
+      "non_asymptotic",
+      "prize:$25"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 128,
+    "state": "falsifiable",
+    "prize": "$250",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 9,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic",
+      "prize:$250"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 556,
+    "state": "decidable",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:decidable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 5
+  },
+  {
+    "num": 307,
+    "state": "verifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:verifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 617,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 628,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 687,
+    "state": "open",
+    "prize": "$1000",
+    "tags": [
+      "number theory"
+    ],
+    "score": 8,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic",
+      "prize:$1000"
+    ],
+    "open_count": 3,
+    "solved_count": 3
+  },
+  {
+    "num": 672,
+    "state": "verifiable",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:verifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 699,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 982,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "convex",
+      "distances"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1082,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 458,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 488,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 583,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 677,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 779,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 850,
+    "state": "verifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:verifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1020,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "hypergraphs"
+    ],
+    "score": 8,
+    "reasons": [
+      "state:falsifiable",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 338,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive basis"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:5",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 5,
+    "solved_count": 8
+  },
+  {
+    "num": 252,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "irrationality"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 7
+  },
+  {
+    "num": 10,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive basis",
+      "primes"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 4
+  },
+  {
+    "num": 174,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "ramsey theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 4
+  },
+  {
+    "num": 375,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 7,
+    "reasons": [
+      "state:falsifiable",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 686,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:4",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 4
+  },
+  {
+    "num": 11,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive basis"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:4",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 3
+  },
+  {
+    "num": 413,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "iterated functions"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 611,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 654,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:4",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 2
+  },
+  {
+    "num": 700,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:4",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 2
+  },
+  {
+    "num": 805,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 890,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 891,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 940,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 2
+  },
+  {
+    "num": 945,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 1032,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 1074,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:5",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 5,
+    "solved_count": 2
+  },
+  {
+    "num": 141,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "primes",
+      "arithmetic progressions"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:4",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 1
+  },
+  {
+    "num": 274,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "group theory",
+      "covering systems"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 382,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 688,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 761,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 766,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "turan number"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:4",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 1
+  },
+  {
+    "num": 820,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 1
+  },
+  {
+    "num": 852,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 1113,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "covering systems"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 1167,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "set theory",
+      "ramsey theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:4",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 1
+  },
+  {
+    "num": 242,
+    "state": "falsifiable",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 7,
+    "reasons": [
+      "state:falsifiable",
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 288,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:4",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 0
+  },
+  {
+    "num": 386,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 1053,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 7,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 78,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 6,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic",
+      "prize:$100"
+    ],
+    "open_count": 2,
+    "solved_count": 5
+  },
+  {
+    "num": 593,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "set theory",
+      "graph theory",
+      "hypergraphs",
+      "chromatic number"
+    ],
+    "score": 6,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic",
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 5
+  },
+  {
+    "num": 661,
+    "state": "open",
+    "prize": "$50",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 6,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic",
+      "prize:$50"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 20,
+    "state": "open",
+    "prize": "$1000",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 6,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic",
+      "prize:$1000"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 552,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 6,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic",
+      "prize:$100"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 1191,
+    "state": "open",
+    "prize": "$1000",
+    "tags": [
+      "additive combinatorics",
+      "sidon sets"
+    ],
+    "score": 6,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic",
+      "prize:$1000"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 159,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 6,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic",
+      "prize:$100"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 349,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "complete sequences"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:3",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 9
+  },
+  {
+    "num": 939,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 7
+  },
+  {
+    "num": 596,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory",
+      "set theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 6
+  },
+  {
+    "num": 629,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 6
+  },
+  {
+    "num": 470,
+    "state": "open",
+    "prize": "$10",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded",
+      "prize:$10"
+    ],
+    "open_count": 2,
+    "solved_count": 5
+  },
+  {
+    "num": 724,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 5
+  },
+  {
+    "num": 124,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "base representations",
+      "complete sequences"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 503,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 535,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:3",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 4
+  },
+  {
+    "num": 961,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 1221,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis",
+      "distribution"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:3",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 4
+  },
+  {
+    "num": 100,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 261,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 329,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "sidon sets"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 830,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 875,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 885,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 1209,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 3
+  },
+  {
+    "num": 70,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory",
+      "set theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:3",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 2
+  },
+  {
+    "num": 102,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 160,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "arithmetic progressions"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 188,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "ramsey theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 257,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "irrationality"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 597,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory",
+      "set theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 683,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes",
+      "binomial coefficients"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 727,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "factorials"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 782,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 887,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 930,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 962,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 80,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 200,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "primes",
+      "arithmetic progressions"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 238,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 269,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "irrationality"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 340,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive combinatorics",
+      "sidon sets"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:6",
+      "non_asymptotic"
+    ],
+    "open_count": 6,
+    "solved_count": 1
+  },
+  {
+    "num": 345,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "complete sequences"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 450,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 679,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 812,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 913,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 931,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:3",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 1
+  },
+  {
+    "num": 959,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1003,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 1004,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1049,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "irrationality"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1199,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "ramsey theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1201,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 87,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 155,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "sidon sets"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 203,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "primes",
+      "covering systems"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 208,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:3",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 218,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:3",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 276,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "covering systems"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 279,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "covering systems",
+      "primes"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 282,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:4",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 0
+  },
+  {
+    "num": 313,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 317,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 322,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powers"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 324,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powers",
+      "sidon sets"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 342,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 388,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:3",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 389,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 396,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 406,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "base representations"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 409,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "iterated functions"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:12",
+      "non_asymptotic"
+    ],
+    "open_count": 12,
+    "solved_count": 0
+  },
+  {
+    "num": 422,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:4",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 0
+  },
+  {
+    "num": 461,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 472,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 483,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive combinatorics",
+      "ramsey theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 555,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 569,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 614,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 640,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 681,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 685,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes",
+      "binomial coefficients"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 714,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "turan number"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 770,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:4",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 0
+  },
+  {
+    "num": 810,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 826,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 828,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 839,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 849,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 936,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:4",
+      "non_asymptotic"
+    ],
+    "open_count": 4,
+    "solved_count": 0
+  },
+  {
+    "num": 938,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1017,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1073,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1101,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1108,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "factorials"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1146,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1175,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "set theory",
+      "chromatic number"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:3",
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 1210,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 5,
+    "reasons": [
+      "open_blocks:2",
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 5,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 3,
+    "solved_count": 11
+  },
+  {
+    "num": 917,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 8
+  },
+  {
+    "num": 669,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 6
+  },
+  {
+    "num": 554,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 5
+  },
+  {
+    "num": 876,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 5
+  },
+  {
+    "num": 626,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number",
+      "cycles"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:4",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 4,
+    "solved_count": 4
+  },
+  {
+    "num": 657,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 4
+  },
+  {
+    "num": 1189,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "covering systems"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 3,
+    "solved_count": 4
+  },
+  {
+    "num": 420,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 3,
+    "solved_count": 3
+  },
+  {
+    "num": 813,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 1013,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 1204,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 50,
+    "state": "open",
+    "prize": "$250",
+    "tags": [
+      "number theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$250"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 368,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 408,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "iterated functions"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 560,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 1132,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis",
+      "polynomials"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 120,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$100"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 323,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powers"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 3,
+    "solved_count": 1
+  },
+  {
+    "num": 325,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powers"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 400,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "factorials"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 600,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 786,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 838,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "convex"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 963,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 3,
+    "solved_count": 1
+  },
+  {
+    "num": 1052,
+    "state": "open",
+    "prize": "$10",
+    "tags": [
+      "number theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$10"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 28,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "number theory",
+      "additive basis"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 39,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "number theory",
+      "sidon sets",
+      "additive combinatorics"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 52,
+    "state": "open",
+    "prize": "$250",
+    "tags": [
+      "number theory",
+      "additive combinatorics"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$250"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 86,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$100"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 104,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "geometry"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$100"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 385,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 564,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "graph theory",
+      "ramsey theory",
+      "hypergraphs"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 592,
+    "state": "open",
+    "prize": "$1000",
+    "tags": [
+      "set theory",
+      "ramsey theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$1000"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 644,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 695,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:2",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1055,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 4,
+    "reasons": [
+      "open_blocks:3",
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 1135,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "number theory",
+      "iterated functions"
+    ],
+    "score": 4,
+    "reasons": [
+      "non_asymptotic",
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 436,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 10
+  },
+  {
+    "num": 934,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 9
+  },
+  {
+    "num": 30,
+    "state": "open",
+    "prize": "$1000",
+    "tags": [
+      "number theory",
+      "sidon sets",
+      "additive combinatorics"
+    ],
+    "score": 3,
+    "reasons": [
+      "open_blocks:2",
+      "prize:$1000"
+    ],
+    "open_count": 2,
+    "solved_count": 7
+  },
+  {
+    "num": 91,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 7
+  },
+  {
+    "num": 588,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "geometry"
+    ],
+    "score": 3,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "prize:$100"
+    ],
+    "open_count": 1,
+    "solved_count": 7
+  },
+  {
+    "num": 61,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 241,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "additive combinatorics",
+      "sidon sets"
+    ],
+    "score": 3,
+    "reasons": [
+      "open_blocks:2",
+      "prize:$100"
+    ],
+    "open_count": 2,
+    "solved_count": 4
+  },
+  {
+    "num": 602,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics",
+      "set theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 802,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 1111,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 32,
+    "state": "open",
+    "prize": "$50",
+    "tags": [
+      "number theory",
+      "additive basis"
+    ],
+    "score": 3,
+    "reasons": [
+      "open_blocks:2",
+      "prize:$50"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 233,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 508,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 509,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis",
+      "polynomials"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 1038,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 1194,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "additive basis",
+      "sidon sets"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 60,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "cycles"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 148,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 156,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "sidon sets"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 165,
+    "state": "open",
+    "prize": "$250",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "open_blocks:2",
+      "prize:$250"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 173,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 195,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "arithmetic progressions"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 319,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 445,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 500,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "graph theory",
+      "hypergraphs",
+      "turan number"
+    ],
+    "score": 3,
+    "reasons": [
+      "open_blocks:3",
+      "prize:$500"
+    ],
+    "open_count": 3,
+    "solved_count": 2
+  },
+  {
+    "num": 510,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 513,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 667,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 668,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 710,
+    "state": "open",
+    "prize": "\u20b92000",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "prize:\u20b92000"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 757,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances",
+      "sidon sets"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 872,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primitive sets"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 886,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 933,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 971,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 9,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive basis",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 213,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 244,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 247,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "irrationality"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 273,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "covering systems"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 354,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "complete sequences"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 376,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients",
+      "base representations"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 454,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 479,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 517,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 579,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "turan number"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 655,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 711,
+    "state": "open",
+    "prize": "\u20b91000",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "quantifier_witness_or_bounded",
+      "prize:\u20b91000"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 731,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 864,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "sidon sets",
+      "additive combinatorics"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 883,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "graph theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 932,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 949,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1107,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1142,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1218,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "ramsey theory",
+      "set theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 25,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 40,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "number theory",
+      "additive basis"
+    ],
+    "score": 3,
+    "reasons": [
+      "open_blocks:2",
+      "prize:$500"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 68,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "irrationality"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 85,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 142,
+    "state": "open",
+    "prize": "$10000",
+    "tags": [
+      "additive combinatorics",
+      "arithmetic progressions"
+    ],
+    "score": 3,
+    "reasons": [
+      "open_blocks:4",
+      "prize:$10000"
+    ],
+    "open_count": 4,
+    "solved_count": 0
+  },
+  {
+    "num": 197,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "arithmetic progressions"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 212,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 217,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 234,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 249,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "irrationality"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 251,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "irrationality"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 312,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 332,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 352,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 361,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 383,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 412,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "iterated functions"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 414,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "iterated functions"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 428,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 430,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 452,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 462,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 467,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 495,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "diophantine approximation",
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 536,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 545,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 561,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 566,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 567,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 568,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 572,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "turan number",
+      "cycles"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 598,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "set theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 609,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 653,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 676,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 691,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 693,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 706,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 749,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 773,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "sidon sets",
+      "squares"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 774,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 855,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 881,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive basis"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 942,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 943,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 972,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1035,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1059,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1065,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1068,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "set theory",
+      "chromatic number"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1083,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1088,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1093,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1094,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1159,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1173,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "set theory",
+      "combinatorics"
+    ],
+    "score": 3,
+    "reasons": [
+      "non_asymptotic"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 36,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive combinatorics"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 9
+  },
+  {
+    "num": 627,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 8
+  },
+  {
+    "num": 1100,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 8
+  },
+  {
+    "num": 704,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "geometry",
+      "chromatic number"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 7
+  },
+  {
+    "num": 416,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 6
+  },
+  {
+    "num": 902,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 6
+  },
+  {
+    "num": 1063,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 6
+  },
+  {
+    "num": 1085,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 6
+  },
+  {
+    "num": 423,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 5
+  },
+  {
+    "num": 789,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 5
+  },
+  {
+    "num": 1057,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 5
+  },
+  {
+    "num": 367,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 377,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 507,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 4
+  },
+  {
+    "num": 1109,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 4
+  },
+  {
+    "num": 291,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 3
+  },
+  {
+    "num": 357,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:14"
+    ],
+    "open_count": 14,
+    "solved_count": 3
+  },
+  {
+    "num": 393,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "factorials"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 456,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 3
+  },
+  {
+    "num": 620,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 675,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 790,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 3
+  },
+  {
+    "num": 829,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 860,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 873,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 935,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 976,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 3
+  },
+  {
+    "num": 1066,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "planar graphs"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 1070,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 1186,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "arithmetic progressions"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 3
+  },
+  {
+    "num": 33,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive basis"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 158,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "sidon sets"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 272,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "arithmetic progressions"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 373,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "factorials"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 2
+  },
+  {
+    "num": 642,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "cycles"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 725,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 889,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 2
+  },
+  {
+    "num": 950,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:5"
+    ],
+    "open_count": 5,
+    "solved_count": 2
+  },
+  {
+    "num": 1095,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "binomial coefficients"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 2
+  },
+  {
+    "num": 1122,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 82,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 168,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 295,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 365,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "powerful"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 538,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 660,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances",
+      "convex"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 912,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "factorials"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 929,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 1
+  },
+  {
+    "num": 995,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis",
+      "discrepancy"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 51,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 103,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 359,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 425,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "sidon sets"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 463,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 544,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 563,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory",
+      "hypergraphs"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 616,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 680,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 719,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "hypergraphs"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 853,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 951,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 954,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1056,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:2"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1072,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 1075,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "hypergraphs"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1152,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis",
+      "polynomials"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1157,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "hypergraphs",
+      "turan number"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1178,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "hypergraphs"
+    ],
+    "score": 2,
+    "reasons": [
+      "quantifier_witness_or_bounded"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1183,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics",
+      "ramsey theory"
+    ],
+    "score": 2,
+    "reasons": [
+      "open_blocks:3"
+    ],
+    "open_count": 3,
+    "solved_count": 0
+  },
+  {
+    "num": 18,
+    "state": "open",
+    "prize": "$250",
+    "tags": [
+      "number theory",
+      "divisors",
+      "factorials"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$250"
+    ],
+    "open_count": 3,
+    "solved_count": 2
+  },
+  {
+    "num": 89,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 712,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "graph theory",
+      "turan number",
+      "hypergraphs"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 41,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "number theory",
+      "sidon sets",
+      "additive combinatorics"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 66,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "number theory",
+      "additive basis"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$500"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 77,
+    "state": "open",
+    "prize": "$250",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$250"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 99,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$100"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 101,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "geometry"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$100"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 161,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "combinatorics",
+      "ramsey theory",
+      "discrepancy",
+      "hypergraphs"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$500"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 713,
+    "state": "open",
+    "prize": "$500",
+    "tags": [
+      "graph theory",
+      "turan number"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$500"
+    ],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1029,
+    "state": "open",
+    "prize": "$100",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 1,
+    "reasons": [
+      "prize:$100"
+    ],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 878,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 13
+  },
+  {
+    "num": 12,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 7
+  },
+  {
+    "num": 539,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive combinatorics"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 7
+  },
+  {
+    "num": 263,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "irrationality"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 6
+  },
+  {
+    "num": 787,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 6
+  },
+  {
+    "num": 944,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 6
+  },
+  {
+    "num": 955,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 6
+  },
+  {
+    "num": 302,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 5
+  },
+  {
+    "num": 975,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors",
+      "polynomials"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 5
+  },
+  {
+    "num": 264,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "irrationality"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 856,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 4
+  },
+  {
+    "num": 111,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number",
+      "set theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 145,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 709,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 827,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 840,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "sidon sets"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 983,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 1162,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "group theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 3
+  },
+  {
+    "num": 17,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 65,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "cycles"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 573,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "turan number"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 643,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "hypergraphs"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 792,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 819,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 969,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 979,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 1062,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 1086,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 1087,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 1184,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 1192,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "additive basis"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 2
+  },
+  {
+    "num": 44,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "sidon sets",
+      "additive combinatorics"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 98,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry",
+      "distances"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 162,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics",
+      "ramsey theory",
+      "discrepancy"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 170,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 326,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "additive basis"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 455,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 726,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 831,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "geometry"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 859,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 893,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "divisors"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 996,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1002,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "analysis",
+      "diophantine approximation"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1106,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 1203,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 1
+  },
+  {
+    "num": 15,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 75,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "chromatic number"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 153,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "sidon sets"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 236,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 243,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "irrationality"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 311,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "unit fractions"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 410,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "iterated functions"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 417,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 478,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "factorials"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 562,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory",
+      "hypergraphs"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 624,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 663,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 665,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 734,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 768,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 837,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "hypergraphs"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 854,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 901,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "combinatorics",
+      "hypergraphs"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 911,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1030,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "graph theory",
+      "ramsey theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1060,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 2,
+    "solved_count": 0
+  },
+  {
+    "num": 1061,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1137,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "primes"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1145,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "additive combinatorics",
+      "additive basis"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1158,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "hypergraphs",
+      "turan number"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 1,
+    "solved_count": 0
+  },
+  {
+    "num": 1206,
+    "state": "open",
+    "prize": "no",
+    "tags": [
+      "number theory",
+      "sidon sets"
+    ],
+    "score": 0,
+    "reasons": [],
+    "open_count": 2,
+    "solved_count": 0
+  }
+]
