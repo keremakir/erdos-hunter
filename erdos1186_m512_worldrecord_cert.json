@@ -1,0 +1,15 @@
+{
+  "problem": "Erdos #1186 (delta_3: asymptotic minimum monochromatic 3-AP density)",
+  "m": 512,
+  "h": 256,
+  "scale": 8388608,
+  "K": 10000,
+  "S": 1000000,
+  "exact_lb_num": 2170659883,
+  "exact_lb_den": 41943040000,
+  "exact_lb_float": 0.05175256450176239,
+  "prs_2008_lb": "1675/32768",
+  "prs_2008_lb_float": 0.051116943359375,
+  "improvement_float": 0.0006356211423873901,
+  "zero_float_gershgorin_verified": true
+}

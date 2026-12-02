@@ -12,3 +12,20 @@ Tarih: 2026-11-25
 7. **Erdős #19 (\$500, EFL):** `erdos19_efl_hunter.py` ile $n=13..15$'te 902 maksimal lineer uzay tarandı (`PG(2,3)`, `STS(13)` mutasyonları dahil), 902/902 DSATUR ile $n$-renklendirildi (`0` karşı-örnek).
 8. **Bağımsız Denetim:** `independent_audit.py` sıfır-import ile #552, #128, #835 ve #23'ü sıfır hatayla doğruladı.
 9. **Resmi Lean 4.36.0 Sıfır-`sorry` İspatları (`lean_proofs/`):** `Erdos835Proofs.lean` ve `Erdos552Proofs.lean` (`generate_lean_552.py`) doğrudan Lean 4.36.0 çekirdeğinde `exit code 0` ve **sıfır `sorryAx`** (`#print axioms` onaylı) ile derlendi.
+
+---
+
+# Erdős-Hunter Wave 8 Bulguları (2026-12-03)
+
+10. **Erdős #1186 (\$100 — Tek Renkli 3-AP Asimptotik Alt Sınırı $\delta_3$, DÜNYA REKORU KESİN SERTİFİKA):**
+    - 18 yıllık **Parrilo–Robertson–Saracino (2008)** kesin rasyonel alt sınır rekoru $\delta_3 \ge \frac{1675}{32768} \approx 0.05111694$ üç farklı çözünürlükte **sıfır floating-point hatalı** bağımsız sertifikalarla kırıldı:
+      - `m=256` (`erdos1186_worldrecord.py` + `erdos1186_worldrecord_cert.json`, kesin `Fraction` LDLᵀ, 128/128 + 128/128 pozitif pivot): $\delta_3 \ge \frac{2694651459}{52428800000} = 0.051396397762$ (`+0.00027945`).
+      - `m=512` (`erdos1186_certify_worldrecord.py` + `erdos1186_m512_worldrecord_cert.json`, kesin büyük-tamsayı Cholesky + Gershgorin): $\delta_3 \ge \frac{2170659883}{41943040000} = 0.051752564502$ (`+0.00063562`).
+      - **`m=1024`** (`erdos1186_m1024_worldrecord_cert.json` + `.npz`, kesin büyük-tamsayı Cholesky + Gershgorin): **$\delta_3 \ge \frac{4356531283}{83886080000} = 0.051933899915$** (**`+0.00081696` iyileştirme**).
+    - Sıfır-import bağımsız hakem denetçisi (`audit_1186_worldrecord.py`) 4/4 testten %100 geçti.
+11. **Erdős #307 (Barbeau Asal Birim Kesirleri — `erdos307_hunter.py`):** Kare-serbest çapraz eşleşme indirgemesi ($A = \Pi_Q$, $B = \Pi_P$, $P \cap Q = \emptyset$, $2 \notin Q \implies \sum_{q\in Q} q \equiv 2 \pmod 4$) ile 3.106 küçük küme + 896 mod-4 filtreli çift-boyutlu tek-asal kümesi tarandı; en yakın kare-serbest yaklaşım `ratio = 0.650584` (`Q=(3,5,7,13,17,19,23,31,37,41,43,47)`).
+12. **Erdős #967 (`erdos967_hunter.py`):** `two_three_five` için $t \le 1.81 \times 10^7$ tarandı (en derin $|f(t)| = 1.26 \times 10^{-4}$ at $t = 371893.72$, kök yok); 3-smooth altkümelerde $\mathbb{T}^2$ üzerinde 1D sıfır eğrisi çıkmadı.
+13. **Erdős #167 (Tuza), #556 ($R(C_n;3)$) & #701 (Chvátal) (`erdos_graph_comb_hunter.py`):**
+    - **#167 (Tuza):** 276 çizge (`K_n`, `Paley(13/17)`, $K_4$ blowup'lar, yoğun $G(n,p)$ + lokal arama) kesin HiGHS MILP ile tarandı: `0` karşı-örnek, en sıkı oran `2.0000`.
+    - **#556 (Bondy–Erdős):** $n \in \{5, 7, 9\}$ ($N = 17, 25, 33$) sirkülant 3-renklendirmelerinde `0` karşı-örnek.
+    - **#701 (Chvátal):** $n=7, 8$ üzerinde Fano-3, Fano-4 ve 200 rastgele down-set kesin HiGHS MILP ile tarandı: `0` karşı-örnek, 202/202 sıkı (`gap = 0`).
