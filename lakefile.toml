@@ -1,0 +1,15 @@
+name = "erdos_hunter"
+version = "0.1.0"
+defaultTargets = ["Erdos552Proofs", "Erdos835Proofs", "Erdos848Proofs"]
+
+[[lean_lib]]
+name = "Erdos552Proofs"
+srcDir = "lean_proofs"
+
+[[lean_lib]]
+name = "Erdos835Proofs"
+srcDir = "lean_proofs"
+
+[[lean_lib]]
+name = "Erdos848Proofs"
+srcDir = "lean_proofs"

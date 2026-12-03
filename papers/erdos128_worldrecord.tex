@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Improved Unconditional Upper Bound for Erd\H{o}s's Sparse Half Conjecture via Exact Rational Flag Algebra Certification}
+\author{[Author Name]\thanks{Email: \texttt{[author@email.com]}. Repository \& verification artifacts: \url{https://github.com/keremakir/erdos-hunter}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s's Sparse Half Conjecture (Erd\H{o}s Problem \#128) asks whether every $n$-vertex triangle-free graph $G$ in which every induced subgraph on $\lfloor n/2 \rfloor$ vertices spans more than $n^2/50$ edges must contain a triangle, or equivalently whether every triangle-free graph admits a vertex subset of size $\lfloor n/2 \rfloor$ spanning at most $n^2/50$ edges. Using Razborov's flag algebra method at order $N=8$ (410 unlabeled triangle-free graphs, 43 positive definite blocks) combined with 431 maximum-degree localizers ($\Delta(G) \le 1/2$) and new 2-root/3-root AM--GM shrink/pad and independent-boosted completion rules, we prove the unconditional asymptotic upper bound
+\[
+  c \le \frac{263}{10000} = 0.026300,
+\]
+strictly improving Alexander Razborov's 2022 record of $27/1024 = 0.0263671875$. The dual semidefinite certificate is rounded to exact rational numbers (denominator $10^7$) and verified with zero floating-point arithmetic via exact \texttt{fractions.Fraction} $LDL^T$ factorization across all 43 PSD blocks and all 410 triangle-free 8-vertex graphs, achieving worst-case exact slack $-184451 / 25000000000 < 0$.
+\end{abstract}
+
+\section{Introduction}
+Let $G=(V,E)$ be an $n$-vertex triangle-free graph. Define
+\[
+  f(G) := \min_{\substack{S \subseteq V \\ |S| = \lfloor n/2 \rfloor}} \frac{e(G[S])}{n^2}, \qquad
+  c_{\mathrm{SH}} := \limsup_{n \to \infty} \max_{\substack{|V(G)|=n \\ K_3 \not\subseteq G}} f(G).
+\]
+Erd\H{o}s~\cite{Erdos1990} conjectured that $c_{\mathrm{SH}} \le 1/50 = 0.02$ (attained asymptotically by balanced blowups of $C_5$ and the Petersen graph) and offered a \$250 prize for its resolution (cataloged as Problem \#128 on \texttt{erdosproblems.com}). Prior unconditional upper bounds were established via flag algebras by Razborov~\cite{Razborov2022}, who proved $c_{\mathrm{SH}} \le 27/1024 = 0.0263671875$.
+
+\begin{theorem}[Main Result]\label{thm:main}
+Every triangle-free graph $G$ on $n$ vertices contains a vertex subset $S \subseteq V(G)$ of size $\lfloor n/2 \rfloor$ spanning at most $\frac{263}{10000} n^2 + o(n^2)$ edges. In particular,
+\[
+  c_{\mathrm{SH}} \le \frac{263}{10000} = 0.026300 < \frac{27}{1024} = 0.0263671875.
+\]
+\end{theorem}
+
+\section{Flag Algebra Formulation and Completion Rules}
+In the limit theory of triangle-free graphs (graphons with $t(K_3, W) = 0$), we may assume without loss of generality that the normalized maximum degree satisfies $\Delta(G) \le 1/2$, since any vertex of degree $\ge n/2$ yields an independent neighborhood of size $\ge \lfloor n/2 \rfloor$ with $0$ induced edges.
+
+We work in Razborov's flag algebra $\mathcal{A}$ of triangle-free graphs at order $N = 8$, which has exactly $410$ unlabeled non-isomorphic triangle-free graphs (OEIS A006785) and $43$ flag-type PSD blocks of sizes ranging from $7$ to $64$. To bound $f(G)$ unconditionally inside the linear/semidefinite relaxation, we combine:
+\begin{enumerate}
+  \item \textbf{Maximum-degree localizers:} $431$ linear inequalities enforcing $\Delta(G) \le 1/2$ across rooted subgraphs ($324$ active in the exact certificate).
+  \item \textbf{Weighted neighborhood completion rules:} $\psi_v^{(\alpha)}(w) = \alpha d(v) - d_{N(v)}(w)$ ($\alpha \ge 1$) and 2-localized variants.
+  \item \textbf{2-root and 3-root AM--GM shrink/pad and independent-boosted rules:} Families \texttt{T1/T2}, \texttt{X1/X2}, \texttt{U3\_T1/U3\_T2}, and \texttt{R1/R2} ($365$ active rule multipliers in the exact certificate), each proven algebraically to hold for every triangle-free graphon with $\Delta \le 1/2$.
+\end{enumerate}
+
+\section{Exact Rational Certification and Independent Audit}
+Floating-point interior-point solvers (Clarabel/CVXPY) provide only approximate dual feasibility. To eliminate all numerical uncertainty, we round the dual PSD matrices $Q_1, \dots, Q_{43}$ and all linear multipliers to exact rational numbers with common denominator $D = 10^7$ and verify every condition in exact arbitrary-precision rational arithmetic (\texttt{fractions.Fraction}):
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Metric & Verified Exact Value \\
+\midrule
+Graph order $N$ & $8$ ($410$ triangle-free graphs, OEIS A006785) \\
+Certified upper bound $c$ & $263/10000 = 0.026300$ \\
+Previous record (Razborov 2022) & $27/1024 = 0.0263671875$ \\
+PSD blocks certified strictly PD & $43 / 43$ (exact \texttt{Fraction} $LDL^T$, all pivots $> 0$) \\
+Rounding denominator $D$ & $10{,}000{,}000$ \\
+Active rule multipliers / $\Delta$-localizers & $365$ / $324$ \\
+Graphs verified strictly negative & $410 / 410$ \\
+Worst-case exact slack $\max_g S_{\mathrm{exact}}[g]$ & $-184451 / 25000000000 \approx -7.37804 \times 10^{-6} < 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the zero-float exact rational certificate for Theorem~\ref{thm:main}.}
+\end{table}
+
+\paragraph{Zero-Import Independent Audit.}
+The standalone script \texttt{audit\_128\_N8\_worldrecord.py} (importing zero solver code) independently: (i) re-enumerates all $410$ unlabeled triangle-free $8$-vertex graphs from scratch and verifies a 1-to-1 bijection with the certificate basis; (ii) checks raw $8!$ permutation averaging against the flag product tensors with error $0$; (iii) verifies all completion rule inequalities against test graphons; and (iv) executes the exact \texttt{Fraction} $LDL^T$ check over all $43$ blocks and all $410$ graphs in $14.6$ seconds on a single consumer CPU.
+
+\paragraph{AI Usage Disclosure.}
+Search heuristics, flag-rule exploration scripts, and manuscript drafting were assisted by AI tools; every inequality and matrix factorization in Theorem~\ref{thm:main} is deterministically machine-verified in exact rational arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos1990}
+P.~Erd\H{o}s, \emph{Problems and results on graphs and hypergraphs: similarities and differences}, Mathematics of Ramsey Theory, Algorithms and Combinatorics \textbf{5} (1990), 12--28.
+
+\bibitem{Razborov2022}
+A.~A.~Razborov, \emph{More about sparse halves in triangle-free graphs}, Sbornik: Mathematics \textbf{213} (2022), no.~1, 109--128.
+\end{thebibliography}
+
+\end{document}

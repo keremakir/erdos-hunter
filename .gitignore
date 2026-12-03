@@ -3,9 +3,13 @@
 *.env
 
 # Local caches & temporary files
+.lake/
 __pycache__/
 *.pyc
 *.npz
+# Keep standalone exact integer Cholesky certificates tracked for zero-float audit
+!erdos1186_m512_exact_cert.npz
+!erdos1186_m1024_exact_cert.npz
 .gravitycourt/
 .court/
 formal-conjectures-pr/
