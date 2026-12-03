@@ -14,11 +14,10 @@ Repository: `https://github.com/keremakir/erdos-hunter`
 ---
 
 ## 1. arXiv Submission Checklist (#128 & #1186)
-Before uploading `papers/erdos128_worldrecord.tex` or `papers/erdos1186_worldrecord.tex` to arXiv (`math.CO`):
-1. Replace `[Author Name]` and `[author@email.com]` with your real name and contact email.
-2. Compile locally with `pdflatex` to verify layout and citations.
-3. Attach or link the exact commit hash / Zenodo DOI of this repository.
-4. After arXiv assigns an ID, share the preprint link and summary on the relevant community threads (`erdosproblems.com` / `teorth/erdosproblems` wiki).
+Author: **Kerem Şakir** (ORCID `0009-0005-5700-1770`, `keremakir1@gmail.com`).
+1. Upload the self-contained bundle `docs/arxiv_erdos128_submission.zip` (or `papers/erdos1186_worldrecord.tex`) to arXiv (`math.CO`).
+2. Verify arXiv PDF compilation preview and ancillary files.
+3. After arXiv assigns an ID (or Zenodo assigns a DOI), share the preprint link and summary on `erdosproblems.com/128` using `docs/erdos128_submission_post.md`.
 
 ---
 

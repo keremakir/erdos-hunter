@@ -1,5 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{hyperref}
@@ -14,7 +15,7 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \title{An Improved Upper Bound for the Sparse Half Conjecture\\via Exact Rational Flag Algebras at $N = 8$}
-\author{Kerem \c{C}elik}
+\author{Kerem \c{S}akir\thanks{ORCID: \url{https://orcid.org/0009-0005-5700-1770}. Email: \texttt{keremakir1@gmail.com}. Repository \& verification artifacts: \url{https://github.com/keremakir/erdos-hunter}.}}
 \date{\today}
 
 \begin{document}
@@ -174,7 +175,7 @@ Since any hypothetical counterexample graphon $W$ defines a probability vector $
 
 \section{Independent Zero-Import Verification}
 
-All code and exact rational certificates are publicly available at \url{https://github.com/keremakir/erdos-hunter} and bundled as arXiv ancillary files (\texttt{anc/erdos128\_N8\_exact\_cert.npz}, \texttt{anc/erdos128\_N8\_worldrecord\_cert.json}, \texttt{anc/audit\_128\_N8\_worldrecord.py}). The exact dual certificate \texttt{erdos128\_N8\_exact\_cert.npz} ($94\,\mathrm{KB}$, SHA-256 \texttt{DBD4C60A0672E56D61DEBC5B0906D60667A67F091F2FF9620015411CB5C51218}) requires no SDP solver to verify.
+All code and exact rational certificates are publicly available at \url{https://github.com/keremakir/erdos-hunter} and bundled as self-contained arXiv ancillary files (\texttt{anc/erdos128\_N8\_exact\_cert.npz}, \texttt{anc/N8\_cache.npz}, \texttt{anc/N8\_extra\_rules.npz}, \texttt{anc/erdos128\_N8\_worldrecord\_cert.json}, \texttt{anc/audit\_128\_N8\_worldrecord.py}). The exact dual certificate \texttt{erdos128\_N8\_exact\_cert.npz} ($94\,\mathrm{KB}$, SHA-256 \texttt{DBD4C60A0672E56D61DEBC5B0906D60667A67F091F2FF9620015411CB5C51218}) requires no SDP solver to verify.
 
 The standalone referee script \texttt{audit\_128\_N8\_worldrecord.py} imports zero project code and executes four independent checks in $14.6$ seconds on a single CPU (summarized in Table~\ref{tab:audit}):
 \begin{enumerate}

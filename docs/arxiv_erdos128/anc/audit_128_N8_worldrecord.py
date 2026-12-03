@@ -767,9 +767,15 @@ def main():
     print("ZERO-IMPORT INDEPENDENT REFEREE AUDIT: ERDŐS #128 (c <= 263/10000 < 27/1024)")
     print("=" * 78)
 
-    data = dict(np.load("N8_cache.npz", allow_pickle=True))
-    extra = dict(np.load("N8_extra_rules.npz"))
-    cert = dict(np.load("erdos128_N8_exact_cert.npz", allow_pickle=True))
+    from pathlib import Path
+    script_dir = Path(__file__).resolve().parent
+    def _resolve(name):
+        p = script_dir / name
+        return str(p) if p.exists() else name
+
+    data = dict(np.load(_resolve("N8_cache.npz"), allow_pickle=True))
+    extra = dict(np.load(_resolve("N8_extra_rules.npz")))
+    cert = dict(np.load(_resolve("erdos128_N8_exact_cert.npz"), allow_pickle=True))
 
     graphs_8 = check_basis(data)
     worst_g = check_exact_rational_certificate(data, extra, cert)

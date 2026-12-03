@@ -31,4 +31,4 @@ The standalone script `audit_128_N8_worldrecord.py` imports zero project files a
 ---
 
 ## 2. Manuscript Source
-Full LaTeX manuscript (arXiv `math.CO` ready): [erdos128_worldrecord_paper.tex](erdos128_worldrecord_paper.tex)
+Full LaTeX manuscript (arXiv `math.CO` ready): [papers/erdos128_worldrecord.tex](https://github.com/keremakir/erdos-hunter/blob/main/papers/erdos128_worldrecord.tex)

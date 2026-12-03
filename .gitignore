@@ -7,13 +7,37 @@
 __pycache__/
 *.pyc
 *.npz
-# Keep standalone exact integer Cholesky certificates tracked for zero-float audit
+# Keep standalone exact integer certificates & N=8 flag tables tracked for zero-float audit
 !erdos1186_m512_exact_cert.npz
 !erdos1186_m1024_exact_cert.npz
 !erdos128_N8_exact_cert.npz
+!N8_cache.npz
+!N8_extra_rules.npz
 !docs/arxiv_erdos128/anc/erdos128_N8_exact_cert.npz
+!docs/arxiv_erdos128/anc/N8_cache.npz
+!docs/arxiv_erdos128/anc/N8_extra_rules.npz
 .gravitycourt/
 .court/
 formal-conjectures-pr/
 *.pdf
 tmp_*.json
+
+# Internal exploratory notes & swarm/scout scratch (kept locally, not published)
+erdos_swarm.py
+docs/erdos_otomasyon_plani.md
+docs/erdos_swarm_sonuclari.md
+scout_data/
+scout_openrouter_and_targets.py
+scouted_candidates.json
+WAVE7_SCOUT_NOTES.md
+subagent_alpha/
+835_PR_draft.lean
+experiment_*.py
+flag_algebra_128_breakthrough_N7.py
+erdos64_voltage_hunter.py
+erdos64_nonabelian_hunter.py
+erdos64_nonabelian_sweep.py
+erdos64_1port_hunter.py
+erdos64_deep_1port.py
+erdos64_hit_*.json
+erdos107_happy_ending_hunter.py
