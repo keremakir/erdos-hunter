@@ -18,15 +18,16 @@ edges, strictly improving Alexander Razborov's (2022) record of $\frac{27}{1024}
    - All $43$ dual PSD blocks are verified strictly positive definite in pure Python `fractions.Fraction` exact $LDL^\top$ ($\min \text{pivot} = 1.20 \times 10^{-6} > 0$).
    - All $410/410$ basis graph dual slacks are strictly negative in exact rational arithmetic, with worst-case slack $-\frac{184451}{25000000000} \approx -7.378 \times 10^{-6} < 0$.
 
-**Reproducibility & Independent Zero-Import Audit (15 seconds on a consumer CPU):**
-Repository: `https://github.com/keremakir/erdos-hunter`
+**Reproducibility & Independent Zero-Import Audit (~15 seconds, no SDP solver required):**
+- **Zenodo Preprint & Permanent DOI:** `https://doi.org/10.5281/zenodo.24789624`
+- **Repository & CI-Verified Code:** `https://github.com/keremakir/erdos-hunter`
 ```bash
-python flag_algebra_128_N8.py
-python flag_algebra_128_N8_worldrecord.py
-python verify_rational_cert_128_N8.py
+git clone https://github.com/keremakir/erdos-hunter && cd erdos-hunter
 python audit_128_N8_worldrecord.py
 ```
 The standalone script `audit_128_N8_worldrecord.py` imports zero project files and independently checks: (1) OEIS A006785 enumeration & 410-to-410 basis bijection, (2) raw $8! = 40{,}320$ permutation verification of every active rule (max error $2.08 \times 10^{-17}$), (3) exact zero-Monte-Carlo graphon evaluations on $C_5[t]$, $P[t]$, $K_{2,2} \sqcup 2K_1$, and unbalanced random bipartite $G_{0.65}(0.4, 0.6)$, and (4) full exact `fractions.Fraction` $LDL^\top$ and 410/410 slack verification.
+
+*Disclosure: Computational exploration, SDP formulation, and drafting were assisted by AI tools; all mathematical inequalities and the exact rational dual certificate were independently verified with zero floating-point arithmetic.*
 
 ---
 
