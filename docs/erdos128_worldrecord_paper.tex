@@ -15,7 +15,7 @@
 
 \title{An Improved Upper Bound for the Sparse Half Conjecture\\via Exact Rational Flag Algebras at $N = 8$}
 \author{Kerem \c{C}elik}
-\date{December 2026}
+\date{\today}
 
 \begin{document}
 \maketitle
@@ -50,6 +50,25 @@ Every triangle-free graph $G$ on $n$ vertices contains a subset $S \subseteq V(G
   e(S) \le \frac{263}{10000}\,n^2 + o(n^2) = 0.0263\,n^2 + o(n^2).
 \]
 \end{theorem}
+
+Table~\ref{tab:history} summarizes the progression of unconditional upper bounds on the Sparse Half Conjecture.
+
+\begin{table}[ht]
+\centering
+\caption{Unconditional upper bounds on the sparsest half-set edge density $e(S)/n^2$ in triangle-free graphs (Erd\H{o}s Problem \#128).}
+\label{tab:history}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reference & Exact Bound & Decimal & Method \\
+\midrule
+Krivelevich (1995)~\cite{Krivelevich1995} & $1/36$ & $0.027778$ & Neighborhood / stability \\
+Keevash--Sudakov (2006)~\cite{KeevashSudakov2006} & $1/37.5$ & $0.026667$ & Refined density analysis \\
+Razborov (2022)~\cite{Razborov2022} & $27/1024$ & $0.026367$ & Flag algebras + 2-root padding \\
+\textbf{This work} & $\mathbf{263/10000}$ & $\mathbf{0.026300}$ & \textbf{$N=8$ Flag algebras + AM--GM shrink/pad} \\
+Conjecture (Erd\H{o}s et al.) & $1/50$ & $0.020000$ & Extremal: $C_5[t]$, Petersen$[t]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Reduction to $\Delta(G) \le 1/2$ and Unconditional Sparse-Half Rules}
 
@@ -155,13 +174,36 @@ Since any hypothetical counterexample graphon $W$ defines a probability vector $
 
 \section{Independent Zero-Import Verification}
 
-All code and certificates are publicly available in the \texttt{erdos-hunter} repository (\texttt{verify\_rational\_cert\_128\_N8.py} and \texttt{audit\_128\_N8\_worldrecord.py}). The standalone referee script \texttt{audit\_128\_N8\_worldrecord.py} imports zero project code and executes four independent checks in $14.6$ seconds on a single CPU:
+All code and exact rational certificates are publicly available at \url{https://github.com/keremakir/erdos-hunter} and bundled as arXiv ancillary files (\texttt{anc/erdos128\_N8\_exact\_cert.npz}, \texttt{anc/erdos128\_N8\_worldrecord\_cert.json}, \texttt{anc/audit\_128\_N8\_worldrecord.py}). The exact dual certificate \texttt{erdos128\_N8\_exact\_cert.npz} ($94\,\mathrm{KB}$, SHA-256 \texttt{DBD4C60A0672E56D61DEBC5B0906D60667A67F091F2FF9620015411CB5C51218}) requires no SDP solver to verify.
+
+The standalone referee script \texttt{audit\_128\_N8\_worldrecord.py} imports zero project code and executes four independent checks in $14.6$ seconds on a single CPU (summarized in Table~\ref{tab:audit}):
 \begin{enumerate}
   \item Independently enumerates all triangle-free graphs on $n = 1 \dots 8$ ($1, 2, 3, 7, 14, 38, 107, 410$) and verifies an exact $410$-to-$410$ bijection with the SDP basis.
   \item Independently verifies every active rule individually against raw $8! = 40{,}320$ permutation enumeration on $6$ diverse basis graphs (max error $2.08 \times 10^{-17}$; exact $0$ on \texttt{R1}, \texttt{R2}, \texttt{T1}, \texttt{T2}, \texttt{X1}, \texttt{X2}).
   \item Evaluates all $43$ PSD blocks, $431$ degree localizers, and $365$ active rules individually on exact zero-Monte-Carlo graphon distributions ($C_5[t]$, $P[t]$, $K_{2,2} \sqcup 2K_1$, and unbalanced random bipartite $G_{0.65}(0.4, 0.6)$), confirming zero underestimation of true sparse halves.
   \item Independently executes exact \texttt{fractions.Fraction} $LDL^\top$ on all $43$ blocks and exact rational slack verification on all $410$ graphs directly from \texttt{erdos128\_N8\_exact\_cert.npz}.
 \end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the exact rational certificate and zero-import referee audit (\texttt{audit\_128\_N8\_worldrecord.py}).}
+\label{tab:audit}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Metric & Verified Value \\
+\midrule
+Flag algebra order / basis size & $N = 8$ / $410$ triangle-free graphs (OEIS \texttt{A006785}) \\
+Certified rational bound & $c = 263/10000 = 0.02630000 < 27/1024 = 0.0263671875$ \\
+Dual rounding denominator & $D = 10^7$ \\
+PSD blocks strictly PD (\texttt{Fraction} $LDL^\top$) & $43 / 43$ ($r \le 65$, $\min \text{pivot} = 1.20 \times 10^{-6} > 0$) \\
+Active exact rational multipliers & $365$ sparse-half rules, $324$ $\Delta(G) \le 1/2$ localizers \\
+Basis graphs strictly negative & $410 / 410$ ($\max_g S_{\mathrm{exact}}[g] = -184451/25000000000 < 0$) \\
+Raw $8!$ permutation max discrepancy & $2.08 \times 10^{-17}$ ($0$ on \texttt{R1}, \texttt{R2}, \texttt{T1}, \texttt{T2}, \texttt{X1}, \texttt{X2}) \\
+Exact zero-MC graphon min slack & $\ge -9.25 \times 10^{-20}$ across $C_5[t]$, $P[t]$, $K_{2,2}\sqcup 2K_1$, $G_{0.65}(0.4,0.6)$ \\
+Total zero-import audit runtime & $14.6\,\mathrm{s}$ (single consumer CPU, zero SDP solver needed) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{thebibliography}{9}
 \bibitem{Erdos1975} P.~Erd\H{o}s, \emph{Problems and results in graph theory and combinatorial analysis}, Proc.\ 5th British Combinatorial Conf.\ (1975), 169--192.

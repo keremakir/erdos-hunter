@@ -10,6 +10,8 @@ __pycache__/
 # Keep standalone exact integer Cholesky certificates tracked for zero-float audit
 !erdos1186_m512_exact_cert.npz
 !erdos1186_m1024_exact_cert.npz
+!erdos128_N8_exact_cert.npz
+!docs/arxiv_erdos128/anc/erdos128_N8_exact_cert.npz
 .gravitycourt/
 .court/
 formal-conjectures-pr/
