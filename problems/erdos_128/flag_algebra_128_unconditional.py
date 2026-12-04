@@ -1,6 +1,6 @@
 r"""
 Erdős #128 ($250 Prize — Sparse Half Conjecture)
-100% UNCONDITIONAL Flag Algebra SDP (N=6, 38 triangle-free graphs):
+Unconditional Flag Algebra SDP (N=6, 38 triangle-free graphs):
 
 Theorem being proved unconditionally for ALL triangle-free graphs G:
 Assume for contradiction that EVERY half-set S (|S| = n/2) of G has e(S) > c * n^2.
@@ -202,7 +202,7 @@ def run_unconditional():
     t0 = time.perf_counter()
     _, graphs_N = enumerate_tf_graphs(N)
     num_g = len(graphs_N)
-    print(f"=== 100% UNCONDITIONAL ERDŐS #128 FLAG ALGEBRA SDP (N={N}, {num_g} graphs) ===")
+    print(f"=== UNCONDITIONAL ERDŐS #128 FLAG ALGEBRA SDP (N={N}, {num_g} graphs) ===")
 
     blocks = []
     for t in [2, 4]:
@@ -248,7 +248,7 @@ def run_unconditional():
         """
         Check if there EXISTS a valid flag density vector x representing a counterexample
         where ALL unconditional inequalities hold with >= 0 (i.e. every half-set has >= c_val * n^2 edges).
-        If INFEASIBLE => c_val is a 100% UNCONDITIONAL UPPER BOUND!
+        If INFEASIBLE => c_val is an unconditional upper bound.
         To get a smooth margin, maximize a slack variable t_slack >= 0 such that all inequalities >= t_slack.
         Actually simpler: check feasibility with Clarabel (maximize 0) or maximize min slack!
         """

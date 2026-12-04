@@ -1,6 +1,6 @@
 r"""
-Erdős #128 ($250 Prize — Sparse Half Conjecture)
-WORLD-RECORD PUSH AT N = 8 (410 triangle-free graphs):
+Erdős #128 (Sparse Half Conjecture)
+Refined Flag Algebra SDP at N = 8 (410 triangle-free graphs):
 Combines:
   - 46 PSD blocks (r <= 85, valid outer relaxation; full 48 blocks also supported)
   - 431 exact Delta(G) <= 1/2 localizers (k=7 -> N=8)
@@ -9,9 +9,9 @@ Combines:
   - T1, T2 (AM-GM Shrink/Pad on U = N(u) U N(v)) localized on all 25 2-root 4-v flags
   - X1, X2 (AM-GM Shrink/Pad on U_xor = N(u) ^ N(v)) localized on all 25 2-root 4-v flags
   - U3_T1, U3_T2 (AM-GM Shrink/Pad on U3 = N(u) U N(v) U N(w)) localized on 12 (e3, deg_x) types
-  - psi_v^(alpha) = alpha*d(v) - d_{N(v)}(w) localized by 1 extra vertex u (v~u and v!~u -> 2 types!)
+  - psi_v^(alpha) = alpha*d(v) - d_{N(v)}(w) localized by 1 extra vertex u (v~u and v!~u -> 2 types)
 
-Target: Rigorously SHATTER Alexander Razborov's (2022) 27/1024 = 0.0263671875 with Clarabel (1e-8)!
+Target: Improve upon Razborov's (2022) bound 27/1024 = 0.0263671875 via Clarabel (1e-8).
 """
 
 import itertools
@@ -244,19 +244,17 @@ def main():
         return prob.value, prob.status, ed
 
     c_raz = 27.0 / 1024.0
-    print(f"=== WORLD RECORD TEST AT RAZBOROV 27/1024 = {c_raz:.8f} ===", flush=True)
-    # First fast SCS check (46 blocks -> ~20s) to know exact bracket before Clarabel!
+    print(f"=== SDP FEASIBILITY CHECK AT RAZBOROV BOUND 27/1024 = {c_raz:.8f} ===", flush=True)
     v_raz, _, _ = solve_at_c(c_raz, max_r=85, solver="SCS")
     if v_raz is not None and v_raz < -1e-6:
-        print("  >>> SCS NEGATIVE AT 27/1024! Probing lower bounds with SCS...", flush=True)
+        print("  SCS negative at 27/1024; probing candidate upper bounds...", flush=True)
         for ct in [0.0260, 0.0255, 0.0250]:
             v, _, _ = solve_at_c(ct, max_r=85, solver="SCS")
             if v is not None and v > 0:
                 break
-    # Now HIGH-PRECISION CLARABEL verification at 27/1024!
-    print("  >>> Running HIGH-PRECISION CLARABEL (1e-8) at 27/1024...", flush=True)
+    print("  Running Clarabel (1e-8) at 27/1024...", flush=True)
     v_cl, st_cl, ed_cl = solve_at_c(c_raz, max_r=85, solver="CLARABEL")
-    print(f"\n>>> FINAL CLARABEL VERDICT AT 27/1024: slack = {v_cl:+.6e} ({'SHATTERED RAZBOROV!' if (v_cl is not None and v_cl < -1e-7) else 'not yet'})", flush=True)
+    print(f"\nClarabel result at 27/1024: slack = {v_cl:+.6e} ({'infeasible => improves 27/1024' if (v_cl is not None and v_cl < -1e-7) else 'feasible'})", flush=True)
 
 
 if __name__ == "__main__":

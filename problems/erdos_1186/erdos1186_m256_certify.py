@@ -1,6 +1,6 @@
 """
-Erdos #1186 World-Record Lower Bound on delta_3 (Monochromatic 3-AP density)
-Beats Parrilo-Robertson-Saracino (2008) 1675/32768 = 0.051116943359375!
+Erdos #1186 — Exact Rational LDL^T Lower Bound on delta_3 (m = 256)
+Improves upon Parrilo-Robertson-Saracino (2008): 1675/32768 = 0.051116943359375.
 
 Method:
   1. Solve exact dual SDP at m = 128 via CLARABEL to get optimal dual vector d_128.
@@ -279,9 +279,9 @@ def certify_rational(m, d_float, denom_d=10**7):
             "prs_2008_lower_bound": "1675/32768",
             "beats_prs_2008": bool(exact_lb > PRS_LOWER),
         }
-        with open("erdos1186_worldrecord_cert.json", "w") as f:
+        with open("erdos1186_m256_cert.json", "w") as f:
             json.dump(cert, f, indent=2)
-        print(f"  >>> SAVED 100% VERIFIED ZERO-FLOAT CERTIFICATE to erdos1186_worldrecord_cert.json! <<<")
+        print("  Saved verified exact rational certificate to erdos1186_m256_cert.json")
     return ok_e and ok_o, exact_lb
 
 

@@ -1,12 +1,12 @@
 r"""
-Erdős #128 ($250 Prize) — World Record Attack (< 27/1024 = 0.026367)
+Erdős #128 — Marked Independent-Set Flag Algebra SDP (N = 5)
 STOP-LOSS EXPERIMENT: Marked Independent Set (2-Colored) Flag Algebra at N=5!
 
 Theory:
   Let G be ANY triangle-free graph, and let I \subset V(G) be a MAXIMUM independent set of G!
   Every vertex is colored 1 (in I) or 0 (in V \ I), with NO edges inside I and NO triangles in G.
   Assume for contradiction every half-set S (|S| = n/2) has e(S) > c * n^2.
-  Then ALL of the following hold 100% UNCONDITIONALLY on (G, I):
+  Then all of the following hold unconditionally on (G, I):
     (1) alpha := |I|/n <= 1/2  (otherwise I has size >= n/2 and 0 edges!).
         => Exact localizers: for every (N-1)-vertex marked graph H, E[(1/2 - 1_{v in I}) * H] >= 0.
     (2) Maximality of I: for EVERY vertex v in V, d(v) <= |I| = alpha!
@@ -382,7 +382,7 @@ def run_marked_N5():
     x_lo = x.value
     ed_lo = float(ed_vec @ x_lo) if x_lo is not None else None
     alpha_lo = float(sum(x_lo[gi] * (sum(graphs_N[gi][1]) / N) for gi in range(num_g))) if x_lo is not None else None
-    print(f"[MARKED I (N=5, {num_g} graphs)] 100% UNCONDITIONAL c* = {hi:.6f} (slack@hi={val_hi:+.2e}, status={st_hi}, ed@lo={ed_lo:.4f}, alpha@lo={alpha_lo:.4f})", flush=True)
+    print(f"[MARKED I (N=5, {num_g} graphs)] Unconditional c* = {hi:.6f} (slack@hi={val_hi:+.2e}, status={st_hi}, ed@lo={ed_lo:.4f}, alpha@lo={alpha_lo:.4f})", flush=True)
 
 
 if __name__ == "__main__":

@@ -88,8 +88,9 @@ def test_orbit_milp(u, perm_fn, name, time_limit=15.0):
         ok = bool(np.all(cov))
         print(f"  [{name}] |U|={u}, orbits={n_orb}: |A|+|B| = {len(A_sets)}+{len(B_sets)} = {tot} | verified={ok} | status={res.status} [{dt:.2f}s]", flush=True)
         if ok and tot < 40:
-            print(f"  !!! WORLD RECORD BREAKTHROUGH ERDŐS #629: n(4) <= {tot} < 40 !!!", flush=True)
-            with open(f"C:/Users/Kerem/Desktop/ERDOS/erdos629_BREAKTHROUGH_u{u}_n{tot}.json", "w") as f:
+            from pathlib import Path
+            print(f"  Improved upper bound for Erdős #629: n(4) <= {tot} < 40", flush=True)
+            with open(Path(__file__).resolve().parent / f"erdos629_u{u}_n{tot}.json", "w") as f:
                 json.dump({"k": 4, "u": u, "a": len(A_sets), "b": len(B_sets), "n": tot, "A": A_sets, "B": B_sets}, f, indent=2)
         return tot
     else:

@@ -1,19 +1,19 @@
 """
-ZERO-IMPORT INDEPENDENT REFEREE AUDITOR FOR ERDOS #1186 WORLD RECORD
-(Imports ONLY Python stdlib + numpy to load .npz arrays; ZERO cvxpy, ZERO project imports!)
+STANDALONE EXACT INTEGER AUDITOR FOR ERDOS #1186 (m = 512, m = 1024)
+(Imports only Python stdlib + numpy to load .npz arrays; no SDP solver required.)
 
-Verifies 4 independent tests from first principles:
+Verifies 4 independent checks from first principles:
   Test 1 (Formula Calibration): Verifies that the continuous quadratic functional
          I(f) = 1/16 + 1/16*(int f)^2 + 1/4 * int_0^1 int_{u/2}^{(1+u)/2} f(u)f(v) dv du
          matches exact discrete monochromatic 3-AP counts A(n;3)/n^2 on n=400.
   Test 2 (Exact Integer Kernel & Cut Error): Independently reconstructs W4, Qe_int, Qo_int
          and verifies the exact cut-cell error bound 3/(16*m) = (1/(32*m^2))*sum W4*(4-W4).
-  Test 3 (Zero-Float Arbitrary-Precision Integer PSD Proof): Verifies via exact Python
+  Test 3 (Arbitrary-Precision Integer PSD Proof): Verifies via exact Python
          big-int arithmetic that S^2 * M_int - L_int @ L_int.T is strictly diagonally
-         dominant (Gershgorin Circle Theorem) for BOTH Qe+diag(d) and Qo+diag(d),
+         dominant (Gershgorin Circle Theorem) for both Qe+diag(d) and Qo+diag(d),
          and checks d >= 0.
   Test 4 (Exact Rational Inequality): Verifies in fractions.Fraction that the certified
-         lower bound STRICTLY EXCEEDS Parrilo-Robertson-Saracino (2008) 1675/32768.
+         lower bound exceeds Parrilo-Robertson-Saracino (2008) 1675/32768.
 """
 
 import json
@@ -59,7 +59,7 @@ def audit_certificate(m):
     from pathlib import Path
     t0 = time.time()
     script_dir = Path(__file__).resolve().parent
-    meta_path = script_dir / f"erdos1186_m{m}_worldrecord_cert.json"
+    meta_path = script_dir / f"erdos1186_m{m}_cert.json"
     npz_path = script_dir / f"erdos1186_m{m}_exact_cert.npz"
     with open(meta_path) as f:
         meta = json.load(f)

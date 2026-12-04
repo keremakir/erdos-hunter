@@ -4,8 +4,8 @@
   "num_triangle_free_graphs": 410,
   "certified_bound_exact": "263/10000",
   "certified_bound_float": 0.0263,
-  "previous_world_record_razborov_2022": "27/1024 (0.0263671875)",
-  "beats_razborov_2022": true,
+  "previous_bound_razborov_2022": "27/1024 (0.0263671875)",
+  "improves_razborov_2022": true,
   "psd_blocks_certified_strictly_pd": 43,
   "psd_block_sizes": [
     7,

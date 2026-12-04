@@ -1,6 +1,6 @@
 """
 Erdos #1186: SDP Lower Bound on delta_3 (asymptotic minimum monochromatic 3-AP density)
-Goal: Beat Parrilo-Robertson-Saracino (2008) world record 1675/32768 = 0.051116943359375.
+Goal: Improve upon Parrilo-Robertson-Saracino (2008) bound 1675/32768 = 0.051116943359375.
 
 Key exact formulation:
   For any measurable f: [0,1] -> [-1, 1],

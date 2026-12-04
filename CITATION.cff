@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these formalizations, certificates, or bounds, please cite this repository."
+title: "Erdős-Hunter: Machine-Verified Bounds, Lean 4 Formalizations & Exact Rational Certificates"
+type: software
+authors:
+  - family-names: "Şakir"
+    given-names: "Kerem"
+    orcid: "https://orcid.org/0009-0005-5700-1770"
+    email: "keremakir1@gmail.com"
+repository-code: "https://github.com/keremakir/erdos-hunter"
+doi: "10.5281/zenodo.24845733"
+license: "CC0-1.0"

@@ -9,7 +9,7 @@ This script attacks BOTH sides:
        with k = 12, 14, 16, 18, 20, 24, 30 blocks, optimized with Powell/Nelder-Mead
        + multi-start basin hopping.
      - Discrete binary SA on n = 400, 1000 with O(n) exact delta updates.
-  2. Lower bound (World-record SDP hunt beating 1675/32768):
+  2. Lower bound (SDP relaxation improving upon 1675/32768):
      - Exact block-averaged SDP relaxation with Y >= 0 / cut-polytope triangle
        inequalities (and exact continuous kernel integration over I_i x I_j).
 """

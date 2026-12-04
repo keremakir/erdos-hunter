@@ -1,6 +1,6 @@
 r"""
 Erdős #23 (Bipartization / Max-Cut of Triangle-Free Graphs — Target: 1/25 = 0.040000)
-100% UNCONDITIONAL Flag Algebra SDP + Exact Rational LDL^T Certificate at N=7 (107 graphs)!
+Unconditional Flag Algebra SDP + Exact Rational LDL^T Certificate at N=7 (107 graphs)
 
 Conjecture (Erdős 1975):
   Every triangle-free graph G on n vertices can be made bipartite by deleting at most (1/25) n^2 = 0.04 n^2 edges.
@@ -11,7 +11,7 @@ Known Literature Benchmarks:
   - Erdős-Faudree-Pach-Spencer (1988): 1/18 ≈ 0.055556.
   - Balogh-Clemen-Lidický (2021, arXiv:2103.14179): ~1/23.5 ≈ 0.04255 (Flag Algebras).
 
-100% Unconditional Cut Rules (ZERO extra assumptions, ZERO division, ZERO probability constraints!):
+Unconditional Cut Rules (no extra structural assumptions):
   Assume for contradiction every bipartition (A, B) of G has e(A) + e(B) > c * n^2.
   Then ALL of the following hold SIMULTANEOUSLY on G:
     (1) Random cut: (1/2) e(G) = (1/4) d(K_2) >= c  <=>  d(K_2) >= 4*c.
@@ -150,7 +150,7 @@ def main():
     E1, C1, E2, C2 = compute_cut_localizers_N7(graphs_N)
     print(f"Computed {E1.shape[0]} 1-nbr cut localizers + {E2.shape[0]} 2-nbr cut localizers in {time.perf_counter()-t0:.2f}s.\n", flush=True)
 
-    # Bisect for best 100% UNCONDITIONAL upper bound c*!
+    # Bisect for best unconditional upper bound c*
     def bisect_cut(name, use_1nbr=True, use_2nbr=True):
         x = cp.Variable(num_g, nonneg=True)
         slack = cp.Variable()
@@ -182,7 +182,7 @@ def main():
         c_p.value = lo
         prob.solve(solver=cp.CLARABEL, tol_gap_abs=1e-7, tol_gap_rel=1e-7, tol_feas=1e-7)
         ed_lo = float(ed_vec @ x.value) if x.value is not None else None
-        print(f"[{name:24s}] 100% UNCONDITIONAL c* = {hi:.6f} (1/{1/hi:.2f}) | slack@hi={val_hi:+.2e} | status={st_hi} | ed@lo={ed_lo:.4f}", flush=True)
+        print(f"[{name:24s}] Unconditional c* = {hi:.6f} (1/{1/hi:.2f}) | slack@hi={val_hi:+.2e} | status={st_hi} | ed@lo={ed_lo:.4f}", flush=True)
         return hi
 
     c_1 = bisect_cut("1-nbr_cut_only", True, False)

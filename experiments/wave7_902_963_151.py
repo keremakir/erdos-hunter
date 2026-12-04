@@ -1,6 +1,6 @@
 """
-Wave 7 Multi-Target Attack:
-1) Erdős #902 (Schütte Tournament S_4): World record upper bound is f(4) <= 67 (Paley-67).
+Bounded Combinatorial Search Script (#902, #963, #151):
+1) Erdős #902 (Schütte Tournament S_4): Known upper bound is f(4) <= 67 (Paley-67).
    Fast NumPy uint64/uint128 circulant tournament SA search for m = 65, 63, 61, 59.
 2) Erdős #963 (Dissociated subsets): SA search for m = 16 positive integers with NO dissociated 5-subset.
 3) Erdős #151 (Clique transversal): SA search at Ramsey threshold n = 9 (H(9)=4, target tau > 5) and n = 14 (H(14)=5, target tau > 9).
@@ -90,7 +90,7 @@ def run_erdos_902():
                         best_u = cur_u
                         best_steps = list(choices)
                         if cur_u == 0:
-                            print(f"  !!! BREAKTHROUGH ERDŐS #902: S_4 TOURNAMENT ON m={m} FOUND !!!")
+                            print(f"  Found S_4 tournament for Erdős #902 on m={m}")
                             print(f"  out_steps = {sorted(best_steps)}")
                             return
                 else:

@@ -1,4 +1,4 @@
-name: Formal & Zero-Float Verification CI
+name: Formal & Exact Verification CI
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   lean4-kernel-verify:
-    name: Lean 4.36.0 + Mathlib Zero-Sorry Kernel Audit
+    name: Lean 4.36.0 + Mathlib Kernel Audit
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -32,7 +32,7 @@ jobs:
       - name: Build all Lean 4 + Mathlib proof libraries via Lake
         run: lake build
 
-      - name: Verify zero sorryAx and zero native_decide in kernel axioms
+      - name: Verify standard axioms only in compiled modules
         run: |
           for f in lean_proofs/Erdos835Proofs.lean lean_proofs/Erdos552Proofs.lean lean_proofs/Erdos848Proofs.lean lean_proofs/MathlibBridges.lean; do
             echo "=== Auditing $f ==="
@@ -44,8 +44,8 @@ jobs:
             fi
           done
 
-  python-zero-float-audit:
-    name: Zero-Import Exact Rational & Integer Audits
+  python-exact-audit:
+    name: Standalone Exact Rational & Integer Audits
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -59,11 +59,11 @@ jobs:
       - name: Install minimal audit dependency (numpy)
         run: python -m pip install --upgrade pip && pip install "numpy>=2.0.0"
 
-      - name: Run zero-import independent audit (#552, #835, #128, #23)
+      - name: Run standalone audit (#552, #835, #128 N=7, #23)
         run: python scripts/independent_audit.py
 
-      - name: Run zero-float Erdős #128 N=8 world-record audit (c <= 263/10000 < 27/1024)
-        run: python problems/erdos_128/audit_128_N8_worldrecord.py
+      - name: Run exact rational Erdős #128 N=8 audit (c <= 263/10000)
+        run: python problems/erdos_128/audit_128_N8.py
 
-      - name: Run zero-float Erdős #1186 world-record Cholesky/Gershgorin audit (m=512, m=1024)
-        run: python problems/erdos_1186/audit_1186_worldrecord.py
+      - name: Run exact integer Erdős #1186 Cholesky-Gershgorin audit (m=512, m=1024)
+        run: python problems/erdos_1186/audit_1186.py

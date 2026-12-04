@@ -165,8 +165,9 @@ def search_n(n, H_n, restarts=12, steps=1500, k4_free=False):
                     best_tau = cur_tau
                     best_adj = list(adj)
                     if best_tau >= target:
-                        print(f"  !!! COUNTEREXAMPLE TO ERDŐS #151 FOUND at n={n} (k4_free={k4_free}): tau={best_tau} > {n-H_n} !!!", flush=True)
-                        with open(f"C:/Users/Kerem/Desktop/ERDOS/erdos151_counterexample_n{n}.json", "w") as f:
+                        from pathlib import Path
+                        print(f"  Counterexample candidate for Erdős #151 at n={n} (k4_free={k4_free}): tau={best_tau} > {n-H_n}", flush=True)
+                        with open(Path(__file__).resolve().parent / f"erdos151_counterexample_n{n}.json", "w") as f:
                             json.dump({"n": n, "H_n": H_n, "tau": best_tau, "adj": best_adj}, f)
                         return best_tau, best_adj
             else:

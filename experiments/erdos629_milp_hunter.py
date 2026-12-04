@@ -1,16 +1,16 @@
 """
-Erdős #629 World-Record Hunter (Exact HiGHS MILP Set-Cover Reduction):
+Erdős #629 Exact HiGHS MILP Set-Cover Search:
 A complete bipartite graph K_{a,b} is NOT k-choosable iff there exist families A (size a) and B (size b)
 of k-subsets of a color universe U such that NO subset S <= U simultaneously:
   - intersects every e in A  (i.e. S is NOT disjoint from e), AND
   - avoids containing every f in B  (i.e. f is NOT a subset of S).
-Equivalently, every S in 2^U is "killed" by at least one e in A (e cap S = empty) OR f in B (f <= S).
-Minimizing |A| + |B| over a fixed universe U of size u is an EXACT 0-1 Set Cover MILP!
+Equivalently, every S in 2^U is covered by at least one e in A (e cap S = empty) OR f in B (f <= S).
+Minimizing |A| + |B| over a fixed universe U of size u is an exact 0-1 Set Cover MILP.
 
-Known exact values / world records:
+Known bounds:
   n(2) = 6   (ERT80)
   n(3) = 14  (HMT96)
-  n(4) <= 40 (HMT96: 4*n(2) + 16 = 40; also check if smaller is known!)
+  n(4) <= 40 (HMT96: 4*n(2) + 16 = 40)
 """
 import numpy as np
 from itertools import combinations
@@ -98,8 +98,9 @@ def main():
         if ok and tot is not None and tot < best:
             best = tot
             if tot < 40:
-                print(f"  !!! BREAKTHROUGH ERDŐS #629: n(4) <= {tot} < 40 ON |U|={u} !!!", flush=True)
-                with open(f"C:/Users/Kerem/Desktop/ERDOS/erdos629_k4_u{u}_n{tot}.json", "w") as f:
+                from pathlib import Path
+                print(f"  Improved upper bound for Erdős #629: n(4) <= {tot} < 40 on |U|={u}", flush=True)
+                with open(Path(__file__).resolve().parent / f"erdos629_k4_u{u}_n{tot}.json", "w") as f:
                     json.dump({"k": 4, "u": u, "a": len(A_s), "b": len(B_s), "n": tot, "A": A_s, "B": B_s}, f, indent=2)
 
 

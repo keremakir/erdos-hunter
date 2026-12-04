@@ -2,7 +2,7 @@ r"""
 Exact Rational (Zero-Floating-Point) Dual Certificate Extractor & Verifier
 for Erdős #128 (Sparse Half Conjecture) at N=7 (107 triangle-free graphs).
 
-Given our 100% unconditional N=7 Flag Algebra SDP:
+Given the unconditional N=7 Flag Algebra SDP:
   Primal (counterexample search at fixed rational c = p/q):
     Find x in R^{107}, x >= 0, sum(x) = 1 such that:
       - ed_vec @ x >= 8*c

@@ -1,14 +1,14 @@
 r"""
 Erdős #128 ($250 Prize — Sparse Half Conjecture)
-100% UNCONDITIONAL Flag Algebra SDP at N=7 (107 triangle-free graphs)!
+Unconditional Flag Algebra SDP at N=7 (107 triangle-free graphs)
 
-BREAKTHROUGH UNCONDITIONAL RULE (Weighted Padding psi_v(w) = d(v) - d_{N(v)}(w)):
+KEY UNCONDITIONAL RULE (Weighted Padding psi_v(w) = d(v) - d_{N(v)}(w)):
 For ANY triangle-free graph G with Delta(G) <= 1/2 and ANY vertex v:
   Let N(v) be its neighborhood (an independent set of size d(v) <= 1/2).
   For every w in V \ N(v), define the nonnegative weight:
       psi_v(w) = d(v) - d_{N(v)}(w) = |N(v) \ N(w)| / n  >= 0.
   Let W(v) = (1/n) * sum_{w not in N(v)} psi_v(w) = (1 - d(v)) * d(v) - e(N(v), V \ N(v)).
-  LEMMA (100% Unconditional under Delta(G) <= 1/2):
+  LEMMA (Unconditional under Delta(G) <= 1/2):
       Since N(v) is independent and every x in N(v) has d(x) <= 1/2,
       e(N(v), V \ N(v)) = (1/n) sum_{x in N(v)} d(x) <= (1/2) d(v).
       Therefore W(v) >= (1 - d(v)) d(v) - (1/2) d(v) = d(v) * (1/2 - d(v)).
@@ -26,7 +26,7 @@ For ANY triangle-free graph G with Delta(G) <= 1/2 and ANY vertex v:
 
   Properties of Q_c^{psi}(v):
     - Kills K_{a,b} U K_c (bipartite + isolated vertices) with EXACT value 0.000000!
-    - On C5[t]: gives 9/400 = 0.022500 (shatters 1/36 = 0.02778 and Razborov 27/1024 = 0.026367!).
+    - On C5[t]: gives 9/400 = 0.022500 (below 1/36 = 0.02778 and Razborov 27/1024 = 0.026367).
     - On Petersen[t]: gives 2/75 = 0.026667.
     - On Clebsch[t]: gives 0.028711.
   AND we ALSO combine it simultaneously with:
@@ -413,7 +413,7 @@ def run_N7():
     N = 7
     _, graphs_N = by_n[N]
     num_g = len(graphs_N)
-    print(f"=== 100% UNCONDITIONAL ERDŐS #128 FLAG ALGEBRA SDP (N={N}, {num_g} graphs) ===", flush=True)
+    print(f"=== UNCONDITIONAL ERDŐS #128 FLAG ALGEBRA SDP (N={N}, {num_g} graphs) ===", flush=True)
 
     if cache_path.exists():
         data = np.load(cache_path, allow_pickle=True)
@@ -520,7 +520,7 @@ def run_N7():
         prob.solve(solver=cp.CLARABEL, tol_gap_abs=1e-7, tol_gap_rel=1e-7, tol_feas=1e-7)
         x_lo = x.value.copy() if x.value is not None else None
         ed_lo = float(ed_vec @ x_lo) if x_lo is not None else None
-        print(f"[{name:24s}] 100% UNCONDITIONAL c* = {hi:.6f} (slack@hi={val_hi:+.2e}, status={st_hi}, ed@lo={ed_lo:.4f})", flush=True)
+        print(f"[{name:24s}] Unconditional c* = {hi:.6f} (slack@hi={val_hi:+.2e}, status={st_hi}, ed@lo={ed_lo:.4f})", flush=True)
         return {
             "unconditional_c_star": round(hi, 6),
             "slack_at_hi": float(val_hi) if val_hi is not None else None,

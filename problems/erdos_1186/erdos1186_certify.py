@@ -1,6 +1,6 @@
 """
-Erdos #1186 — ZERO-FLOAT EXACT INTEGER-CERTIFIED WORLD RECORD LOWER BOUND
-Beats Parrilo-Robertson-Saracino (2008): 1675/32768 = 0.051116943359375!
+Erdos #1186 — Exact Integer Cholesky-Gershgorin Lower Bound Certification
+Improves upon Parrilo-Robertson-Saracino (2008): 1675/32768 = 0.051116943359375.
 
 Exact Proof Architecture (Zero Floating-Point Trust):
   1. For any measurable f: [0,1] -> [-1,1],
@@ -187,9 +187,9 @@ def certify_at_m(m, d_coarse, eps_total=1e-5, K=10**4, S=10**6):
         "improvement_float": float(exact_lb - PRS_LOWER),
         "zero_float_gershgorin_verified": True,
     }
-    with open(f"erdos1186_m{m}_worldrecord_cert.json", "w") as f:
+    with open(f"erdos1186_m{m}_cert.json", "w") as f:
         json.dump(meta, f, indent=2)
-    print(f"  >>> SAVED ZERO-FLOAT EXACT CERTIFICATE: erdos1186_m{m}_worldrecord_cert.json + .npz <<<\n")
+    print(f"  Saved exact integer certificate: erdos1186_m{m}_cert.json + .npz\n")
     return exact_lb
 
 

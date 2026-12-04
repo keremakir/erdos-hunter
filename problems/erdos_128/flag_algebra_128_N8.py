@@ -1,8 +1,8 @@
 r"""
 Erdős #128 ($250 Prize — Sparse Half Conjecture)
-100% UNCONDITIONAL Flag Algebra SDP at N = 8 (410 triangle-free graphs)!
+Unconditional Flag Algebra SDP at N = 8 (410 triangle-free graphs)
 
-Goal: SHATTER Alexander Razborov's (2022) published world record 27/1024 = 0.0263671875
+Goal: Improve upon Alexander Razborov's (2022) published bound 27/1024 = 0.0263671875
       and push toward Erdős's conjectured 1/50 = 0.020000!
 
 Architecture (fast canonical subset indexing — builds full N=8 cache in ~15-30s):
@@ -14,7 +14,7 @@ Architecture (fast canonical subset indexing — builds full N=8 cache in ~15-30
       * t=6 (38 types, m=7): ~5-20 blocks
   - Exact Delta(G) <= 1/2 localizers on 7-vertex 1-rooted flags (every 1-rooted 7-v flag F(v)
     multiplied by (1/2 - d(v)) >= 0 -> 8 vertices exact!).
-  - ALL 2-rooted 4-vertex localized 100% UNCONDITIONAL rules:
+  - ALL 2-rooted 4-vertex localized unconditional rules:
       1. R1(u, v) = S_{v, \bar{u}} (Razborov-type exclusion padding — 6v -> localized by ALL
          2-rooted 4-vertex triangle-free flags F(u, v, w1, w2) to 8v!)
       2. T1(u, v, s) & T2(u, v, s) (Universal AM-GM Shrink/Pad on U = N(u) U N(v) — 6v ->
@@ -340,7 +340,7 @@ def compute_delta_localizers_N8(by_n):
 
 def compute_all_rules_N8(graphs_N):
     """
-    Fast exact N=8 computation of ALL localized 100% UNCONDITIONAL sparse-half rules:
+    Fast exact N=8 computation of localized unconditional sparse-half rules:
       1. 2-root rules localized by ALL 2-rooted 4-vertex triangle-free flags F(u, v, w1, w2)
          (unordered {w1, w2} -> exact canonical 2-root 4-vertex flag type!):
          - R1(u, v): S_{v, \bar{u}}
@@ -682,7 +682,7 @@ def main():
         else:
             lo = mid
 
-    beat = "🔥🔥🔥 WORLD RECORD SHATTERED (< 27/1024 = 0.026367)!!!" if hi < c_raz else ""
+    beat = " [improves Razborov 27/1024 = 0.026367]" if hi < c_raz else ""
     print(f"\n>>> UNCONDITIONAL N=8 c* = {hi:.6f} {beat}", flush=True)
     out = {
         "N": 8,

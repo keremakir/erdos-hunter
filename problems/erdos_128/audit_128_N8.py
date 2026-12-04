@@ -1,24 +1,24 @@
 r"""
-ZERO-IMPORT INDEPENDENT REFEREE AUDITOR FOR ERDŐS #128 WORLD RECORD (N = 8)
+STANDALONE EXACT RATIONAL AUDITOR FOR ERDŐS #128 (N = 8)
 Certifies: c <= 263/10000 = 0.02630000 < 27/1024 = 0.0263671875 (Razborov 2022)
 
-This script imports ZERO code from the project (only Python stdlib + numpy to read .npz).
-It performs 4 completely independent mathematical checks:
+This script imports no project or solver modules (only Python stdlib + numpy to read .npz).
+It performs 4 independent checks:
   1. BASIS CHECK: Independently enumerates all 410 non-isomorphic 8-vertex triangle-free
      graphs from scratch and verifies 1-to-1 consistency with N8_cache.npz.
-  2. 8! BRUTE-FORCE CHECK: For multiple diverse 8-vertex graphs (including the worst-case
-     slack graph), independently evaluates EVERY SINGLE ONE of the 365 active rules
-     (individually per t24/t34/uv index) by raw enumeration over ALL 8! = 40,320
-     permutations (no symmetry shortcuts!), plus exact checks on L_delta and PSD blocks.
-  3. ZERO-MONTE-CARLO GRAPHON CHECK: Evaluates ALL 43 PSD blocks, ALL 431 Delta<=1/2
-     localizers, and ALL 365 active rules INDIVIDUALLY on exact graphon distributions:
+  2. 8! PERMUTATION CHECK: For multiple diverse 8-vertex graphs (including the worst-case
+     slack graph), independently evaluates all 365 active rules
+     (individually per t24/t34/uv index) by direct enumeration over all 8! = 40,320
+     permutations, plus exact checks on L_delta and PSD blocks.
+  3. DETERMINISTIC GRAPHON CHECK: Evaluates all 43 PSD blocks, all 431 Delta<=1/2
+     localizers, and all 365 active rules individually on exact graphon distributions:
        - C5[t] (exact 5^8 = 390,625, c_true = 0.020000)
        - Unbalanced random bipartite G_p(A,B) (|A|=0.4, |B|=0.6, p=0.65, exact 2^8, c_true = 0)
        - Disconnected K_{2,2} U 2K_1 blowup (exact 6^8, c_true = 0)
        - Direct exact 4-root/3-root evaluation on Petersen[t] and Clebsch[t]
-     Verifies ZERO rule ever underestimates the true sparse half!
-  4. ZERO-FLOAT EXACT RATIONAL PROOF CHECK: Independently verifies erdos128_N8_exact_cert.npz
-     using ONLY exact fractions.Fraction arithmetic (exact LDL^T on all 43 PSD blocks +
+     Verifies that no rule underestimates the sparse-half density.
+  4. EXACT RATIONAL CERTIFICATE CHECK: Independently verifies erdos128_N8_exact_cert.npz
+     using exact fractions.Fraction arithmetic (exact LDL^T on all 43 PSD blocks and
      exact rational slack S_exact[g] < 0 for all 410/410 graphs).
 """
 
@@ -764,7 +764,7 @@ def check_exact_rational_certificate(data, extra, cert):
 def main():
     t_all = time.perf_counter()
     print("=" * 78)
-    print("ZERO-IMPORT INDEPENDENT REFEREE AUDIT: ERDŐS #128 (c <= 263/10000 < 27/1024)")
+    print("STANDALONE EXACT RATIONAL AUDIT: ERDŐS #128 (c <= 263/10000 < 27/1024)")
     print("=" * 78)
 
     from pathlib import Path
@@ -784,8 +784,8 @@ def main():
     check_graphons(graphs_8, data, extra, cert)
 
     print("\n" + "=" * 78)
-    print(f"ALL 4 INDEPENDENT REFEREE CHECKS PASSED 100% in {time.perf_counter()-t_all:.1f}s!")
-    print("MATHEMATICALLY CERTIFIED: Every triangle-free graph has a sparse half <= 263/10000 < 27/1024.")
+    print(f"ALL 4 AUDIT CHECKS PASSED in {time.perf_counter()-t_all:.1f}s.")
+    print("CERTIFIED: Every triangle-free graph has a sparse half <= 263/10000 < 27/1024.")
     print("=" * 78)
 
 

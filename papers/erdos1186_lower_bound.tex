@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{An Improved Exact Rational Lower Bound on the Asymptotic Density of Monochromatic 3-Term Arithmetic Progressions (Erd\H{o}s Problem \#1186)}
+\author{Kerem \c{S}akir\thanks{ORCID: \url{https://orcid.org/0009-0005-5700-1770}. Email: \texttt{keremakir1@gmail.com}. Repository \& standalone certificates: \url{https://github.com/keremakir/erdos-hunter}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a $2$-coloring $\chi : \{1, \dots, N\} \to \{-1, +1\}$, let $M_3(\chi)$ denote the number of monochromatic $3$-term arithmetic progressions $(a, a+d, a+2d) \subseteq \{1, \dots, N\}$ with $d \ge 1$, and let $\delta_3 := \lim_{N \to \infty} \min_{\chi} M_3(\chi)/N^2$ (Erd\H{o}s Problem \#1186). In 2008, Parrilo, Robertson, and Saracino established the exact rational lower bound $\delta_3 \ge 1675/32768 \approx 0.05111694$ via semidefinite programming. Using higher-resolution centrosymmetric SDP relaxations at $m \in \{256, 512, 1024\}$ paired with exact rational $LDL^\top$ and arbitrary-precision integer Cholesky--Gershgorin certification, we prove
+\[
+  \delta_3 \ge \frac{4356531283}{83886080000} \approx 0.05193390,
+\]
+improving upon the Parrilo--Robertson--Saracino bound by $+0.00081696$. All dual certificates are archived in standalone form and verified using exact arithmetic without an SDP solver.
+\end{abstract}
+
+\section{Introduction}
+For a $2$-coloring $\chi : \{1, \dots, N\} \to \{-1, +1\}$, let $M_3(\chi)$ be the number of monochromatic non-trivial $3$-term arithmetic progressions $(a, a+d, a+2d) \subseteq \{1,\dots,N\}$ ($d \ge 1$). Following the normalization of Parrilo, Robertson, and Saracino~\cite{PRS2008}, define
+\[
+  \delta_3 := \lim_{N \to \infty} \min_{\chi : [N] \to \{\pm 1\}} \frac{M_3(\chi)}{N^2}.
+\]
+(Since $\{1,\dots,N\}$ contains $\frac{1}{4}N^2 + O(N)$ total $3$-term progressions, a uniformly random $2$-coloring achieves $\delta_3 = 1/16 = 0.0625$, and the asymptotic proportion of $3$-term progressions that are monochromatic is $4\delta_3$.)
+
+Parrilo, Robertson, and Saracino~\cite{PRS2008} reduced $\delta_3$ to a continuous quadratic minimization problem over measurable functions $f : [0,1] \to [-1,1]$,
+\begin{equation}\label{eq:If}
+  \delta_3 = \inf_{f : [0,1] \to [-1,1]} I(f), \qquad
+  I(f) := \frac{1}{16} + \frac{1}{16}\!\left(\int_0^1 f(u)\,du\right)^{\!2} + \frac{1}{4}\int_0^1 \int_{u/2}^{(1+u)/2} f(u)f(v)\,dv\,du,
+\end{equation}
+and proved $\delta_3 \ge \frac{1675}{32768} = 0.051116943359375$. On the upper-bound side, Wolf~\cite{Wolf2010} constructed colorings showing $\delta_3 \le 117/2192 \approx 0.05337591$ (following earlier bounds of Franek, Graham, and Rödl).
+
+\begin{theorem}\label{thm:1186}
+The asymptotic minimum monochromatic $3$-AP density $\delta_3$ satisfies
+\[
+  \delta_3 \ge \frac{4356531283}{83886080000} = 0.05193389991521835\ldots
+\]
+\end{theorem}
+
+\section{Discretization, Centrosymmetry, and Exact Integer Certification}
+
+Let $m = 2h$ be an even positive integer, and partition $[0,1]$ into $m$ equal subintervals $I_i = [i/m, (i+1)/m]$ ($0 \le i < m$). For any measurable $f : [0,1] \to [-1,1]$, let $y_i := m \int_{I_i} f(u)\,du \in [-1,1]$ denote the block averages.
+
+\subsection{Exact Integer Kernel and Cut-Cell Discretization Bound}
+For $0 \le i, j < m$, the measure of $\{u \in I_i, v \in I_j : u/2 \le v \le (1+u)/2\}$ divided by $m^{-2}$ is rational with denominator $4$. Specifically, defining the exact integer matrix $W_4 \in \{0, 1, 3, 4\}^{m \times m}$ by
+\[
+  (W_4)_{i,j} := \max\!\bigl(0,\; \min(4(j+1),\, 2m + 2i + 1) - \max(4j,\, 2i + 1)\bigr),
+\]
+a cell $(i,j)$ lies strictly inside the integration parallelogram when $(W_4)_{i,j} = 4$, strictly outside when $(W_4)_{i,j} = 0$, and is intersected by one of the boundary lines $v = u/2$ or $v = (1+u)/2$ when $(W_4)_{i,j} \in \{1, 3\}$. On any cut cell where fractional area $w = (W_4)_{i,j}/4 \in \{1/4, 3/4\}$, replacing $\iint_{I_i \times I_j \cap \Omega} f(u)f(v)\,du\,dv$ by $w\, m^{-2} y_i y_j$ incurs worst-case discrepancy bounded by $\frac{1}{2} w(1-w) \cdot 4 m^{-2} = \frac{(W_4)_{i,j}(4 - (W_4)_{i,j})}{8 m^2}$ over $f \in [-1,1]$. Multiplying by the coefficient $\frac{1}{4}$ in~\eqref{eq:If} and summing over all $m^2$ cells yields the exact cut-cell error
+\[
+  \varepsilon_{\mathrm{cut}}(m) = \frac{1}{32 m^2} \sum_{i,j=0}^{m-1} (W_4)_{i,j}\bigl(4 - (W_4)_{i,j}\bigr) = \frac{3}{16 m}.
+\]
+Setting $Q_{\mathrm{int}} := 2\mathbf{1}\mathbf{1}^\top + W_4 + W_4^\top \in \mathbb{Z}^{m \times m}$ and $Q := \frac{1}{32 m^2} Q_{\mathrm{int}}$, we obtain for all $f : [0,1] \to [-1,1]$:
+\begin{equation}\label{eq:disc}
+  I(f) \ge \frac{1}{16} + y^\top Q y - \frac{3}{16 m}, \qquad y \in [-1,1]^m.
+\end{equation}
+
+\subsection{Palindromic Block Diagonalization}
+Because $I(f(1-\cdot)) = I(f)$, the matrix $Q_{\mathrm{int}}$ is centrosymmetric. Writing $Q_{\mathrm{int}}$ in $h \times h$ blocks with upper-left block $A = (Q_{\mathrm{int}})_{0..h-1, 0..h-1}$ and horizontally reversed upper-right block $B_{r,c} = (Q_{\mathrm{int}})_{r, m-1-c}$, define the symmetric integer matrices
+\[
+  Q_e^{\mathrm{int}} := A + B, \qquad Q_o^{\mathrm{int}} := A - B \in \mathbb{Z}^{h \times h}.
+\]
+For any non-negative dual vector $d \in \mathbb{R}_{\ge 0}^h$, let $\tilde{d} = (d_0, \dots, d_{h-1}, d_{h-1}, \dots, d_0) \in \mathbb{R}_{\ge 0}^m$. By orthogonal congruence under $(y_+, y_-) = \frac{1}{\sqrt{2}}(y_{<h} + J y_{\ge h}, y_{<h} - J y_{\ge h})$, $Q + \mathrm{diag}(\tilde{d}) \succeq 0$ holds if and only if $\frac{1}{32m^2} Q_e^{\mathrm{int}} + \mathrm{diag}(d) \succeq 0$ and $\frac{1}{32m^2} Q_o^{\mathrm{int}} + \mathrm{diag}(d) \succeq 0$. Since $y_i^2 \le 1$, this implies $y^\top Q y \ge -\sum_{i=0}^{m-1} \tilde{d}_i y_i^2 \ge -2\sum_{r=0}^{h-1} d_r$, and therefore
+\begin{equation}\label{eq:dual_lb}
+  \delta_3 \ge \frac{1}{16} - 2\sum_{r=0}^{h-1} d_r - \frac{3}{16 m}.
+\end{equation}
+
+\subsection{Exact Rational $LDL^\top$ and Integer Cholesky--Gershgorin Certification}
+We solve the dual relaxation at $m \in \{256, 512, 1024\}$ and certify positive definiteness without floating-point rounding:
+\begin{itemize}
+  \item At $m = 256$ ($h = 128$), we choose integer numerators $d^{\mathrm{num}} \in \mathbb{Z}_{\ge 0}^{128}$ with $d = d^{\mathrm{num}} / (32 m^2 K)$ ($K = 10^4$) and verify both $128 \times 128$ blocks strictly positive definite via exact \texttt{fractions.Fraction} $LDL^\top$ factorization.
+  \item At $m \in \{512, 1024\}$ ($h \in \{256, 512\}$), with $K = 10^4$ and integer Cholesky scale $S = 10^6$, we form the exact integer matrices
+  \[
+    M_e^{\mathrm{int}} := K\,Q_e^{\mathrm{int}} + \mathrm{diag}(d^{\mathrm{num}}), \qquad
+    M_o^{\mathrm{int}} := K\,Q_o^{\mathrm{int}} + \mathrm{diag}(d^{\mathrm{num}}),
+  \]
+  together with lower-triangular integer factors $L_e, L_o \in \mathbb{Z}^{h \times h}$. Using arbitrary-precision Python integers (\texttt{int}), we compute the exact residual matrices $E_e = S^2 M_e^{\mathrm{int}} - L_e L_e^\top$ and $E_o = S^2 M_o^{\mathrm{int}} - L_o L_o^\top$ and verify strict row-wise diagonal dominance
+  \[
+    (E)_{r,r} > \sum_{c \ne r} |(E)_{r,c}| \qquad \text{for every } 0 \le r < h.
+  \]
+  By Gershgorin's circle theorem, $E_e \succ 0$ and $E_o \succ 0$, whence $M_e^{\mathrm{int}} = S^{-2}(L_e L_e^\top + E_e) \succ 0$ and $M_o^{\mathrm{int}} \succ 0$. Substituting $d = d^{\mathrm{num}} / (32 m^2 K)$ into~\eqref{eq:dual_lb} yields Theorem~\ref{thm:1186}.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Certified exact rational lower bounds for Erd\H{o}s Problem \#1186.}
+\label{tab:1186}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Resolution & Exact Rational Lower Bound & Decimal Value & Improvement over~\cite{PRS2008} \\
+\midrule
+Parrilo--Robertson--Saracino (2008)~\cite{PRS2008} & $1675 / 32768$ & $0.051116943359$ & baseline \\
+$m = 256$ (\texttt{Fraction} $LDL^\top$) & $2694651459 / 52428800000$ & $0.051396397762$ & $+0.00027945$ \\
+$m = 512$ (Integer Cholesky--Gershgorin) & $2170659883 / 41943040000$ & $0.051752564502$ & $+0.00063562$ \\
+\textbf{$m = 1024$ (Integer Cholesky--Gershgorin)} & $\mathbf{4356531283 / 83886080000}$ & $\mathbf{0.051933899915}$ & $\mathbf{+0.00081696}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility \& Standalone Audit.}
+The exact integer certificate arrays (\texttt{erdos1186\_m512\_exact\_cert.npz}, \texttt{erdos1186\_m1024\_exact\_cert.npz}) and metadata files (\texttt{erdos1186\_m512\_cert.json}, \texttt{erdos1186\_m1024\_cert.json}) are archived in \texttt{problems/erdos\_1186/} and verified automatically in GitHub Actions CI via \texttt{python problems/erdos\_1186/audit\_1186.py} (using only Python standard library integers/fractions and \texttt{numpy} array loading).
+
+\paragraph{Disclosure.}
+SDP exploration scripts and manuscript drafting were assisted by AI tools; all kernel identities and exact rational and integer Cholesky--Gershgorin certificates are deterministically machine-verified.
+
+\begin{thebibliography}{9}
+\bibitem{PRS2008}
+P.~A.~Parrilo, A.~Robertson, and D.~Saracino, \emph{On the asymptotic minimum number of monochromatic 3-term arithmetic progressions}, J.\ Combin.\ Theory Ser.\ A \textbf{115} (2008), no.~1, 185--192.
+
+\bibitem{Wolf2010}
+J.~Wolf, \emph{The minimum number of monochromatic 3-term progressions}, J.\ Comb.\ \textbf{1} (2010), no.~1, 53--68.
+\end{thebibliography}
+
+\end{document}

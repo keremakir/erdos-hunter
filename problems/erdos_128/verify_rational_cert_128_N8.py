@@ -1,7 +1,7 @@
 r"""
-ZERO-FLOAT EXACT RATIONAL DUAL CERTIFICATE FOR ERDŐS #128 ($250 PRIZE)
-Proves an UNCONDITIONAL upper bound STRICTLY BELOW Alexander Razborov's (2022)
-world record 27/1024 = 0.0263671875 using ONLY exact fractions.Fraction arithmetic!
+EXACT RATIONAL DUAL CERTIFICATE GENERATOR FOR ERDŐS #128 (N = 8)
+Certifies an unconditional upper bound below Razborov's (2022)
+bound 27/1024 = 0.0263671875 using exact fractions.Fraction arithmetic.
 
 How the certificate works (100% self-verifying, ZERO floating-point trust):
   For a target rational bound c = p/q < 27/1024 (e.g., 263/10000 = 0.026300):
@@ -10,7 +10,7 @@ How the certificate works (100% self-verifying, ZERO floating-point trust):
   with <= c*n^2 edges. Then:
     1. For every PSD block k in 0..42 (r_k <= 65): M_k(x) = sum_g x_g B_k[:, g] >= 0 (PSD).
     2. For every Delta<=1/2 localizer j in 0..430: (L_delta @ x)_j >= 0.
-    3. For every 100% unconditional sparse-half rule i (R1, R2, psi_v, T1/T2, X1/X2, U3_T1/U3_T2, ed>=8c):
+    3. For every unconditional sparse-half rule i (R1, R2, psi_v, T1/T2, X1/X2, U3_T1/U3_T2, ed>=8c):
          (M_i @ x) >= 0.
   Therefore, for ANY exact rational:
     - Strictly positive definite matrices Q_k (k=0..42), verified via EXACT rational LDL^T
@@ -305,15 +305,15 @@ def certify_target(c_num, c_den, max_r=65, round_denom=10**7):
     print(f"    min_g S_exact[g]           : {float(min_S):+.8e}", flush=True)
 
     if n_neg == num_g and max_S < 0:
-        print(f"\n🏆🏆🏆 100% ZERO-FLOAT EXACT RATIONAL PROOF VERIFIED: c <= {c_frac} = {float(c_frac):.6f} < 27/1024 = {27/1024:.6f}!! 🏆🏆🏆", flush=True)
+        print(f"\nExact rational certificate verified: c <= {c_frac} = {float(c_frac):.6f} < 27/1024 = {27/1024:.6f}", flush=True)
         summary = {
             "problem": "Erdos #128 ($250 Sparse Half Conjecture)",
             "N": 8,
             "num_triangle_free_graphs": num_g,
             "certified_bound_exact": f"{c_frac.numerator}/{c_frac.denominator}",
             "certified_bound_float": float(c_frac),
-            "previous_world_record_razborov_2022": "27/1024 (0.0263671875)",
-            "beats_razborov_2022": bool(c_frac < Fraction(27, 1024)),
+            "previous_bound_razborov_2022": "27/1024 (0.0263671875)",
+            "improves_razborov_2022": bool(c_frac < Fraction(27, 1024)),
             "psd_blocks_certified_strictly_pd": pd_ok,
             "psd_block_sizes": [r for _, _, r, _ in Q_fracs],
             "rounding_denominator": D,
@@ -327,7 +327,7 @@ def certify_target(c_num, c_den, max_r=65, round_denom=10**7):
                 for i, l_val in sorted(active_lam, key=lambda t: -t[1])[:10]
             ],
         }
-        out_path = Path("erdos128_N8_worldrecord_cert.json")
+        out_path = Path("erdos128_N8_cert.json")
         out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(f"  Saved exact rational verification summary to {out_path}", flush=True)
 

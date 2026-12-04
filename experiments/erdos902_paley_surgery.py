@@ -1,5 +1,5 @@
 """
-Erdős #902 World-Record Hunter (50x Vectorized Exact-Delta Surgery):
+Erdős #902 Tournament Local Search (Vectorized Exact-Delta Surgery):
 Starts from Paley(67) minus 1 vertex (m = 66) and uses exact O(C(32,3)) NumPy bitmask delta
 to flip edges u -> v to v -> u, minimizing undominated 4-sets toward 0 (which proves f(4) <= 66).
 """
@@ -155,8 +155,9 @@ def main():
     T = 2.0
     for step in range(1, 3001):
         if cur_total == 0:
-            print("!!! WORLD RECORD BREAKTHROUGH: ERDŐS #902 f(4) <= 66 FOUND !!!", flush=True)
-            np.save("C:/Users/Kerem/Desktop/ERDOS/erdos902_m66_witness.npy", A)
+            from pathlib import Path
+            print("Found S_4 tournament witness for Erdős #902 on m=66 (f(4) <= 66).", flush=True)
+            np.save(Path(__file__).resolve().parent / "erdos902_m66_witness.npy", A)
             break
 
         # Pick an undominated 4-set and find vertices x dominating 3 of its 4 vertices (so flipping target -> x to x -> target fixes S!)
@@ -205,14 +206,16 @@ def main():
                 undom = find_undominated_4sets(in_lo, in_hi)
                 cur_total = len(undom)
                 if cur_total == 0:
-                    print("!!! WORLD RECORD BREAKTHROUGH: ERDŐS #902 f(4) <= 66 FOUND !!!", flush=True)
-                    np.save("C:/Users/Kerem/Desktop/ERDOS/erdos902_m66_witness.npy", A)
+                    from pathlib import Path
+                    print("Found S_4 tournament witness for Erdős #902 on m=66 (f(4) <= 66).", flush=True)
+                    np.save(Path(__file__).resolve().parent / "erdos902_m66_witness.npy", A)
                     break
         T = max(0.25, T * 0.999)
 
     print(f"Finished 3000 steps in {time.time()-t0:.2f}s. Best undominated 4-sets on m=66: {best_total}", flush=True)
     if best_total <= 50:
-        np.save("C:/Users/Kerem/Desktop/ERDOS/erdos902_m66_best.npy", best_A)
+        from pathlib import Path
+        np.save(Path(__file__).resolve().parent / "erdos902_m66_best.npy", best_A)
 
 
 if __name__ == "__main__":
