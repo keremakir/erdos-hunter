@@ -1,6 +1,11 @@
 name = "erdos_hunter"
 version = "0.1.0"
-defaultTargets = ["Erdos552Proofs", "Erdos835Proofs", "Erdos848Proofs"]
+defaultTargets = ["Erdos552Proofs", "Erdos835Proofs", "Erdos848Proofs", "MathlibBridges"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Erdos552Proofs"
@@ -12,4 +17,8 @@ srcDir = "lean_proofs"
 
 [[lean_lib]]
 name = "Erdos848Proofs"
+srcDir = "lean_proofs"
+
+[[lean_lib]]
+name = "MathlibBridges"
 srcDir = "lean_proofs"

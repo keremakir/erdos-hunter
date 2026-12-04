@@ -9,26 +9,33 @@ on:
 
 jobs:
   lean4-kernel-verify:
-    name: Lean 4.36.0 Zero-Sorry Kernel Audit
+    name: Lean 4.36.0 + Mathlib Zero-Sorry Kernel Audit
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Static proof integrity check (no sorry, admit, axiom, native_decide, monolith Mathlib)
+        run: python3 scripts/check_lean_integrity.py
 
       - name: Install elan and pinned Lean 4 toolchain
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          lean --version
 
-      - name: Build all Lean 4 proof libraries via Lake
+      - name: Fetch Mathlib precompiled cache
+        run: lake exe cache get
+
+      - name: Build all Lean 4 + Mathlib proof libraries via Lake
         run: lake build
 
-      - name: Verify zero sorryAx and zero native_decide in axioms
+      - name: Verify zero sorryAx and zero native_decide in kernel axioms
         run: |
-          for f in lean_proofs/Erdos835Proofs.lean lean_proofs/Erdos552Proofs.lean lean_proofs/Erdos848Proofs.lean; do
+          for f in lean_proofs/Erdos835Proofs.lean lean_proofs/Erdos552Proofs.lean lean_proofs/Erdos848Proofs.lean lean_proofs/MathlibBridges.lean; do
             echo "=== Auditing $f ==="
-            OUT=$(lean "$f" 2>&1)
+            OUT=$(lake env lean "$f" 2>&1)
             echo "$OUT"
             if echo "$OUT" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler"; then
               echo "FAIL: Forbidden axiom detected in $f"
@@ -52,10 +59,10 @@ jobs:
         run: python -m pip install --upgrade pip && pip install "numpy>=2.0.0"
 
       - name: Run zero-import independent audit (#552, #835, #128, #23)
-        run: python independent_audit.py
+        run: python scripts/independent_audit.py
 
       - name: Run zero-float Erdős #128 N=8 world-record audit (c <= 263/10000 < 27/1024)
-        run: python audit_128_N8_worldrecord.py
+        run: python problems/erdos_128/audit_128_N8_worldrecord.py
 
       - name: Run zero-float Erdős #1186 world-record Cholesky/Gershgorin audit (m=512, m=1024)
-        run: python audit_1186_worldrecord.py
+        run: python problems/erdos_1186/audit_1186_worldrecord.py
