@@ -23,5 +23,7 @@ _archive/
 .gravitycourt/
 .court/
 automation/
+docs/zenodo_erdos128/
+docs/zenodo_erdos1186/
 docs/arxiv_erdos128/
 docs/arxiv_erdos1186/

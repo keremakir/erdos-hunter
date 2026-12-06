@@ -8,17 +8,17 @@ Repository: `https://github.com/keremakir/erdos-hunter`
 | :--- | :--- | :--- | :--- |
 | `google-deepmind/formal-conjectures` | **Erdős #835** ($k=10, 12$; $3 \le k \le 15$) | **Approved** (`bocowgill`, PR #8338, CLA signed; awaiting maintainer merge) | https://github.com/google-deepmind/formal-conjectures/pull/8338 |
 | `google-deepmind/formal-conjectures` | **Erdős #848** ($N \le 307$ universal Lean 4) | **Approved** (`bocowgill`, PR #9125, CLA signed; awaiting maintainer merge) | https://github.com/google-deepmind/formal-conjectures/pull/9125 |
-| Zenodo / arXiv (`math.CO`) | **Erdős #128** ($c \le 263/10000$) | Preprint v2 published (DOI `10.5281/zenodo.24845733`, concept `10.5281/zenodo.24789623`); canonical arXiv zip ready (`docs/arxiv_erdos128_submission.zip`) | [`papers/erdos128_upper_bound.tex`](../papers/erdos128_upper_bound.tex) |
-| Zenodo / arXiv (`math.CO`) | **Erdős #1186** ($\delta_3 \ge 4356531283/83886080000$) | Manuscript & canonical arXiv zip ready (`docs/arxiv_erdos1186_submission.zip`); Zenodo upload pending | [`papers/erdos1186_lower_bound.tex`](../papers/erdos1186_lower_bound.tex) |
+| Zenodo (Preprint + DOI) | **Erdős #128** ($c \le 263/10000$) | Preprint v2 published (DOI `10.5281/zenodo.24845733`, concept `10.5281/zenodo.24789623`); canonical verification bundle ready (`docs/zenodo_erdos128_bundle.zip`) | [`papers/erdos128_upper_bound.tex`](../papers/erdos128_upper_bound.tex) |
+| Zenodo (Preprint + DOI) | **Erdős #1186** ($\delta_3 \ge 4356531283/83886080000$) | Manuscript & verification bundle ready (`docs/zenodo_erdos1186_bundle.zip`); Zenodo upload pending | [`papers/erdos1186_lower_bound.tex`](../papers/erdos1186_lower_bound.tex) |
 | `erdosproblems.com` | **#128, #1186, #23, #835, #552, #848** | Ready-to-post comment drafts prepared below & in [`erdos128_submission_post.md`](erdos128_submission_post.md) | `https://www.erdosproblems.com/` |
 
 ---
 
-## 1. arXiv Packaging Notes (#128 & #1186)
-Author: **Kerem Şakir** (ORCID `0009-0005-5700-1770`, `keremakir1@gmail.com`).
-1. For **Erdős #128**, upload `docs/arxiv_erdos128_submission.zip` (containing `main.tex` from `papers/erdos128_upper_bound.tex` and `anc/` with `audit_128_N8.py`, `erdos128_N8_cert.json`, `erdos128_N8_exact_cert.npz`, `N8_cache.npz`, `N8_extra_rules.npz`, `README_VERIFY.txt`) to arXiv (`math.CO`).
-2. For **Erdős #1186**, upload `docs/arxiv_erdos1186_submission.zip` (containing `main.tex` from `papers/erdos1186_lower_bound.tex` and `anc/` with `audit_1186.py`, `erdos1186_m512_cert.json`, `erdos1186_m512_exact_cert.npz`, `erdos1186_m1024_cert.json`, `erdos1186_m1024_exact_cert.npz`, `README_VERIFY.txt`) to arXiv (`math.CO`) and Zenodo.
-3. Verify the compiled PDF previews and post the summaries on `erdosproblems.com`.
+## 1. Zenodo Packaging Notes (#128 & #1186)
+Primary preprint archival venue: **Zenodo** (immediate citable DOI, CC0-1.0). Author: **Kerem Şakir** (ORCID `0009-0005-5700-1770`, `keremakir1@gmail.com`).
+1. **Erdős #128:** Already published at DOI [`10.5281/zenodo.24845733`](https://doi.org/10.5281/zenodo.24845733). An updated canonical bundle (`docs/zenodo_erdos128_bundle.zip`, using `audit_128_N8.py` and `erdos128_N8_cert.json`) is ready if a v3 sync is desired.
+2. **Erdős #1186:** Upload the compiled PDF (`papers/erdos1186_lower_bound.tex`) together with `docs/zenodo_erdos1186_bundle.zip` (`main.tex` + `anc/` containing `audit_1186.py`, `erdos1186_m512_cert.json`, `erdos1186_m512_exact_cert.npz`, `erdos1186_m1024_cert.json`, `erdos1186_m1024_exact_cert.npz`, `README_VERIFY.txt`) to Zenodo under CC0-1.0 to mint a permanent DOI.
+3. Share the verified summaries (with Zenodo DOI + GitHub link) on `erdosproblems.com`.
 
 ---
 

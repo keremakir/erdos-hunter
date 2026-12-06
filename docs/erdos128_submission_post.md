@@ -1,4 +1,4 @@
-# Erdős Problem #128 — Submission Summary (`erdosproblems.com/128` & arXiv)
+# Erdős Problem #128 — Submission Summary (`erdosproblems.com/128` & Zenodo)
 
 ## 1. Ready-to-Post `erdosproblems.com/128` Comment
 
@@ -32,4 +32,4 @@ The standalone script `problems/erdos_128/audit_128_N8.py` imports no solver or 
 ---
 
 ## 2. Manuscript Source
-LaTeX manuscript (`math.CO`): [`papers/erdos128_upper_bound.tex`](../papers/erdos128_upper_bound.tex)
+LaTeX manuscript: [`papers/erdos128_upper_bound.tex`](../papers/erdos128_upper_bound.tex)
