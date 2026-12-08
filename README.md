@@ -38,6 +38,7 @@ erdos-hunter/
 ├── papers/           # Preprint LaTeX manuscripts (#128, #1186)
 ├── scripts/          # Repository-wide checks (independent_audit.py, check_lean_integrity.py)
 ├── experiments/      # Bounded computational searches on additional Erdős problems
+├── automation/       # Overnight & distributed search runners (#64, #107, #151, #629, #902) and JSON logs
 └── docs/             # Computational notes and submission tracking
 ```
 

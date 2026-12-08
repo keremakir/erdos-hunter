@@ -1,0 +1,106 @@
+[
+  {
+    "m": 7,
+    "status": "UNSAT",
+    "iters": 1,
+    "c8_blocked": 0,
+    "c16_blocked": 0,
+    "elapsed_sec": 0.01
+  },
+  {
+    "m": 9,
+    "status": "UNSAT",
+    "iters": 25,
+    "c8_blocked": 24,
+    "c16_blocked": 0,
+    "elapsed_sec": 0.01
+  },
+  {
+    "m": 11,
+    "status": "UNSAT",
+    "iters": 1145,
+    "c8_blocked": 1144,
+    "c16_blocked": 0,
+    "elapsed_sec": 0.32
+  },
+  {
+    "m": 13,
+    "status": "TIMEOUT",
+    "iters": 16372,
+    "c8_blocked": 16372,
+    "c16_blocked": 0,
+    "elapsed_sec": 20.09
+  },
+  {
+    "m": 15,
+    "status": "TIMEOUT",
+    "iters": 37068,
+    "c8_blocked": 37068,
+    "c16_blocked": 0,
+    "elapsed_sec": 20.0
+  },
+  {
+    "m": 17,
+    "status": "TIMEOUT",
+    "iters": 38688,
+    "c8_blocked": 38688,
+    "c16_blocked": 0,
+    "elapsed_sec": 20.0
+  },
+  {
+    "m": 19,
+    "status": "TIMEOUT",
+    "iters": 31822,
+    "c8_blocked": 31822,
+    "c16_blocked": 0,
+    "elapsed_sec": 20.0
+  },
+  {
+    "m": 21,
+    "status": "TIMEOUT",
+    "iters": 24526,
+    "c8_blocked": 24526,
+    "c16_blocked": 0,
+    "elapsed_sec": 20.0
+  },
+  {
+    "m": 23,
+    "status": "TIMEOUT",
+    "iters": 18308,
+    "c8_blocked": 18308,
+    "c16_blocked": 0,
+    "elapsed_sec": 20.0
+  },
+  {
+    "m": 25,
+    "status": "TIMEOUT",
+    "iters": 13269,
+    "c8_blocked": 13269,
+    "c16_blocked": 0,
+    "elapsed_sec": 20.0
+  },
+  {
+    "m": 27,
+    "status": "TIMEOUT",
+    "iters": 11513,
+    "c8_blocked": 11512,
+    "c16_blocked": 1,
+    "elapsed_sec": 20.0
+  },
+  {
+    "m": 29,
+    "status": "TIMEOUT",
+    "iters": 9552,
+    "c8_blocked": 9552,
+    "c16_blocked": 0,
+    "elapsed_sec": 20.0
+  },
+  {
+    "m": 31,
+    "status": "TIMEOUT",
+    "iters": 7329,
+    "c8_blocked": 7329,
+    "c16_blocked": 0,
+    "elapsed_sec": 20.0
+  }
+]
